@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Materials">
+  <title>Materials</title>
+  <!-- a fan of material colour chips around one rivet: concrete, timber, brick, insulation -->
+  <g stroke="#4A3528" stroke-width="2" stroke-linejoin="round">
+    <g transform="rotate(0 13 53)"><rect x="7" y="13" width="12" height="44" rx="3" fill="#B9B3AB"/><rect x="7" y="13" width="12" height="9" rx="3" fill="#F4F1EC"/></g>
+    <g transform="rotate(20 13 53)"><rect x="7" y="13" width="12" height="44" rx="3" fill="#CD965C"/><rect x="7" y="13" width="12" height="9" rx="3" fill="#F4F1EC"/></g>
+    <g transform="rotate(40 13 53)"><rect x="7" y="13" width="12" height="44" rx="3" fill="#C2410C"/><rect x="7" y="13" width="12" height="9" rx="3" fill="#F4F1EC"/></g>
+    <g transform="rotate(60 13 53)"><rect x="7" y="13" width="12" height="44" rx="3" fill="#F2D21B"/><rect x="7" y="13" width="12" height="9" rx="3" fill="#F4F1EC"/></g>
+  </g>
+  <circle cx="13" cy="53" r="2.6" fill="#F4F1EC" stroke="#4A3528" stroke-width="1.8"/>
+  <!-- a manul paw reaching down to pick a chip -->
+  <g stroke="#4A3528" stroke-width="1.8" transform="translate(48 15) rotate(180) translate(-48 -15)">
+    <path d="M38 14 C37 8 41.5 3.5 48 3.5 C55 3.5 59 8.5 58.5 14.5 C58 21 52.5 25 47.5 24.5 C42.5 24 38.7 19.5 38 14 Z" fill="#D9D3CB"/>
+    <ellipse cx="48.2" cy="9.6" rx="5" ry="4.1" fill="#E9B98A"/>
+    <ellipse cx="41.8" cy="16" rx="2.1" ry="2.5" fill="#E9B98A"/>
+    <ellipse cx="46.2" cy="19.2" rx="2.1" ry="2.5" fill="#E9B98A"/>
+    <ellipse cx="51.4" cy="19" rx="2.1" ry="2.5" fill="#E9B98A"/>
+    <ellipse cx="55.2" cy="15.4" rx="2" ry="2.3" fill="#E9B98A"/>
+  </g>
+</svg>

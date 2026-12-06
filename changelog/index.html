@@ -1,0 +1,1815 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Thermal-bridge analysis and fluxscapes in Rhino 9 and Grasshopper">
+      
+      
+        <meta name="author" content="Balázs Fürtön">
+      
+      
+        <link rel="canonical" href="https://manul-tools.github.io/changelog/">
+      
+      
+      
+      
+        <link rel="prev" href="../validation/">
+      
+      
+        <link rel="next" href="../about/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.svg">
+      <meta name="generator" content="zensical-0.1.3">
+    
+    
+      
+        <title>Changelog - Manul</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.e2cf241e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/manul.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Manul" class="md-header__button md-logo" aria-label="Manul" data-md-component="logo">
+      
+  <img src="../assets/favicon.svg" alt="Manul">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Manul
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Changelog
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Manul" class="md-nav__button md-logo" aria-label="Manul" data-md-component="logo">
+      
+  <img src="../assets/favicon.svg" alt="Manul">
+
+    </a>
+    Manul
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Download
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Install
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/rhino/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In Rhino
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/grasshopper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In Grasshopper
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Concepts
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Concepts
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/fluxscapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fluxscapes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/clear-field/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  U₀, U_eff and ζ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/surface-temperature/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Surface temperature
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/transient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Transient runs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Results and records
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rhino commands
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Grasshopper components
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Validation and limits
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#unreleased" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [Unreleased]
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[Unreleased]">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#013-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.3] — 2026-12-01
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.3] — 2026-12-01">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#012-2026-10-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.2] — 2026-10-28
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.2] — 2026-10-28">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#011-2026-10-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.1] — 2026-10-26
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.1] — 2026-10-26">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Removed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runs-produced-since-010" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Runs produced since 0.1.0
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#010-2026-10-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.0] — 2026-10-25
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.0] — 2026-10-25">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solver-manulsolvepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Solver (<code>manul/solve.py</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Verification
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rhino-and-grasshopper" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rhino and Grasshopper
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Known limitations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runs-produced-before-the-version-string-existed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Runs produced before the version string existed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#unreleased" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [Unreleased]
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[Unreleased]">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#013-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.3] — 2026-12-01
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.3] — 2026-12-01">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#012-2026-10-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.2] — 2026-10-28
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.2] — 2026-10-28">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#011-2026-10-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.1] — 2026-10-26
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.1] — 2026-10-26">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Removed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runs-produced-since-010" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Runs produced since 0.1.0
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#010-2026-10-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.0] — 2026-10-25
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.0] — 2026-10-25">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solver-manulsolvepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Solver (<code>manul/solve.py</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Verification
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rhino-and-grasshopper" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rhino and Grasshopper
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Known limitations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runs-produced-before-the-version-string-existed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Runs produced before the version string existed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<p>Versions follow <a href="https://semver.org/">semantic versioning</a>. While the major version is 0, Manul is a working prototype: interfaces (<code>case.json</code>, <code>results.json</code>, flux files, node inputs) may change between minor versions, and the code has not yet been reviewed by its owner (see <code>STATUS.md</code>, <em>Review status</em>).</p>
+<p>Planned numbering: 0.1.x for intermediate states during the fluxscape paper; 0.2.0 for the state released publicly with the paper.</p>
+<h2 id="unreleased">[Unreleased]<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Manul Properties: Scene, Model, Run, Docs</strong> (#248, ADR-0040): the tabs in the order of the work. <em>Objects</em> is now <em>Model</em>. <em>Results</em> is now <em>Run</em>, which starts with a <strong>preflight</strong>: Manul Run's checks on the selection, or on the whole model when nothing is selected (λ, Rs, T, one temperature per environment, heat flow, environments, sides, ρ / c_p in a transient project, solids that would be left out, the solver's Python). There is one row per check, and a click selects its objects. An error disables Run. Then the <strong>new run</strong>: its name, the folder it goes to (<code>fluxscape/&lt;model&gt;/&lt;NN&gt;_&lt;name&gt;/</code>) and <em>Run</em>, which starts Manul Run with that name (no prompt). Below them, the runs of the model as before. <em>Solve selection…</em> is replaced by Run.</li>
+<li><strong>Grasshopper component Manul Scene</strong> (#238): reads the tagged Rhino model as Manul solids, boundaries and probes, without referencing geometry, so a junction modelled by hand can be analysed procedurally. Outputs also the geometry of each kind, the environments with their temperatures (or <em>varies</em>), the analysis type and the mesh size of the model. It recomputes when the model changes (<code>live_</code>), and reads one layer (<code>layer_</code>) or only visible objects (<code>visible_</code>) when asked. In the group Model, beside Tags.</li>
+<li><strong>Manul Properties docks and lists everything</strong> (#234, #235, ADR-0045): it opens as a docked Rhino panel, a tab beside Rhino's Properties. Solids, Boundaries and Points are one <em>Objects</em> tab, with three lists of every solid, boundary and point of the model always shown. Rows with a required value missing are marked <code>!</code>. Picking rows selects the objects, a selection in Rhino shows in the lists, and the fields of the selection follow below. Each list has <em>Add…</em>. A right-click offers <em>Edit…</em>, a window with every property of the picked objects, and <em>Remove from Manul</em>, which takes the Manul properties off and keeps the geometry (also Delete in a list, undoable). Every field, option, list column and tab explains itself when the pointer rests on it (#237).</li>
+<li><strong>Manul Properties: Docs tab</strong> (#232, ADR-0040): the documentation of a run in one place. Section, Profile, Bundle, U-check, IFC export, Graph and Frames open on the chosen run (the same run as Results). The sheets baked from it can be selected and zoomed to, and its documentation files opened, with files older than the run marked. The model's sheet information (<code>manul_sheet.*</code>, the title block of every sheet) is edited as fields. Section, Profile, Bundle, U-check and IFC export take the run chosen in Manul Properties.</li>
+<li><strong>Manul Timeline</strong> (#217, #216, ADR-0044): <code>manul/manul_timeline.py</code>, a window with the timeline page (<code>manul/timeline/timeline.html</code>), on the toolbar and as plugin command <code>ManulTimeline</code>. <em>Editing:</em> the selected boundaries' T series (RH and radiation stored the same way, not solved yet) comes from the surface, its environment or the constant T tag; the chips switch the source and an edit is written there in one undo step. Breakpoints are dragged, typed, inserted and deleted, periodic or not, in calendar time when the series has a start; a sine, an EPW period (the file is copied next to the model and referenced relatively) or a CSV (hours or calendar times) fills a series. The viewport shows every boundary's value at the playhead. <em>Results:</em> the Run list holds the model's transient runs; the tracks show their boundary temperatures and heat flows (per environment, or per selected face), the viewport the lifted fluxscapes of the frame nearest the playhead with one scale. A frame is built when the playhead rests (0.8 s on Case 3), Build all builds the rest, Bake frame bakes it, Export frames… writes an image of the active view per frame. Manul Properties: Edit… beside a series and Timeline… on the Results tab open it. Rules in <code>manul/manul_rh/timeline.py</code>, <code>test_timeline.py</code> (26 checks, also in CI).</li>
+<li><strong>Boundary series in calendar time, from EPW and Ladybug</strong> (#216, ADR-0042): series may carry a calendar start (typical year, "MM-DD hh:mm"); an EPW column can be referenced (file next to the model, column, period) and Manul Run writes its values into <code>case.json</code>; the new Grasshopper component <em>Manul Boundary Series</em> writes a Ladybug data collection (dry bulb, sol-air, zone air temperature) onto boundaries or an environment with the analysis period's dates. All series of a case share one time base; results, Manul Properties and the timeline show calendar times. <em>Record from</em> on the Scene tab: the days before it are stepped through as spin-up with the real series.</li>
+<li><strong>Transient fluxscapes and scrubbing</strong> (#59, #217, ADR-0043): a transient run writes fluxscape frames (a small run folder per recorded time, at most 240) that every fluxscape reader builds unchanged; the timeline window lists the transient runs, draws their boundary temperatures and heat flows in calendar time, shows the lifted fluxscapes of the frame at the playhead with one scale s, reads out Q per environment and T_si,min from solver nodes, and bakes the frame on screen.</li>
+<li><strong>Transient conduction</strong> (#59, ADR-0041): in a transient project (Scene tab of Manul Properties) Manul Run writes each boundary's temperature series (its own, else its environment's), ρ and c_p of the solids and the time settings into <code>case.json</code>, and the solver steps the field after the steady solve: θ-scheme (backward Euler by default, Crank–Nicolson selectable), lumped heat capacity, the step matrix factorised once or solved by conjugate gradients, the initial state the steady field (under the mean of a periodic series), optional spin-up. A run writes <code>transient/series.csv</code>, <code>transient/probes.csv</code>, <code>transient/surfaces.npz</code> and a <code>transient</code> summary in <code>results.json</code> (Q and T extremes with their times, heat over the period, energy balance, periodic residual); the Results tab reads it. Checked against the Fourier series of a slab step response, the ISO 13786 periodic transmittance of a slab, and on ISO 10211 Case 3 with a synthetic daily exterior sine (daily mean heat flows equal the steady ones). Time settings on the Scene tab: step, end, spin-up, θ. <code>case.json</code> now also carries <code>rho</code> / <code>cp</code> of solids that have them.</li>
+<li><strong>Manul Properties</strong> (#219, ADR-0040): <code>manul/manul_properties.py</code>, a window in five tabs, each with the icon of its Manul command. <em>Scene</em>: the project is steady state or transient, the global mesh size of Manul Run (<code>fluxscape.mesh_size</code>), the model's solids, boundaries, points and environments with their series, and in a transient project the solids still without ρ or c_p (Select them). <em>Solids</em>: material (Pick… runs Manul Material), λ, ρ, c_p, μ dry / wet, mesh size, with volume, thermal diffusivity and source read-only. <em>Boundaries</em>: role, T, Rs, environment, side, T other side, user U₀, and where each time series comes from. <em>Points</em>: role, location and the boundary the point lies on. Untagged objects get Make solid…, Make boundary… or Make probe on their tab. <em>Results</em>: the runs next to the model, newest first, with mesh, heat balance, Q per environment, warnings, the adjacency graph and the fluxscapes baked from the run; Fluxscapes… and Graph… open Manul Fluxscape and Manul Graph on that run, Solve selection… runs Manul Run. The window follows the selection (Results keeps its place). Several selected objects show shared values or "varies", and an edit writes all of them in one undo step; values are checked (decimal comma, positive λ / ρ / c_p, <code>inf</code> for μ). Edits made anywhere else (Attribute User Text, Document User Text, undo, other commands) show at once. The tab bar and the buttons are drawn by the window (odv: square, 1 px rules), the same on macOS and Windows; built once and updated in place (an update takes a few milliseconds). The rules are in <code>manul/manul_rh/properties.py</code>; <code>test_properties.py</code> (75 checks, also in CI). The keys <code>manul.analysis</code> and the series keys are provisional (#216).</li>
+<li><strong>Mockups</strong> (<code>manul/mockups/</code>, not commands yet): the timeline (#217, <code>timeline/timeline_mockup.py</code> with a web view; now the command Manul Timeline, ADR-0044), where a boundary's T, RH or radiation series is edited on a scrubbable timeline, set per surface or for its environment, or fed from a CSV; and the first properties panel (#219, <code>properties/properties_mockup.py</code>) that Manul Properties replaced. Edit… on the Boundaries tab of Manul Properties opens the timeline. Both write the provisional keys of ADR-0040 §7; no solver reads the series yet (#59).</li>
+</ul>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Documentation site address</strong> (#198, ADR-0038): the site is published to the public repository <code>manul-tools/manul-tools.github.io</code> and served at https://manul-tools.github.io/, replacing <code>odv-hu/manul-docs</code> and docs.manul.odv.hu. No custom domain: <code>docs.yml</code> no longer writes a <code>CNAME</code> file.</li>
+</ul>
+<h2 id="013-2026-12-01">[0.1.3] — 2026-12-01<a class="headerlink" href="#013-2026-12-01" title="Permanent link">&para;</a></h2>
+<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Documentation site</strong> for docs.manul.odv.hu (#198, ADR-0038): install, getting started in Rhino and Grasshopper, fluxscapes, U₀ / U_eff / ζ, surface temperature, results and records, validation and limits, with the command and component reference generated from the code. Source in <code>website/</code> (Zensical); the workflow <code>docs.yml</code> publishes it to the public repository <code>odv-hu/manul-docs</code>, with a Download page listing the plugin packages (<code>.yak</code>) attached to the releases, each scanned for home-folder paths first.</li>
+<li>The Rhino commands find the solver's Python also through <code>"python"</code> in <code>~/.manul/config.json</code>, as the Grasshopper Solve component does (after <code>MANUL_PYTHON</code>, before the platform default). On macOS this is easier than an environment variable for Rhino (#198).</li>
+<li><strong>Plugin build</strong> (#29, ADR-0037): <code>rhino/plugin/build_plugin.py</code> builds <code>manul-&lt;version&gt;-rh9-any.yak</code> with the Rhino commands (<code>ManulRun</code>, <code>ManulBoundary</code>, … and the COMSOL commands), a toolbar and a Manul tab in Grasshopper (Model, Boundaries, Solve, Records, Fluxscapes). The toolbar is the owner's <code>rhino/manul-fluxscapes.rui</code> with its buttons pointed at the plugin commands; the Grasshopper components have their own icons (<code>manul/icons/gh-*.svg</code>, 24 / 48 px PNG). Install by dragging the <code>.yak</code> onto Rhino 9. The commands and components run the Manul code from <code>~/.manul/runtime/&lt;version&gt;/</code>, extracted from the package on first use. <code>test_plugin.py</code> checks a build without installing it.</li>
+<li><strong>Result records and dashboard</strong> (#31–#33, ADR-0036): <code>schema/record-0.1.json</code>; a record per solved run with annotations (scope, study, typology, ISO 14683 junction, intervention …), provenance, per-face values, area-weighted U₀ / U_eff / ζ per side and Ψ for details; a folder database with <code>index.json</code> / <code>index.csv</code>; a self-contained U₀–U_eff dashboard built from the owner's mockup. Grasshopper components Manul Record and Manul Database; command line <code>manul/manul_db.py add | index | dashboard | validate</code>. Test <code>test_records.py</code> (33 checks, also in CI).</li>
+<li><strong>Manul Grasshopper components</strong> (#26–#28, #38, ADR-0012, ADR-0035): Material (λ given, or looked up in ISO 10456 Table 3 / your own materials by name and density), Solid, Environment, Exposed Faces (faces trimmed to the exposed part, by orientation), Boundary (interior / exterior / adjacent, Rs by ISO 6946 from the direction of heat flow unless given, or a fixed T), Probe, Case (checked as Manul Run checks a selection, coplanar pieces merged, <code>parameters_</code> for a study, <code>bake_</code> writes tagged objects that the Rhino commands read), Solve (numbered run folders solved in the background, Rhino stays responsive; cases solved before are reused, so a slider moved back costs nothing and a sweep of N variants is one Solve call), Results (A, Q, U₀, U_eff, ζ, T_min and the parameters per run and face, CSV) and Tags (tagged Rhino objects → Manul objects). <code>rhino/components/build_canvas.py</code> places them on a canvas; <code>example_timber_wall.py</code> builds a wired parametric timber-frame wall study (stud spacing × depth). Rhino-side test <code>test_gh_components.py</code> (65 checks).</li>
+<li><strong>Case object model, one writer of <code>case.json</code></strong> (#24, ADR-0012): <code>manul/core/</code> (pure Python, no Rhino, no numpy) holds <code>Material</code>, <code>Solid</code>, <code>Environment</code>, <code>Boundary</code>, <code>Probe</code> and <code>Case</code>. Manul Run writes <code>case.json</code> through <code>Case.to_dict()</code>, and the coming Grasshopper components build the same objects, so both routes write the same file. Format unchanged (<code>schema_version</code> "0.1"); new optional field <code>parameters</code> for parametric studies (#38). <code>Case.check()</code> holds the export rules, <code>Case.cache_key()</code> the digest for reusing solves. ISO 6946 surface resistances moved to <code>core/iso6946.py</code> (Manul Boundary calls it). The tag reader, outlines, merging and 1D tracing moved from <code>export_case.py</code> to <code>manul_rh/case_build.py</code>, the exposed-face trimming from <code>manul_boundary.py</code> to <code>manul_rh/faces.py</code>; both scripts import them back, behaviour unchanged. <code>test_case_core.py</code> (48 checks, also in CI).</li>
+<li><strong>ISO 10211 Annex C as one table of cases</strong> (#104, ADR-0029): <code>manul/fixtures/iso10211/annex_c.json</code> holds the reference values, tolerances and clauses of Cases 1–4 (C.1.2 grid temperatures; C.1.3 Φ and A–I; C.1.4 environment totals, room minima, L_ij, Φ_ij, g; C.1.5 total Q and the external maximum), read through <code>manul/iso10211_annex_c.py</code> by <code>test_regression.py</code> and the COMSOL comparison. The case of a run is identified from an explicit reference, a <code>case.json</code> field <code>reference</code> (set in the four fixtures), or its environment conditions (role, T, R_s), so environments may be named differently from the fixtures. <code>compare_manul.py --annex [--reference REF]</code> writes <code>annex_c.csv</code> with a <code>case</code> column and both solvers; the comparison sheet draws the Annex C panel for any identified case, from the table, each deviation in units of its own tolerance (Case 3 unchanged; Case 4 ±1 % and ±0.005 K), a set of probe temperatures as its worst point. <code>test_regression.py --iso</code> also checks every fixture through the table (117 checks). COMSOL runs write T_s,max per surface (<code>faces.csv</code> <code>Ts_max_C</code>, <code>L&lt;k&gt;/results.json</code> <code>T_max</code>).</li>
+<li><strong>Surface-temperature object</strong> (#159, ADR-0028), the temperature counterpart of the fluxscape and a separate check: the solver's nodal surface temperature of every Robin face (<code>surface_&lt;face&gt;.csv</code>) lifted as a closed mesh, away from the solid, with the fluxscape's lifted node mesh (outline trimming included; no fit, so the nodal extremes are kept). Mode <strong>T</strong>: h = s (T_s − T_datum), rising with temperature, the datum the coldest surface temperature of the run unless given. Mode <strong>fRsi</strong>: h = s (1 − f_Rsi) on the interior faces, high where the surface is poor. V / (s A) is the area mean of the height quantity; the report gives T_s min / mean / max with the coldest point and f_Rsi,min. New Grasshopper component <code>surface_temperature_node.py</code> and Rhino command <strong>Manul Temperature</strong> (<code>manul_temperature.py</code>, toolbar button and icon, height set on screen as in Manul Fluxscape); objects baked to <code>TEMPERATURE::&lt;face&gt;</code> with <code>manul_temperature.*</code> user text. <code>surface_temperature.py &lt;run&gt;/case.json [--mode T|fRsi]</code> prints the field per face in any Python. <code>test_regression.py</code>: checks in the fast tier (<code>test_wall+env</code> against 1D) and in <code>--iso</code> (Case 3: coldest nodes = θ_min, means, T_s = T_env − q R_s at every node); Rhino-side <code>test_temperature_object.py</code>. A step towards comparisons with infrared thermograms of whole junctions; the thermogram import itself is not implemented.</li>
+<li><strong>Manul Bundle, temperature profile bundles</strong> (#145, ADR-0026): <code>manul/profile_bundle.py</code> samples one Robin face of a solved run on a regular grid (10 × 10 by default) or on its surface triangles and walks every line along the inward normal through the tetrahedra until it leaves the solids (100 lines in about 2 s on ISO 10211 Case 3). Lines are grouped by the environment they end in, untagged ends dropped. Per group: area-weighted P0–P100 of T and of T − T_1D by true depth, |q_t| / |q_n| by depth, the drop across each 1D layer and the two Rs, the surface temperature over the face area, three lines in full; <code>&lt;run&gt;/profiles/bundle_&lt;surface&gt;.json</code>, <code>.csv</code>, <code>_lines.csv</code>. The Rhino command <strong>Manul Bundle</strong> (toolbar button and icon) draws an A3 sheet at 1:k with these six panels and Manul Section's title block, and the face map as a coloured mesh on the face with the picked lines through the wall. <code>test_regression.py</code>: bundle checks in the fast tier (<code>test_wall</code>) and in <code>--iso</code> (Case 3).</li>
+<li><strong>Manul Profile draws build-up sheets</strong> (#128, #140, ADR-0025): Enter (or Pair) draws, for every clear-field build-up of the run, an A3 sheet in model space at 1:k (option Scale, default 10; 15, 20): frame and Manul Section's title block, the 1D temperature profile with its depth at 1:k, the Glaser drawing of the worst month, and the monthly moisture balance. Every part has its own layer and group, inside the sheet's group (click selects the sheet, Ungroup once frees the parts). Options Climate (ÉKM reference year, Budapest TMYx, or a file), Inside (Annex A.1, humidity classes), Mu. μ missing in <code>case.json</code> is read from the solids' user text. Picking two points still draws a line profile. Option Layout: Manual (default, model space only) or Auto (also an A3 layout per sheet with a detail locked at 1:k). Text is baked as filled outlines, so it shows in a layout detail (as Manul Section).</li>
+<li>Manul Profile: coloured toolbar icon in the Manul style.</li>
+<li><code>CITATION.cff</code> (#181): GitHub's <em>Cite this repository</em> box shows the Cube House chapter as the preferred citation until the fluxscape article is published; the software has no DOI of its own. README section <em>How to cite</em>; <code>release.yml</code> checks that its <code>version</code> and <code>date-released</code> match the tag and its CHANGELOG date. No licence field until #6 is decided.</li>
+<li>Glaser drawing: the continuous p_sat curve, the undisturbed partial pressure (dashed) and the condensation zones between them, under the ISO tangent line (#128).</li>
+<li><strong>Glaser check, ISO 13788 monthly method</strong> (#128, ADR-0024), a research prototype, checked against ISO 13788:2012 and validated on its Annex C examples where they are consistent (ADR-0024 §8): <code>python manul/glaser.py &lt;run&gt;/case.json --climate FILE</code> checks every int / ext clear-field build-up of a run (1D profiles of #140) for interstitial condensation over twelve months: the vapour pressure as the lower convex hull under p_sat in cumulative s_d, moisture carried month to month, a month split where a wet interface dries out (keeps the water balance; the plain monthly step created water). Layers above R 0.25 m²K/W subdivided (6.4.1), μ 100 000 for vapour-tight layers, <code>--sd</code> for air layers (0.01 m). μ from both ISO 10456 sets by default, the worse result reported (<code>--mu-choice worst|dry|wet</code>); EPW climates default to the Annex A.1 internal climate (normal occupancy). Statuses pass / open (dries out) / fail (accumulates) / not-checked (missing μ, surface condensation), with the maximum, its month and the remainder per interface (6.5). Writes <code>&lt;run&gt;/glaser/glaser.json</code>, <code>buildup_checks.csv</code> and <code>&lt;buildup_id&gt;.csv</code> in the odv-latex#1 columns. <code>python manul/glaser.py climate --epw FILE --out FILE</code> makes the monthly climate from an EPW (mean T and mean hourly vapour pressure); <code>--offset -2</code> for the average-year design rule of 4.2.2; internal side by humidity class (Figure A.2), Annex A.1 (normal / high occupancy) or RH, also per month. Fixtures: Budapest TMYx 2007–2021 monthly means; ISO 13788 Annex B, C and D numbers (<code>manul/fixtures/iso13788/</code>). Working notes on the standard in <code>docs/standards/ISO13788-notes.md</code>. <code>test_glaser.py</code> (50 checks, also in CI). Climate fixture of the 9/2023 ÉKM reference year (the basis for documents, ADR-0024). The Glaser drawing as a display list (<code>manul_rh/glaser_diagram.py</code>): depth downwards with the layers as bands, T, p / p_sat against depth and against s_d side by side, in the manner of the Hungarian building-physics tools; HU / EN.</li>
+<li>Manul Run (<code>export_case.py</code>) copies <code>mu_dry</code> / <code>mu_wet</code> of the solids (written by Manul Material) into <code>case.json</code>, for the Glaser check (#128).</li>
+<li>Toolbar (#142): <strong>Manul U-check</strong> and <strong>Manul IFC Export</strong> buttons on the Manul toolbar (both commands were only runnable from the Script Editor). The Manul Graph and Manul Section icons are redrawn in the coloured Manul style; all four icons are in <code>manul/icons/</code> as SVG and 24 / 48 px PNG.</li>
+<li><strong>Manul Section</strong> (#99, ADR-0022): a thermal-bridge report sheet from a solved run. <code>manul/section.py</code> cuts the solver's tetrahedra with a plane exactly (T is linear in each element, nothing fitted) and writes <code>&lt;run&gt;/sections/&lt;name&gt;.json</code>: polygons with T, per-solid regions, material lines, boundary edges by tagged surface (with T_si,min and length), isotherms, temperature bands and heat-flux bands as closed loops, and the run's couplings and face data. New toolbar button <strong>Manul Section</strong>: pick a vertical section line in plan, a clipping plane, a horizontal plane or three points. The default is a sheet: four flat views (geometry, mesh, temperature bands with labelled isotherms, heat-flux bands) and an A3 / A2 layout page with them at 1:k and a right-hand column with the legend, results (T_si,min and f_Rsi per interior environment, U0 / U / ζ of the faces crossing the cut, ψ = L/l − ΣU0·li when a junction length is given), notes and a title block filled from the model's document user text (SheetInfo dialog), in Hungarian or English. View 1 carries the cut of the fluxscape along the section's convective edges (q = (T_env − T_s)/Rs; Mode Q or U and the model's fluxscape scale, as Manul Fluxscape), with the clear-field value dashed; Direction Flow (default) lifts it along the real heat flow, into the solid on warm faces and split where q changes sign, Outward stands it all out of the solid. Material fills are pale pastels so the bands and the cut carry the colour. Place=InPlace draws the temperature view and the fluxscape cut on the cut plane. All objects carry <code>manul_section.*</code> user text: a section of the same name is replaced, and <em>Update</em> re-makes stored sections on a newer run at the same place.</li>
+<li><strong>Temperature profiles</strong> (hőfokesési görbe; #140, ADR-0023): <code>manul/temperature_profile.py</code> writes <code>&lt;run&gt;/profiles/&lt;name&gt;.json</code> and <code>.csv</code> (format <code>manul-profile</code>). <code>python manul/temperature_profile.py &lt;run&gt;/case.json</code> gives the 1D profile of every clear-field pair of the run (pure Python: q = ΔT / R_T, T dropping by q·R through Rs, each layer and Rs; int → ext, or warm → cold for two interiors), with the temperatures at the environments, surfaces and layer interfaces and the cumulative x and R. <code>--line X0 Y0 Z0 X1 Y1 Z1</code> samples T along a segment through the solved field, exactly: breakpoints where the segment crosses tetrahedron faces, T from each element's own linear field, the solid of each piece from <code>field.vtu</code>, the environment and Rs jump at both ends, and the comparison with the 1D profile of its pair (the 3D effect). New toolbar button <strong>Manul Profile</strong>: pick a point on the warm and one on the cold surface; it draws a T–x diagram next to the model (layers as bands with name, thickness and λ, the 1D profile dashed, the solved one solid, temperatures at the surfaces and interfaces, q and the largest difference from 1D in the legend; HU / EN), with the construction at its true width (1:k); option Pair draws a clear-field pair's 1D profile alone. The Glaser check (#128) is to extend these files with s_d, p and p_sat.</li>
+<li><code>results.json</code>: <code>clear_field.pairs[].ends</code>, the surface, environment, side, T and Rs at each end of the pair's stack, in the order of <code>layers</code> and <code>Rs</code> (#140). Before, two interiors (ISO 10211 Case 3 slab) did not say which environment was on which side. Other values unchanged; older runs get it from <code>clear_field.py &lt;run&gt;/case.json</code>.</li>
+<li><code>test_regression.py</code>: profile checks. Fast tier: the 1D and line profiles of <code>test_wall</code> against the analytical profile (line breakpoints within 3 × 10⁻¹⁴ K), orientation rules and skipped pairs. <code>--iso</code>: the 1D profiles of the three ISO 10211 Case 3 pairs against hand R sums, and a line through the Case 3 clear field against the 1D profile (0.1 K, ISO 10211 7.2.7); a line at the slab junction is reported.</li>
+<li><code>solve.py</code> writes the solid index (<code>solid</code>, into <code>case.solids</code>) and <code>lambda</code> of every tetrahedron into <code>field.vtu</code> as cell data (#99); results and flux files are unchanged. Runs solved before give sections without materials.</li>
+<li><code>manul/manul_rh/colours.py</code>: the ISO 10456 group colours (moved from <code>manul_material.py</code>), the λ ramp proposed in #78, and the section sheet's ramps (temperature bands, flux bands, boundary edges) and pastel material palette, shared by Manul Material and Manul Section.</li>
+<li><code>test_regression.py</code>: section checks. Fast tier: isotherms of a section through <code>test_wall</code> lie on the analytical planes (2.8 × 10⁻¹⁷ m), and the temperature and flux bands tile the section exactly (closed loops, area 0.3 m² within 1.2 × 10⁻¹⁵ m²). <code>--iso</code>: on ISO 10211 Case 1, T on the section at the 28 probes equals the solver's probes (3.9 × 10⁻⁹ K) and the isotherm crossings of the symmetry edge agree with the exact Fourier series within 0.0016 K (tolerance 0.1 K).</li>
+<li>Manul Graph: domain outlines in the Elements view (#118). Toggle <em>Domains</em> in the <em>Show</em> group (off by default; the outlines crowd the graph, their drawing is to be reworked in #141). Each material domain is drawn as a tinted, round-cornered outline around its member elements, behind the edges and nodes. Domains with more than one element are labelled. So one picture shows which elements merge, and where one material forms two domains because its solids do not touch. Outlines follow the nodes while dragging. Hovering an outline shows the domain (elements, merged face area); clicking one isolates it. They appear in Save PDF / PNG (new display-list item <code>path</code>, drawn by <code>graph_sheet.py</code>).</li>
+<li><code>manul/mesh_quality.py</code>: mesh statistics of a run without solving (#136). It rebuilds the mesh with <code>solve.build_mesh()</code> and writes <code>mesh_quality.json</code> (nodes, tetrahedra, DOF, free DOF without Dirichlet nodes, radius ratio γ = 3 r_in / R per element: minimum, 1 % and 5 % quantiles, mean, median, share below 0.1 and 0.2, <code>build_mesh</code> warnings) and, for <code>--study</code>, <code>mesh_quality.csv</code>. <code>matches_results</code> records whether the rebuilt mesh is the solved one. <code>--solver-commit</code> labels an older <code>solve.py</code> put first on the path, since Gmsh meshes are reproducible only with the same code, platform and Gmsh build.</li>
+</ul>
+<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Manul Profile: the line to an end surface runs along the start surface's normal</strong> (#172, ADR-0023 note): after the start point, picking an end surface ends the line where the start surface's normal meets it (from a U0 / probe point: the closest point on it), with the normal drawn while picking; option FreeEnd for the old free point on the end surface. Enter (walk to where the line leaves the solids) and FreePoints are unchanged.</li>
+<li><code>compare_manul.py --annex-c3</code> and <code>annex_c3.csv</code> are replaced by <code>--annex</code> / <code>--reference</code> and <code>annex_c.csv</code> (#104, ADR-0029).</li>
+<li><code>manul_rh.fluxscape.fluxscape()</code> takes <code>samples=</code> (points and scalars) instead of reading a file; fluxscapes are unchanged (#159).</li>
+<li><strong>Manul Profile and Manul Bundle bake editable text</strong> (#153, ADR-0027): every string is a text object in the dimension style of the sheet scale, "Manul Profile 1:k" (height in paper mm, model-space scale k mm), which prints at its size in a layout detail at 1:k. A build-up sheet drops from about 1830 to about 290 objects and a Bundle sheet from about 1900 to about 250, and small text no longer prints with filled counters (#147). Option Text=Outlines keeps the filled glyph outlines for DXF / PDF exchange; they are also used, with a message, in a document whose model-space annotation scaling is off. Drawings made before keep their outlines until redrawn.</li>
+<li><strong>Manul Profile picks the line on a surface</strong> (#154): pick a surface (an analysis surface or a solid's face) and a start point constrained to it, as Manul Point does, or a U0 / probe point. Enter takes the end along the inward normal to where the line leaves the solids (the walk of Manul Bundle, ADR-0026 §3), or pick an end surface and a point on it. The two free points are behind option FreePoints. New CLI form <code>temperature_profile.py &lt;run&gt;/case.json --normal X Y Z [--surface NAME]</code>; the profile records the walk in <code>source.normal</code>.</li>
+</ul>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Fluxscapes of faces with fewer than 16 solver nodes</strong> (#204): such faces (the end face of a cut bracket, 12 nodes) got no fluxscape (<code>ABORT: fewer than 16 readable rows</code>), because the B-spline fit needs at least 4 × 4 nodes. They now get the lifted node mesh, which needs only a triangulation and keeps V / s = Q of the nodes, with a note in the report; baked objects say <code>lifted node mesh</code> in <code>fluxscape.method</code>. Fewer than 3 nodes: the report says the face is too small to draw. The same in the component and the library. Rhino-side check added to <code>test_fluxscape_node.py</code>.</li>
+<li><strong>Build-up sheets: temperature labels of thin layers no longer overlap</strong> (#166): on the temperature profile, labels at surfaces and interfaces that would overlap (12.5 mm plasterboard and 15 mm OSB at 1:10) are stacked with leaders, in the environment margin beside the construction when the group holds a surface, else right of the group. Labels that do not overlap are placed as before.</li>
+<li><strong>Every Manul Grasshopper component has an <code>out</code> output</strong> (#196, ADR-0035 note): the report, then every warning and error in full, so a panel shows what the runtime-message balloon cuts off (e.g. all materials matching an ambiguous <code>_name</code>). Before, <code>out</code> was left to the script component's standard output, which the Rhino 9 Python 3 component does not have by default. Components placed before need placing again (<code>build_canvas.py</code>). Headless test <code>test_gh_run.py</code> (7 checks, also in CI); <code>test_gh_components.py</code> part 6 checks the canvas.</li>
+<li><strong>Manul Solve stops when told</strong> (#206): setting <code>_run</code> to False cancels the cases still queued (a running solve finishes), and a solution whose case set no longer holds a queued case drops it, e.g. the cases of an intermediate Value List state. <code>status</code> says <code>cancelled</code>; dropped cases of an earlier input are listed in <code>out</code>. A cancelled case queued again reuses its run folder. A race that could solve a case twice is closed: a worker marked a job solved before it wrote the solve cache, and wrote the cache by truncating it, so a recompute at that moment found neither and queued the case again; the cache is now written first and replaced in one move, and a step reads the job's state before the cache. Cache reads and writes are serialised within Rhino, and the replace is retried briefly when another process holds the file (Windows refuses to replace an open file). Headless test <code>test_gh_queue.py</code> (20 checks, also in CI on Linux and Windows; it found both races on CI).</li>
+<li><strong>Fluxscape report: the conditions line names its real cause</strong> (#73): a run whose surfaces have no <code>side</code> tag printed "more than two temperatures: no single Ti / Te" even with two temperatures. It now says "no side = int / ext tag: Ti / Te not set (tag with Manul Boundary)"; with more than two temperatures, and for runs with <code>side</code> tags, the line is unchanged. Same change in the component and in <code>manul_rh/fluxscape.py</code> (<code>_conditions_text</code>); headless check <code>test_conditions_text.py</code> (also in CI). Heat flows and the sense of the report are unchanged; Ti / Te are still not taken from <code>env</code> alone (an owner decision, #73).</li>
+<li><strong>Openings are cut out of fitted fluxscapes reliably</strong> (#168, ADR-0031): the fitted surface was cut to the face's outline by splitting it with extruded cutters; on ISO 10211 Case 4 <code>int-wall</code> at L−2 of the mesh study Rhino's intersection with the opening's cutter came back open and the opening was silently not cut (solid +0.774 %). The trims are now built in the surface's parameter space, where every outline edge is a straight line, so no intersection is needed; the old cut remains as a fallback with a warning. Volumes elsewhere are unchanged to nine digits; <code>test_fluxscape_node.py</code> checks the Case 4 face (24 checks).</li>
+<li><strong>Rhino commands run the code of their own checkout</strong> (#180): Rhino keeps modules between runs and <code>importlib.reload</code> re-reads a module from where it was first loaded, so after switching between two checkouts or worktrees a command silently ran the other copy's code. <code>manul_env.use_this_checkout(HERE)</code> puts the command's folder first on <code>sys.path</code> and forgets Manul modules loaded from elsewhere; every command that reloads (Manul Run, Boundary, Bundle, Fluxscape, IFC Export, Import, Material, Temperature, Section, U-check), the temperature component and the Rhino-side tests call it first. Manul Profile keeps its own guard from the #149 branch for now; the COMSOL and graph commands are not changed. <code>test_checkout_guard.py</code> (headless, also in CI).</li>
+<li><strong>Fit solids on narrow faces close and are valid Breps</strong> (#10, ADR-0030): on ISO 10211 Case 1 <code>AB-top-20</code> (0.02 m wide, flux changing sign in the fit) pieces of the fluxscape stayed open and were dropped, and some closed into Breps that Rhino refuses (<code>IsValid</code> false, a closed edge joined with the wrong direction flag). The trimming and joining ran at the document's absolute tolerance, 0.001 m, the size of the surface's spans and lobes on that face. The fit now works at min(document tolerance, 10⁻⁴ × shorter side of the face), joins an invalid body again part by part, and leaves out with a warning any piece that is still invalid. The recorded fits of <code>test_wall</code> and Cases 2–4 are unchanged; <code>test_fluxscape_node.py</code> checks the Case 1 face (24 checks).</li>
+<li><strong>Build-up sheets read clearly at 1:10</strong> (#148): dashed lines (the undisturbed partial pressure of the Glaser drawing, its legend, the 1D profile and the Bundle's reference lines) are baked as their dashes, 1.5 mm on and 1.0 mm off on paper, instead of one polyline with the <code>Dashed</code> linetype, which printed solid in PDF and SVG captures. The rotated layer labels of the temperature profile no longer overlap where layers are thinner than a label (plasterboard and OSB of a timber wall at 1:10): they are spread at least 3 mm apart within the construction, with a leader from each layer to its label, and the profile's title is placed above the longest label (its length estimated at 0.7 instead of 0.55 text heights per character). Each condensation zone of the Glaser drawing is marked by a bar beside the p and s_d panels over its depth, at least 2 mm long, so that a zone where the undisturbed line only just exceeds p_sat (ISO 10211 Case 3 α/γ) is not missed.</li>
+<li><strong>Text outlines keep their counters</strong> (#147): with Text=Outlines (Manul Profile, Manul Bundle) and in Manul Section's labels, the counter of <code>d</code> in 1.5–1.6 mm text at 1:10 in a metre model was hatched solid. <code>Hatch.Create</code> decides which glyph loop lies inside which with an absolute tolerance of about 0.001 model units, whatever tolerance it is given, and that counter lies 0.000998 m from its stem; the outlines are now hatched in a frame scaled up about the text origin (<code>manul_rh/outlines.py</code>) and scaled back. Each string's outlines are cached for the run, so repeated strings are copied instead of rebuilt, and Manul Bundle writes its <code>manul_bundle.*</code> user text directly instead of rewriting every object afterwards: 160 strings bake in 0.76 s instead of 1.48 s in a headless test.</li>
+<li>Manul Section: the white grounds under the isotherm labels came out black in captures and PDFs (Rhino's display-colour output swaps pure white for black); they are now RGB 254, white on paper, with the text black on them.</li>
+<li>Manul Profile: with a layout as the active view, Rhino put the baked diagram on that page instead of in model space; objects are now moved back to model space (#128, #140).</li>
+<li>Manul Graph: <strong>Save PDF…</strong> / <strong>Save PNG…</strong> closed Rhino on the Windows ThinkPad, right after the file was written. The window is not modal, so its click handlers run after the command's <code>_-ScriptEditor _Run</code> has ended; the last line of Save was a <code>print()</code>, which then writes to the finished run's output and took Rhino down without a Python error. The window's handlers now write to the command line with <code>RhinoApp.WriteLine</code>. The other Manul windows are modal and not affected (#124).</li>
+<li>Manul Boundary: <strong>Back</strong> at the preview prompt now returns to the selection prompt with all its options. Before, the earlier picks were selected again, the prompt took them as preselection and returned at once, so the same preview came straight back and no setting could be changed. The earlier picks are now outlined in the selection colour instead of selected: Enter keeps them (with the changed settings), faces picked now are added (a kept face picked again is replaced, with its new click point), and the new option <code>ClearPicks</code> starts the selection over (#68).</li>
+<li>Manul Run (<code>export_case.py</code>) and Manul Import (<code>manul_import.py</code>): when run as a script pasted into the editor, they fell back to a folder that only exists in the owner's layout. They now stop with a message to run them from their file, as the other Manul commands do. In <code>legacy/</code>, <code>s00_run_scripts_rhino.py</code> stops the same way instead of falling back to a path with the account name, and <code>ifc_to_step.py</code> takes the IFC and STEP paths as arguments instead of hard-coded ones. Manul Graph and the COMSOL comparison sheet look for the odv Grotesk fonts only beside this repository (<code>odv/odv-grotesk</code> or <code>odv-grotesk</code>) or in the folder given with <code>--fonts</code>, no longer in a fixed folder under the home directory; without them they use matplotlib's default font, as before (#43).</li>
+</ul>
+<h2 id="012-2026-10-28">[0.1.2] — 2026-10-28<a class="headerlink" href="#012-2026-10-28" title="Permanent link">&para;</a></h2>
+<p>Intermediate state during the fluxscape paper (milestone <code>v0.1.2</code>), focusing on usability: the adjacency graph of a run with the Manul Graph window (#98), the optional COMSOL backend with its comparison sheet (#102, #107), the U-value check as a research prototype (#61, #62), the Manul Material window (#65, #77), and the stop on left-out objects in Manul Run (#85). The ISO 10211 fixture results are unchanged from 0.1.1: solved with both versions on Linux, <code>test_wall</code> and Cases 1–4 give the same meshes and bit-identical <code>results.json</code> values and flux files; <code>results.json</code> gains <code>adjacency</code> and <code>n_out</code> per surface, and <code>solve.py</code> also writes <code>adjacency.json</code> / <code>.graphml</code>. COMSOL reference runs made from Manul are named <code>NN_comsol-reference-manul-&lt;commit&gt;</code>.</p>
+<h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>U-value check (#61): stated everywhere as a research prototype, not a compliance check. <code>ucheck.SCOPE</code> names the compared quantity (U₀ and U_eff = Q / (A ΔT) of the modelled face) and the required one (the element's average U of 9/2023 ÉKM 2. § 3., with in-element bridges, installation and ageing, without junction bridges), and says the row comes from a tag or the heat-flow direction. It is written into <code>ucheck.json</code> (<code>scope</code>), <code>ucheck.txt</code>, the IDS (info description and every specification's instructions), Rhino user text <code>ucheck.scope</code> on the dots and baked fluxscapes, and the IFC property <code>CheckScope</code> (IfcText). A U_eff pass is described as conclusive within the model only. README, <code>docs/RESEARCH_CONTEXT.md</code> and the reference IDS in <code>docs/ids/</code> updated.</li>
+<li>COMSOL comparison sheet (#107): the largest |Δ| of each table column is marked (cell tint, red bar, red key figure; faces below 1 W left out, ties all marked); key figures sit over their column groups, with a new max |ΔQ| and the heat balance under ΣQ_in; the U_eff – U_0 plane is replaced by ζ per face; a new local panel compares the boundary flux point by point (COMSOL q_⊥ interpolated onto Manul's points, area-weighted distribution of the relative difference per face, ADR-0020), switchable as <em>Local panel</em> in COMSOL Compare (saved with the pair) or <code>--local q|T|off</code>.</li>
+<li>COMSOL tools moved from <code>furtonb/phd</code> into Manul as an optional backend (#102, ADR-0019); see <em>Added</em>. Runs made from <code>phd</code> (<code>NN_comsol-reference-phd-&lt;commit&gt;</code>) are read unchanged; new runs are named <code>NN_comsol-reference-manul-&lt;commit&gt;</code>.</li>
+<li>Manul Import: the IFC prep files (<code>&lt;name&gt;.stp</code>, <code>&lt;name&gt;.manul.json</code>) go into the folder of the Rhino model by default instead of next to the IFC. New option <code>PrepFiles</code> (Model / IFC / Folder), remembered with the model as document text <code>manul.ifc_prep_folder</code>; <code>manul_ifc_prep.py --out DIR</code> on the command line. The cache is reused only when it was made from the same IFC (file name and size, new field <code>source_bytes</code>); caches written before this are rebuilt once. <code>step</code> in <code>.manul.json</code> holds the file name only, no longer the full path. Documented in ARCHITECTURE §4 <em>IFC prep files</em> and the README (#76).</li>
+<li>Manul Material: one window instead of the two list boxes (group, then material). A search box (focused on opening) filters as you type, case-insensitively on material name and group; a group list beside it (All groups, My materials, the 19 ISO 10456 groups) narrows the table and combines with the search, and is remembered between runs (<code>group_filter</code> in the sticky settings). The table has separate columns Material, Group (with the group colour swatch), ρ, λ, c_p, μ dry / wet and Source, ranges for materials listed at several densities, numbers right-aligned, horizontal rules only. Enter or double-click assigns, the arrow keys move the selection from the search box, Esc cancels, <em>Custom ...</em> is a button in the footer. The density prompt, interpolation, command options and written user text are unchanged. Data loading, filtering and interpolation moved to <code>manul/manul_rh/materials.py</code> (no Rhino imports), for reuse by the Grasshopper material components (#26); headless test <code>manul/test_materials.py</code> (#65).</li>
+<li>Manul Material: <em>Custom ...</em> opens a window for a new material instead of command-line prompts: name and λ (required), ρ, c_p, μ dry / wet (new for own materials; <code>inf</code> accepted) and source, decimal comma accepted, checked while typing with the problem shown in the window. <em>Save and assign</em> writes the entry to <code>materials_user.json</code> and assigns it; Cancel (Esc) returns to the material table. A name already in your library is replaced, with a note. Parsing and checks in <code>manul_rh/materials.py</code> (<code>check_custom</code>), 10 more checks in <code>test_materials.py</code> (#77).</li>
+</ul>
+<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Adjacency graph of every run (#98, ADR-0021): <code>solve.py</code> writes <code>adjacency.json</code> and <code>adjacency.graphml</code> with the solids and environments as nodes and the interfaces and boundary faces as edges, each with its exact area and the heat flow through it (per-solid balance closes to round-off). <code>manul/adjacency.py</code> merges it into the domain graph (adjacent solids of one material), compares two graphs and writes GraphML (<code>python manul/adjacency.py &lt;run&gt;/adjacency.json --domain</code>). New toolbar button <strong>Manul Graph</strong>: the graph of a run in a window, in the odv.hu style — drag, pan, zoom, elements or domains, edge width by contact area or heat flow, values, Rhino view / section / axonometric / plan; the arrangement is kept per run; Save PDF / PNG writes what is on screen; double-click selects the solids in Rhino. <code>manul/test_adjacency.py</code> (also in CI).</li>
+<li>Optional COMSOL backend, <code>manul/comsol/</code> (#102, ADR-0019): COMSOL Export (one STEP per conductivity group and <code>manifest.json</code> with surfaces, bounding boxes and outlines), <code>comsol_reference.py</code> (MPh: quadratic temperature, a mesh ladder that refines the whole mesh, ISO 10211 7.2.7 / C.2 convergence checks, persistent node names, per-face flux files), each mesh level written as a Manul run folder (<code>L&lt;k&gt;/case.json</code>, <code>results.json</code>, <code>flux/</code>), COMSOL Import (fluxscapes of a level through <code>manul_rh.fluxscape.build()</code>, on <code>COMSOL::&lt;run&gt;::L&lt;k&gt;::&lt;face&gt;</code>), and COMSOL Compare (named pairs in <code>comsol/compare.json</code>, the face-by-face comparison from both solvers' run files, a comparison sheet as PDF / PNG). Four buttons on a toolbar of their own, <strong>Manul COMSOL</strong>, in <code>rhino/manul-fluxscapes.rui</code> beside the Manul toolbar, with icons in <code>manul/icons/comsol-*</code>; headless test <code>manul/test_comsol.py</code> (also in CI); flow diagram <code>docs/workflow/comsol-reference-flow.*</code>. Only the solve needs COMSOL 6.4 and MPh (<code>pip install mph</code>); the sheet needs matplotlib, which the Rhino command installs.</li>
+<li>U-value check: a face whose parts face different temperatures but share one build-up (ISO 10211 Case 3 γ faces) now shows U₀ and U_eff = U₀ (1 + ζ), relative to the area-weighted ΔT of its parts, for information only. It stays not-checked; the IFC export writes the values with <code>U_effBasis</code> (#62).</li>
+<li>IFC4 export of baked fluxscapes as meshes (#64, ADR-0018). Rhino command <code>manul/manul_ifc_export.py</code> (Manul IFC Export: Lifted, Density, Schema) writes the run's baked fluxscapes as triangle meshes in metres to <code>&lt;run&gt;/fluxscape_meshes.json</code>; <code>manul/ifc_export.py</code> (conda env) writes <code>&lt;run&gt;/fluxscapes.ifc</code>: one <code>IfcBuildingElementProxy</code> (ObjectType <code>Fluxscape</code>) per face in Site / Building / Storey "Fluxscapes", Body = <code>IfcTriangulatedFaceSet</code> with normals (tessellated fitted Brep, or the lifted mesh), optional second representation <code>Fluxscape-Lifted</code> (the lifted node mesh rebuilt at the baked scale), property set <code>Manul_Fluxscape</code> with U0, U_eff, ζ, Q, area, ΔT from <code>results.json</code> and the requirement row and status from <code>ucheck.json</code>, typed for the IDS; SI units with W/(m² K). The carrier names are a mockup until #63; exact NURBS export is #92. Headless test <code>manul/test_ifc_export.py</code>.</li>
+<li>U-value check against 9/2023. (V. 25.) ÉKM 1. melléklet 1.1, a research prototype (#61, #62, ADR-0017). <code>manul/ucheck.py</code> (pure Python, runs on a run folder: <code>python manul/ucheck.py &lt;run&gt;/case.json</code>) gives each face a row, by the tag <code>ucheck.element</code> or by the direction heat leaves the conditioned side (±30° band: row 2 facade wall, up row 3, down row 6). It compares the face's clear-field U₀ and U_eff from <code>results.json</code> with the row: U₀ &gt; U_req fail, U_eff ≤ U_req pass, in between open, with the share of the bridge loss that would have to be junction loss (excluded by 2. § 3.); ζ &lt; 0 makes a pass open. It writes <code>ucheck.json</code>, <code>ucheck.txt</code> and an IDS 1.0 file: per row a <code>U_eff</code> and a <code>U0</code> specification on the fluxscape carrier mockup (<code>IfcBuildingElementProxy</code> / <code>Fluxscape</code> / <code>Manul_Fluxscape</code>, names to be settled in #63), and optionally specifications on <code>Pset_*Common.ThermalTransmittance</code> of IFC elements (<code>--elements strict|broad|off</code>). Rhino command <code>manul/manul_ucheck.py</code> (Manul U-check: Check, Tag), table data <code>manul/requirements_hu_9_2023.json</code> (rows 2–24, transcribed 2026-10-26), reference IDS in <code>docs/ids/</code>, headless test <code>manul/test_ucheck.py</code> (also in CI). <code>export_case.py</code> copies <code>ucheck.element</code> into <code>case.json</code> (<code>surfaces[].ucheck_element</code>).</li>
+<li><code>results.json</code>: <code>n_out</code>, the mean outward unit normal of each face (the vector the flux files already used). Numbers unchanged (#62).</li>
+<li>Repository logo in <code>docs/images/logo/</code> (SVG, PNG, PDF; plain and banded variants, with dark-mode versions) and a "Why Manul?" section at the end of the README (#90).</li>
+<li><code>manul/test_fluxscape_node.py</code>: Rhino-side regression test of the Grasshopper fluxscape component. It solves <code>test_wall</code> (with side and env tags) and the ISO 10211 fixtures, runs <code>fluxscape_creation_node.py</code> itself on each run's flux folder and measures the output solids with Rhino: lifted node mesh against the solver's surface heat flows and nodal T_min, U mode against the unit solves and coupling coefficients, fit mode against the recorded reconstruction deviations, outlines of the notched and holed faces, and <code>manul_rh.fluxscape.build()</code> (Manul Fluxscape) against the component. Run from the Script Editor; not in CI. 83/83 checks on macOS (#60).</li>
+</ul>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Lifted node mesh fluxscapes on faces with one flux sign could be baked inside out (closed and consistently oriented, but every normal inward), so Rhino shaded their inner faces. Both <code>manul_rh/fluxscape.py</code> (Manul Fluxscape) and the Grasshopper component flipped the mesh to the sign of the heat flow; every closed mesh now faces outward, as the fitted Breps already did. The heat direction stays in <code>fluxscape.sign</code>, and volumes and heat flows are unchanged (every reader takes |V|). ISO 10211 Case 3: 5 of 13 meshes were inside out before, none after (#89).</li>
+<li><code>manul_material.py</code>: when run as a script pasted into the editor, it fell back to a hard-coded path that held the account name. It now stops with a message to run it from its file, as Manul Boundary does (#71).</li>
+<li>Manul Run no longer leaves selected objects out of the case silently. A selected closed solid without <code>lambda</code> (and without <code>role</code>), for example one imported with <code>material_source = "IFC, no lambda"</code>, was not exported, and a solid with <code>lambda</code> that is not closed was skipped with one printed line; the solver then meshed what was left, so the space of the missing solid became a hole with adiabatic faces, a perfect insulator, and Q, U_eff and ζ came out too low without an error. Now the export stops before anything is written, lists these objects (name, layer, material and its source) and selects them; the option <code>ExportAnyway</code> (default No) exports without them and lists them in <code>case.json</code> under the new optional field <code>skipped</code> (<code>id</code>, <code>name</code>, <code>reason</code>), so the run says it is incomplete. Objects with <code>lambda</code> that are meshes or SubDs are reported the same way. Baked fluxscapes (<code>fluxscape.*</code> user text, <code>FLUXSCAPE*</code> layers) are not construction and are still ignored. Rhino-side test <code>manul/test_case_check.py</code> (#85).</li>
+<li><code>solve.py</code> prints the untagged (adiabatic) outer-face area together with the total outer area and its share, so a hole in the model shows in the summary (#85).</li>
+</ul>
+<h2 id="011-2026-10-26">[0.1.1] — 2026-10-26<a class="headerlink" href="#011-2026-10-26" title="Permanent link">&para;</a></h2>
+<p>Intermediate state during the fluxscape paper (milestone <code>v0.1.1</code>). The ISO 10211 fixture results are unchanged from 0.1.0 (see <em>Runs</em> below); <code>results.json</code> gains the clear-field fields of #30.</p>
+<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>export_case.py</code>: <code>case.json</code> stored the full path of the Rhino file in <code>source</code>, which contains the account name; it now stores the file name only. Run folders written before this still hold the full path (#3).</li>
+<li><code>manul_ifc_prep.py</code>: <code>&lt;name&gt;.manul.json</code> stored the full path of the IFC in <code>source</code>, which contains the account name; it now stores the file name only. Existing sidecars keep the full path until Manul Import rebuilds them (Rebuild, or delete the <code>.manul.json</code>) (#69).</li>
+<li><code>solve.build_mesh</code>: an outer face lying in the notch or hole of a concave or holed surface (inside its bounding box) was given that surface's boundary condition, or, when it was tagged itself and listed later, stopped the solver ("matches no face"). Faces are now matched after 2D meshing, and a surface with an <code>outline</code> takes a face only if the face's triangles lie in the outline; partial overlaps and faces on two surfaces are reported as warnings (ADR-0015, #53). Results of the ISO 10211 fixtures and <code>test_wall</code> are unchanged.</li>
+<li>Windows: <code>export_case.py</code> started the solver with Rhino's <code>PYTHONHOME</code> inherited from the Rhino process, so the conda interpreter loaded Rhino's standard library and failed (<code>SRE module mismatch</code>). It and <code>manul_import.py</code> (which already removed the variable) now launch the conda interpreter through <code>manul_env.child_env</code>, which also puts the env's DLL folders on <code>PATH</code> on Windows, as <code>conda activate</code> would.</li>
+<li><code>solve.build_mesh</code>: Gmsh 4.15.2 on macOS could leave a boundary-recovery node unregistered after 3D meshing, so elements referred to a node that <code>getNodes()</code> did not return (<code>IndexError</code>, extended vault at L−3). The solver now detects such nodes and re-registers them with <code>reclassifyNodes()</code>, with a warning; meshes without them are untouched (#1).</li>
+</ul>
+<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>rhino/manul-fluxscapes.rui</code>: the Rhino toolbar, moved here from <code>odv-hu/rhino</code> (<code>Toolbars/Fluxscapes.rui</code>) and renamed: file <code>manul-fluxscapes.rui</code>, toolbar Manul, with its GUIDs kept; seventh button Fluxscape for Manul Fluxscape (#42). The toolbar and the scripts it runs are now versioned together (#52).</li>
+<li>Clear-field reference per face in <code>results.json</code> (#30, ADR-0016): <code>U0_W_m2K</code>, <code>U0_method</code> (<code>clear-field-auto</code> / <code>user</code> / <code>none</code>), <code>U0_borrowed</code>, <code>U0_parts</code>, <code>dT_K</code>, <code>q0_W_m2</code>, <code>H_W_K</code> (= Q/ΔT), <code>U_eff_W_m2K</code> (= H/A), <code>zeta</code> (= U_eff/U₀ − 1), <code>clear_field_share</code>, <code>stack</code>, and a case summary <code>clear_field</code>. New <code>manul/clear_field.py</code>: the solver cuts 1D layer stacks through its own Gmsh model (no Rhino document), with the sample grid and clear-field rule of <code>convergence_sections.clear_field</code>, but compares build-ups by λ and thickness instead of solid names. <code>python clear_field.py &lt;run&gt;/case.json</code> adds the fields to an existing run without re-solving; on the recorded L+2 mesh studies it reproduces <code>zeta.csv</code> on 61/61 faces within 1.6 × 10⁻⁶. User U₀ per face (surface user text <code>U0</code> → <code>case.json</code> <code>surfaces[].U0</code>) or per pair of environments (document text <code>fluxscape.U0:&lt;env&gt;/&lt;env&gt;</code> → <code>case.json</code> <code>U0_pairs</code>). <code>test_regression.py</code>: U₀/ζ checks on <code>test_wall</code> (analytical, user values) and U₀/q₀ on ISO 10211 Cases 2–4. Heat flows and meshes unchanged.</li>
+<li>Coplanar pieces of one boundary (same <code>role</code>, <code>T</code>, <code>Rs</code>, <code>side</code>, <code>env</code>, <code>T_other</code>; one plane, construction on the same side; a shared edge) become one surface with one outline, so they get one fluxscape: Manul Boundary joins them when it tags (option <code>Merge</code>, default Yes; earlier surfaces keep their name, the pieces are recorded in <code>bc_merged_from</code>), and <code>export_case.py</code> joins what is still separate in the selection (<code>MERGE_SURFACES</code>, new optional <code>case.json</code> field <code>surfaces[].merged_from</code>). Shared code in <code>manul/manul_rh/boundaries.py</code>; Rhino-side test <code>manul/test_boundary_merge.py</code> (ADR-0014, #53).</li>
+<li><code>test_regression.py</code>: notch tier in the fast tier (three-solid slab with an L-shaped top surface; 11 checks).</li>
+<li>Solver progress: <code>solve.py</code> run from the command line prints timestamped stage lines (meshing, assembly, solve with conjugate-gradient iteration counts, unit solves, output) to stderr; <code>export_case.py</code> streams them and the summary into Rhino's command line while the solve runs, and no longer opens a console window on Windows. <code>solve.run()</code> called as a library (e.g. by <code>test_regression.py</code>) stays silent. Numerics unchanged.</li>
+<li><code>manul/manul_env.py</code>: shared interpreter lookup and child-process environment for the Rhino scripts; the <code>MANUL_PYTHON</code> environment variable overrides the platform default interpreter.</li>
+<li><code>docs/mockups/manul-records.html</code>: mockup of the records dashboard (#33), the U₀–U_eff plane with the ζ = 0 diagonal in the odv.hu design, filled with the Cube House (CESBP 2025), ISO 10211 Cases 2–4 and typology results (51 faces, 9 records); build scripts and data snapshot in <code>docs/mockups/build/</code>. Documentation only, no code change.</li>
+<li>GitHub Actions workflow <code>.github/workflows/release.yml</code>: pushing a tag <code>vX.Y.Z</code> checks that <code>manul_version.py</code>, README, STATUS and this file say X.Y.Z, runs the regression workflow on the tagged commit (Linux and Windows), publishes the GitHub release <em>Manul X.Y.Z</em> with this file's section for the version under <code>.github/release-header.md</code>, and closes the milestone named after the tag (#74).</li>
+<li>GitHub Actions workflow <code>.github/workflows/regression.yml</code>: fast and ISO tiers of <code>test_regression.py</code> on every push to <code>main</code>, every pull request and on demand (Linux, environment from <code>environment.yml</code>) (#20); on Windows for pushes to <code>main</code> and on demand, with Gmsh's LLVM-OpenMP build selected and checked in the log (#58).</li>
+</ul>
+<h3 id="changed_3">Changed<a class="headerlink" href="#changed_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Fluxscape node: <code>lifted_mesh_</code> now defaults to True, so an unconnected input gives the lifted node mesh, the quantitative representation (owner decision, #66, following #5). Set it to False to fit a surface for visuals. Canvases that left the input empty switch from the fit to the lifted mesh when they recompute; their fit inputs then no longer apply.</li>
+<li><code>environment.yml</code>: <code>ifcopenshell==0.9.0</code> instead of <code>=0.9.0</code>. Conda reads <code>=0.9.0</code> as <code>0.9.0*</code>, which a fresh environment resolves to <code>0.9.0post1</code> on all four platforms. The recorded results were produced with 0.9.0 (macOS <code>phd</code> env: build <code>py312he886fad_1</code>), which conda-forge has for linux-64, win-64, osx-64 and osx-arm64 (#66).</li>
+<li>Lifted node mesh is now the quantitative representation and listed as Tested in <code>STATUS.md</code> (was Experimental), on the mesh-study reconstruction evidence; the fitted Brep is for visuals (owner decision, #5). Documentation only; the node's default followed on 2026-10-26 (above).</li>
+<li><code>environment.yml</code>: BLAS fixed to OpenBLAS (<code>libblas=*=*openblas</code>) and <code>typing_extensions</code> added. OpenBLAS keeps MKL's Intel OpenMP runtime from sitting beside Gmsh's LLVM one on Windows, where the README now adds a step selecting Gmsh's LLVM-OpenMP build (the <code>intel</code> build needs <code>libomp140.x86_64.dll</code>, shipped only with Visual Studio, and does not load); <code>ifcopenshell</code> imports <code>typing_extensions</code> without declaring it. <code>test_regression.py --iso</code> with this environment on Windows: 32/32 primary checks passed (2026-10-25), the first recorded Windows run.</li>
+<li>README: Windows installation notes (fresh <code>conda env create</code>, conda 25 or later, elevated prompt for an all-users Anaconda) and <code>MANUL_PYTHON</code> in place of editing <code>PYTHON</code> in the scripts.</li>
+<li><code>environment.yml</code> pins the versions of the recorded results, all from conda-forge: numpy 2.4.1, scipy 1.18.1, gmsh and python-gmsh 4.15.2, scikit-fem 12.0.2, meshio 5.3.5, ifcopenshell 0.9.0, Python 3.12 (#21). Gmsh, scikit-fem and meshio were unpinned pip packages before. CI builds its environment from this file.</li>
+<li>Open bugs, limitations and next steps moved from <code>STATUS.md</code> to GitHub issues (#1–#19); <code>STATUS.md</code> keeps the evidence and an index of the issues. <code>AGENTS.md</code> describes how work is tied to issues and commits.</li>
+<li><code>STATUS.md</code> and the README quote Manul commit hashes only (four were <code>phd</code> hashes).</li>
+</ul>
+<h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>manul/_node_source_dump.py</code>, an unused dump of an older embedded version of the Fluxscape node (it still had the <code>delta_T</code> input that the Q/U mode replaced, ADR-0006); every function in it is in <code>fluxscape_creation_node.py</code> (#4).</li>
+</ul>
+<h3 id="runs-produced-since-010">Runs produced since 0.1.0<a class="headerlink" href="#runs-produced-since-010" title="Permanent link">&para;</a></h3>
+<p><code>solve.py</code> changed between 0.1.0 and 0.1.1: faces are matched after 2D meshing (ADR-0015, #53), unregistered element nodes are repaired with <code>reclassifyNodes()</code> (#1), the command line prints progress (#49), and <code>results.json</code> gains the clear-field fields (#30). On the ISO 10211 fixtures and <code>test_wall</code>, 0.1.0 and 0.1.1 give the same heat flows, temperatures and meshes (regression runs of both versions, #74).</p>
+<table>
+<thead>
+<tr>
+<th>Run suffix</th>
+<th>Used for</th>
+<th>Relation to 0.1.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eb7a1bb</code></td>
+<td>ISO 10211 Cases 1–4 re-exported from Rhino with face outlines (#2)</td>
+<td><code>solve.py</code> is that of 0.1.1 without the clear-field fields (<code>36a23c7</code>, #30), which change no heat flow or mesh. The runs record <code>manul_version</code> 0.1.0, the version string at that commit. <code>python manul/clear_field.py &lt;run&gt;/case.json</code> adds the clear-field fields without re-solving.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="010-2026-10-25">[0.1.0] — 2026-10-25<a class="headerlink" href="#010-2026-10-25" title="Permanent link">&para;</a></h2>
+<p>First versioned state. It is the code behind every result in the fluxscape paper (<code>phd/papers/fluxscape/fluxscape-v2.tex</code>); the evidence for each feature is in <code>STATUS.md</code>.</p>
+<h3 id="solver-manulsolvepy">Solver (<code>manul/solve.py</code>)<a class="headerlink" href="#solver-manulsolvepy" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Steady-state heat conduction on linear tetrahedra (Gmsh meshing of the exported STEP solids, scikit-fem assembly), with Robin, Dirichlet and adiabatic boundaries and automatic local mesh sizes per solid.</li>
+<li>Surface heat flows, surface temperature extremes and probes; unit solves per environment with coupling coefficients and weighting factors (ISO 10211 coupling).</li>
+<li>Flux files (<code>flux/fluxscape_&lt;face&gt;.txt</code>, <code>flux/unit_&lt;env&gt;/</code>) for the fluxscape node; zero-volume tetrahedra are dropped before assembly.</li>
+<li>The version is written into <code>results.json</code> (<code>manul_version</code>) and the first line of every flux file (new in this version; single source <code>manul/manul_version.py</code>).</li>
+</ul>
+<h3 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>manul/test_regression.py</code>: fast tier (<code>test_wall</code>, analytical) and <code>--iso</code> tier, which reproduces the ISO 10211:2017 Annex C reference values of Cases 1–4 (fixtures in <code>manul/fixtures/iso10211_case1..4/</code>).</li>
+<li><code>manul/convergence_study.py</code>: six-level mesh study with the ISO 10211 7.2.7 and C.2 checks.</li>
+</ul>
+<h3 id="rhino-and-grasshopper">Rhino and Grasshopper<a class="headerlink" href="#rhino-and-grasshopper" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Rhino commands: Manul Run (<code>export_case.py</code>), Boundary, Material, Point, Import (IFC), fluxscape tooltip.</li>
+<li>Fluxscape creation node (<code>fluxscape_creation_node.py</code>): lifted node mesh (quantitative representation) and area-weighted least-squares B-spline fit (smooth display), Q and U modes, 1D prism; face outlines with notched outer boundaries and interior holes.</li>
+<li><code>convergence_sections.py</code>: fluxscapes of a mesh study laid flat, sections, above/within/below maps, CSV export of reconstruction, ζ and area-share tables.</li>
+</ul>
+<h3 id="known-limitations">Known limitations<a class="headerlink" href="#known-limitations" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Fitted-surface extremes miss sharp flux peaks; read extremes from the solver nodes or the lifted mesh.</li>
+<li>ISO 10211 Case 1 (Dirichlet, singular corners) does not converge in heat flow and is not a reconstruction benchmark.</li>
+<li>On macOS, Gmsh 4.15.2 can leave element nodes unregistered on large multi-solid models (<code>IndexError</code> in <code>build_mesh</code>); the same cases mesh on Linux.</li>
+<li>Full list: <code>STATUS.md</code>, <em>Known bugs and limitations</em>.</li>
+</ul>
+<h3 id="runs-produced-before-the-version-string-existed">Runs produced before the version string existed<a class="headerlink" href="#runs-produced-before-the-version-string-existed" title="Permanent link">&para;</a></h3>
+<p>Run folders carry the commit they were solved at as a suffix (<code>…-manul-&lt;commit&gt;</code>). The solver of these commits is numerically identical to 0.1.0:</p>
+<table>
+<thead>
+<tr>
+<th>Run suffix</th>
+<th>Used for</th>
+<th>Relation to 0.1.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>271f101</code>, <code>c0630f0</code></td>
+<td>ISO 10211 regression and mesh studies; beam-and-block and panel typology studies</td>
+<td><code>solve.py</code> identical at both commits; the later changes (zero-volume tetrahedra, facet-lookup guard, <code>splu</code> guard for Dirichlet cases) only replace failures. Re-solving ISO 10211 Case 1 and Case 4 at L+0 with 0.1.0 reproduced the stored <code>results.json</code> (surface Q, T_min, T_max within 2 × 10⁻¹⁵, same node counts; 2026-10-25).</td>
+</tr>
+<tr>
+<td><code>99b77ae</code></td>
+<td>Prussian vault typology study</td>
+<td><code>solve.py</code> identical to 0.1.0 apart from the version string.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../validation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Validation and limits">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Validation and limits
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../about/" class="md-footer__link md-footer__link--next" aria-label="Next: About">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                About
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Balázs Fürtön · Budapest University of Technology and Economics (BME)
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      
+      
+    
+  </body>
+</html>

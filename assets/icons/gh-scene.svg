@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Scene">
+  <title>Scene</title>
+  <!-- Grasshopper component icon, 24 px grid: the tagged model (a solid with a boundary face and a paw) read out along an arrow -->
+  <path d="M2.5 8 L9 5 L15.5 8 L15.5 16.5 L9 19.5 L2.5 16.5 Z" fill="#B9B3AB" stroke="#4A3528" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M9 11 L15.5 8 L15.5 16.5 L9 19.5 Z" fill="#CD965C" stroke="#4A3528" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M2.5 8 L9 11 L9 19.5" fill="none" stroke="#4A3528" stroke-width="1.3" stroke-linejoin="round"/>
+  <ellipse cx="5.6" cy="14.4" rx="1.3" ry="1.05" fill="#4A3528"/><circle cx="4.2" cy="12.9" r="0.55" fill="#4A3528"/><circle cx="5.2" cy="12.0" r="0.55" fill="#4A3528"/><circle cx="6.4" cy="12.1" r="0.55" fill="#4A3528"/><circle cx="7.2" cy="13.1" r="0.55" fill="#4A3528"/>
+  <path d="M16.5 12 L21.5 12 M19 9.5 L21.5 12 L19 14.5" fill="none" stroke="#4A3528" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

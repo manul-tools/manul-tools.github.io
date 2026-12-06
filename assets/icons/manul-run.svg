@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Run solver">
+  <title>Run solver</title>
+  <!-- low, wide-set ears -->
+  <path d="M4 28 C3 21 6 15 11 14 C15 15 19 17 21 20 Z" fill="#E9CFA3" stroke="#4A3528" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M60 28 C61 21 58 15 53 14 C49 15 45 17 43 20 Z" fill="#E9CFA3" stroke="#4A3528" stroke-width="2" stroke-linejoin="round"/>
+  <!-- wide, flat head with a fluffy jaw -->
+  <path d="M32 17 C49 17 62 22 62 34 C62 44 55 50 46 53 L43 51.5 L40 55 L36 53 L32 57 L28 53 L24 55 L21 51.5 L18 53 C9 50 2 44 2 34 C2 22 15 17 32 17 Z" fill="#F4F1EC" stroke="#4A3528" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M13 25 C18 19 25 18 32 18 C39 18 46 19 51 25 C45 23 39 24 32 28 C25 24 19 23 13 25 Z" fill="#B9B3AB"/>
+  <g fill="#4A3528">
+    <circle cx="28" cy="21" r="1.1"/><circle cx="32" cy="20.5" r="1.1"/><circle cx="36" cy="21" r="1.1"/>
+    <circle cx="30" cy="24" r="0.9"/><circle cx="34" cy="24" r="0.9"/>
+  </g>
+  <g fill="none" stroke="#4A3528" stroke-width="2.4" stroke-linecap="round">
+    <path d="M4 35 C8 34 11 35 14 37"/><path d="M6 42 C9 41 12 42 15 44"/>
+    <path d="M60 35 C56 34 53 35 50 37"/><path d="M58 42 C55 41 52 42 49 44"/>
+  </g>
+  <g stroke="#4A3528" stroke-width="1.6">
+    <circle cx="21" cy="29" r="5.2" fill="#F2D21B"/>
+    <circle cx="43" cy="29" r="5.2" fill="#F2D21B"/>
+  </g>
+  <circle cx="22.3" cy="30.2" r="2.9" fill="#2B1D16"/>
+  <circle cx="41.7" cy="30.2" r="2.9" fill="#2B1D16"/>
+  <path d="M29 34.5 L35 34.5 L32 38 Z" fill="#E59A8C" stroke="#4A3528" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M21 41 C26 39.5 29 40.5 32 40 C35 40.5 38 39.5 43 41 L39 51 C36 53.5 28 53.5 25 51 Z"
+        fill="#7B2E3E" stroke="#2B1D16" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M26 50 C27 46.5 30 45.5 32 46 C34 45.5 37 46.5 38 50 C35 52.3 29 52.3 26 50 Z" fill="#E7889A"/>
+  <path d="M24.5 41.2 L26 44.5 L27.4 40.6 Z M39.5 41.2 L38 44.5 L36.6 40.6 Z" fill="#FFFFFF"/>
+</svg>

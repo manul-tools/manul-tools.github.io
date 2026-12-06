@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Manul Section">
+  <title>Manul Section</title>
+  <defs>
+    <clipPath id="junction"><path d="M5 4 H27 V37 H60 V59 H5 Z"/></clipPath>
+  </defs>
+  <!-- a wall-slab junction in section, cold outside (left, bottom), warm in the inner
+       corner; the temperature bands of the sheet, from blue to terracotta -->
+  <g clip-path="url(#junction)" stroke="none">
+    <rect x="0" y="0" width="64" height="64" fill="#3E5F8F"/>
+    <path d="M10 0 C10 38 18 53 64 55 L64 0 Z" fill="#8FAAC8"/>
+    <path d="M14.5 0 C14.5 35 22 49 64 50.5 L64 0 Z" fill="#E9E4DA"/>
+    <path d="M19 0 C19 32 26 45 64 46 L64 0 Z" fill="#E2B08A"/>
+    <path d="M23.2 0 C23.2 30 30 41 64 41.5 L64 0 Z" fill="#B65A4D"/>
+  </g>
+  <!-- isotherms -->
+  <g fill="none" stroke="#4A3528" stroke-width="1.3" clip-path="url(#junction)">
+    <path d="M14.5 0 C14.5 35 22 49 64 50.5"/>
+    <path d="M19 0 C19 32 26 45 64 46"/>
+  </g>
+  <path d="M5 4 H27 V37 H60 V59 H5 Z" fill="none" stroke="#4A3528" stroke-width="2.4" stroke-linejoin="round"/>
+</svg>

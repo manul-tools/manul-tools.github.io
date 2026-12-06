@@ -1,0 +1,2634 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Thermal-bridge analysis and fluxscapes in Rhino 9 and Grasshopper">
+      
+      
+        <meta name="author" content="Balázs Fürtön">
+      
+      
+        <link rel="canonical" href="https://manul-tools.github.io/reference/components/">
+      
+      
+      
+      
+        <link rel="prev" href="../commands/">
+      
+      
+        <link rel="next" href="../../validation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="zensical-0.1.3">
+    
+    
+      
+        <title>Grasshopper components - Manul</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.e2cf241e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/manul.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Manul" class="md-header__button md-logo" aria-label="Manul" data-md-component="logo">
+      
+  <img src="../../assets/favicon.svg" alt="Manul">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Manul
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Grasshopper components
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Manul" class="md-nav__button md-logo" aria-label="Manul" data-md-component="logo">
+      
+  <img src="../../assets/favicon.svg" alt="Manul">
+
+    </a>
+    Manul
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Download
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Install
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/rhino/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In Rhino
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/grasshopper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In Grasshopper
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Concepts
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Concepts
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/fluxscapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fluxscapes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/clear-field/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  U₀, U_eff and ζ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/surface-temperature/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Surface temperature
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/transient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Transient runs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Results and records
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rhino commands
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Grasshopper components
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Grasshopper components
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#model" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Model
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#material" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Material
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Solid
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scene" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Scene
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Tags
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundaries
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Boundaries">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Environment
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#boundary-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Boundary Series
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exposed-faces" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Exposed Faces
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Boundary
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Probe
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solve_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Solve
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Solve">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#case" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Case
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Solve
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Results
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#records" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Records
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Records">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#record" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Record
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Database
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fluxscapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fluxscapes
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fluxscapes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fluxscape" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Fluxscape
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#surface-temperature" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Surface Temperature
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Runs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Validation and limits
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#model" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Model
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#material" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Material
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Solid
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scene" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Scene
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Tags
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundaries
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Boundaries">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Environment
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#boundary-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Boundary Series
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exposed-faces" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Exposed Faces
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Boundary
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Probe
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solve_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Solve
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Solve">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#case" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Case
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Solve
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Results
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#records" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Records
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Records">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#record" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Record
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Database
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fluxscapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fluxscapes
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fluxscapes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fluxscape" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Fluxscape
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#surface-temperature" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Surface Temperature
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manul Runs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../commands/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="grasshopper-components">Grasshopper components<a class="headerlink" href="#grasshopper-components" title="Permanent link">&para;</a></h1>
+<p>The plugin adds a <strong>Manul</strong> tab to Grasshopper with five groups. Input names follow Ladybug Tools: <code>_required</code>, <code>optional_</code>, and <code>_with_default_</code>. Every component also has an <code>out</code> output with its report.</p>
+<div class="admonition note">
+<p class="admonition-title">Generated page</p>
+<p>This page is generated from the components' specifications, so names, inputs and help texts match the installed version.</p>
+</div>
+<h2 id="model">Model<a class="headerlink" href="#model" title="Permanent link">&para;</a></h2>
+<h3 id="material">Manul Material<a class="headerlink" href="#material" title="Permanent link">&para;</a></h3>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-material.svg" width="32" /></p>
+<p>A Manul material: conductivity lambda and, for the record and the Glaser check, density, heat capacity and vapour resistance. Without lambda_ the name is looked up in ISO 10456 Table 3 and your own materials (Manul Material's library), interpolated by density_.</p>
+<p><strong>Inputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Access</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_name</code></td>
+<td>item</td>
+<td>str</td>
+<td>Material name. Looked up in the library when lambda_ is not given.</td>
+</tr>
+<tr>
+<td><code>lambda_</code></td>
+<td>item</td>
+<td>float</td>
+<td>Thermal conductivity, W/(m K). Overrides the library.</td>
+</tr>
+<tr>
+<td><code>density_</code></td>
+<td>item</td>
+<td>float</td>
+<td>Density, kg/m3: picks / interpolates the library row (ISO 10456, 8.1).</td>
+</tr>
+<tr>
+<td><code>cp_</code></td>
+<td>item</td>
+<td>float</td>
+<td>Specific heat capacity, J/(kg K) (record only).</td>
+</tr>
+<tr>
+<td><code>mu_</code></td>
+<td>item</td>
+<td>float</td>
+<td>Water vapour resistance factor, dry cup (Glaser check).</td>
+</tr>
+<tr>
+<td><code>mu_wet_</code></td>
+<td>item</td>
+<td>float</td>
+<td>Water vapour resistance factor, wet cup.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>material</code></td>
+<td>Manul Material.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="solid">Manul Solid<a class="headerlink" href="#solid" title="Permanent link">&para;</a></h3>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-solid.svg" width="32" /></p>
+<p>Manul solids: closed Breps with a material. Open Breps are an error, not skipped (their space would be a perfect insulator).</p>
+<p><strong>Inputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Access</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_geo</code></td>
+<td>list</td>
+<td>Brep</td>
+<td>Closed Breps (or extrusions).</td>
+</tr>
+<tr>
+<td><code>_material</code></td>
+<td>list</td>
+<td>any</td>
+<td>Manul Material: one for all, or one per Brep.</td>
+</tr>
+<tr>
+<td><code>name_</code></td>
+<td>list</td>
+<td>str</td>
+<td>Names: one per Brep, or one prefix (numbered). Default: the material name.</td>
+</tr>
+<tr>
+<td><code>mesh_size_</code></td>
+<td>item</td>
+<td>float</td>
+<td>Local mesh size in m (optional).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>solids</code></td>
+<td>Manul Solids.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scene">Manul Scene<a class="headerlink" href="#scene" title="Permanent link">&para;</a></h3>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-scene.svg" width="32" /></p>
+<p>The Manul scene of the Rhino document (#238): every tagged solid, boundary and point, read as Manul Run reads them, so a model tagged by hand (Manul Properties, the Rhino commands) can be analysed procedurally here: feed solids, boundaries and probes into Manul Case. Recomputes by itself when the model changes (live_). Do not bake a case downstream of it while live_ is on: the bake would change the scene it reads.</p>
+<p><strong>Inputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Access</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>layer_</code></td>
+<td>item</td>
+<td>str</td>
+<td>Only objects on this layer and the layers below it (full path, e.g. Manul::walls). Default: the whole document.</td>
+</tr>
+<tr>
+<td><code>visible_</code></td>
+<td>item</td>
+<td>bool</td>
+<td>True: only visible objects (default False: hidden ones too).</td>
+</tr>
+<tr>
+<td><code>live_</code></td>
+<td>item</td>
+<td>bool</td>
+<td>True (default) recomputes when the model or its Manul tags change.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>solids</code></td>
+<td>Manul Solids.</td>
+</tr>
+<tr>
+<td><code>boundaries</code></td>
+<td>Manul Boundaries.</td>
+</tr>
+<tr>
+<td><code>probes</code></td>
+<td>Manul Probes (probes and 1D U-value points).</td>
+</tr>
+<tr>
+<td><code>solid_geo</code></td>
+<td>The solids' Breps, in the order of solids.</td>
+</tr>
+<tr>
+<td><code>boundary_geo</code></td>
+<td>The boundaries' surfaces, in the order of boundaries.</td>
+</tr>
+<tr>
+<td><code>point_geo</code></td>
+<td>The points, in the order of probes.</td>
+</tr>
+<tr>
+<td><code>envs</code></td>
+<td>Environment names.</td>
+</tr>
+<tr>
+<td><code>env_T</code></td>
+<td>Temperature of each environment's robin faces, C (None when they have none, "varies" when they differ).</td>
+</tr>
+<tr>
+<td><code>analysis</code></td>
+<td>steady or transient (Manul Properties, Scene tab).</td>
+</tr>
+<tr>
+<td><code>mesh_size</code></td>
+<td>Global mesh size of the model, m (None: diagonal / 20).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tags">Manul Tags<a class="headerlink" href="#tags" title="Permanent link">&para;</a></h3>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-tags.svg" width="32" /></p>
+<p>Manul objects from tagged Rhino objects (the Rhino commands' route): solids with lambda, analysis surfaces with role, probe and 1D points, read as Manul Run reads them, so the two routes mix.</p>
+<p><strong>Inputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Access</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_objects</code></td>
+<td>list</td>
+<td>Guid</td>
+<td>Rhino objects (referenced geometry; type hint Guid).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>solids</code></td>
+<td>Manul Solids.</td>
+</tr>
+<tr>
+<td><code>boundaries</code></td>
+<td>Manul Boundaries.</td>
+</tr>
+<tr>
+<td><code>probes</code></td>
+<td>Manul Probes.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="boundaries">Boundaries<a class="headerlink" href="#boundaries" title="Permanent link">&para;</a></h2>
+<h3 id="environment">Manul Environment<a class="headerlink" href="#environment" title="Permanent link">&para;</a></h3>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-environment.svg" width="32" /></p>
+<p>A Manul environment: a name and one temperature. Robin boundaries with the same environment are one room / the outside for the unit solves and the fluxscape U mode.</p>
+<p><strong>Inputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Access</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_name</code></td>
+<td>item</td>
+<td>str</td>
+<td>Environment name, e.g. room, exterior.</td>
+</tr>
+<tr>
+<td><code>_T</code></td>
+<td>item</td>
+<td>float</td>
+<td>Air temperature, C.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>env</code></td>
+<td>Manul Environment.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="boundary-series">Manul Boundary Series<a class="headerlink" href="#boundary-series" title="Permanent link">&para;</a></h3>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-boundary-series.svg" width="32" /></p>
+<p>A temperature time series from Ladybug onto Manul boundaries (#216, ADR-0042): a data collection (dry bulb from Import EPW, sol-air temperature per face, zone air temperature from an EnergyPlus run) written onto the selected boundaries (their own series) or onto an environment (the series of every face of that environment without its own). The analysis period gives the calendar time. Used when the project is transient (Manul Properties, Scene tab).</p>
+<p><strong>Inputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Access</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_data</code></td>
+<td>item</td>
+<td>any</td>
+<td>A Ladybug data collection of temperatures (C, F or K).</td>
+</tr>
+<tr>
+<td><code>boundaries_</code></td>
+<td>list</td>
+<td>Guid</td>
+<td>Manul boundaries (Rhino surfaces with role robin / dirichlet; type hint Guid): each gets this series as its own.</td>
+</tr>
+<tr>
+<td><code>env_</code></td>
+<td>item</td>
+<td>str</td>
+<td>Or an environment name: the series of the environment.</td>
+</tr>
+<tr>
+<td><code>_write</code></td>
+<td>item</td>
+<td>bool</td>
+<td>True writes the series into the Rhino document (one undo step).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>series</code></td>
+<td>The stored series (JSON), as written.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exposed-faces">Manul Exposed Faces<a class="headerlink" href="#exposed-faces" title="Permanent link">&para;</a></h3>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-exposed-faces.svg" width="32" /></p>
+<p>The exposed faces of a set of solids: every face trimmed to the part no other solid touches (Manul Boundary's Trim = Exposed rule), with its orientation. Pick the ones you need by direction_ or with List Item.</p>
+<p><strong>Inputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Access</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_solids</code></td>
+<td>list</td>
+<td>any</td>
+<td>Manul Solids or closed Breps.</td>
+</tr>
+<tr>
+<td><code>direction_</code></td>
+<td>list</td>
+<td>str</td>
+<td>Keep only these orientations: +X, -X, +Y, -Y, +Z, -Z (several allowed). Default: all.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>faces</code></td>
+<td>Exposed face pieces (one-face Breps).</td>
+</tr>
+<tr>
+<td><code>orientation</code></td>
+<td>+X ... -Z, n(x,y,z) or curved, per face.</td>
+</tr>
+<tr>
+<td><code>normal</code></td>
+<td>Outward unit normal per face (away from the construction).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="boundary">Manul Boundary<a class="headerlink" href="#boundary" title="Permanent link">&para;</a></h3>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-boundary.svg" width="32" /></p>
+<p>Manul boundaries (analysis surfaces). Robin: an environment and Rs, by default ISO 6946 Table 7 by the direction of heat flow (from the face normal and the season, resolved in Manul Case, where the solids are known). Dirichlet: a fixed surface temperature T_.</p>
+<p><strong>Inputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Access</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_faces</code></td>
+<td>list</td>
+<td>Brep</td>
+<td>Surfaces lying on outer faces of the solids (e.g. from Manul Exposed Faces).</td>
+</tr>
+<tr>
+<td><code>_kind_</code></td>
+<td>item</td>
+<td>str</td>
+<td>interior (default), exterior or adjacent (an adjacent colder room): gives side (int / ext) and the Rs rule, as Manul Boundary's Side option.</td>
+</tr>
+<tr>
+<td><code>env_</code></td>
+<td>item</td>
+<td>any</td>
+<td>Manul Environment. Default: interior 20 C, exterior 0 C, adjacent 10 C.</td>
+</tr>
+<tr>
+<td><code>Rs_</code></td>
+<td>item</td>
+<td>float</td>
+<td>Surface resistance, m2K/W. Default: ISO 6946 by method_.</td>
+</tr>
+<tr>
+<td><code>method_</code></td>
+<td>item</td>
+<td>str</td>
+<td>table7 (default) or annexC.</td>
+</tr>
+<tr>
+<td><code>season_</code></td>
+<td>item</td>
+<td>str</td>
+<td>heating (default) or cooling: the direction of heat flow for Rsi.</td>
+</tr>
+<tr>
+<td><code>T_</code></td>
+<td>item</td>
+<td>float</td>
+<td>Fixed surface temperature, C: makes the faces Dirichlet boundaries.</td>
+</tr>
+<tr>
+<td><code>name_</code></td>
+<td>list</td>
+<td>str</td>
+<td>Names: one per face, or one prefix (numbered). Default from kind.</td>
+</tr>
+<tr>
+<td><code>U0_</code></td>
+<td>item</td>
+<td>float</td>
+<td>User U0 of these faces, W/m2K (replaces the solver's clear field).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>boundaries</code></td>
+<td>Manul Boundaries.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="probe">Manul Probe<a class="headerlink" href="#probe" title="Permanent link">&para;</a></h3>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-probe.svg" width="32" /></p>
+<p>Manul probes: points where the solver reports the temperature, or 1D U-value points (kind_ U0) whose layer stack is traced for the U0 prism of the fluxscape node.</p>
+<p><strong>Inputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Access</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_points</code></td>
+<td>list</td>
+<td>Point3d</td>
+<td>Points.</td>
+</tr>
+<tr>
+<td><code>kind_</code></td>
+<td>item</td>
+<td>str</td>
+<td>probe (default) or U0 (1D U-value point on an analysis surface).</td>
+</tr>
+<tr>
+<td><code>name_</code></td>
+<td>list</td>
+<td>str</td>
+<td>Names: one per point, or one prefix (numbered).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>probes</code></td>
+<td>Manul Probes.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="solve_1">Solve<a class="headerlink" href="#solve_1" title="Permanent link">&para;</a></h2>
+<h3 id="case">Manul Case<a class="headerlink" href="#case" title="Permanent link">&para;</a></h3>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-case.svg" width="32" /></p>
+<p>A Manul case from solids, boundaries and probes, checked as Manul Run checks a selection (plus unique face names and Rs). Coplanar pieces of one boundary are merged, the automatic Rs resolved, 1D points traced. bake_ writes it into the model as tagged objects that the Rhino commands and Manul Run read (ADR-0012).</p>
+<p><strong>Inputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Access</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_solids</code></td>
+<td>list</td>
+<td>any</td>
+<td>Manul Solids.</td>
+</tr>
+<tr>
+<td><code>_boundaries</code></td>
+<td>list</td>
+<td>any</td>
+<td>Manul Boundaries.</td>
+</tr>
+<tr>
+<td><code>probes_</code></td>
+<td>list</td>
+<td>any</td>
+<td>Manul Probes.</td>
+</tr>
+<tr>
+<td><code>name_</code></td>
+<td>item</td>
+<td>str</td>
+<td>Case label: becomes part of the run folder name. Default: from parameters_.</td>
+</tr>
+<tr>
+<td><code>parameters_</code></td>
+<td>list</td>
+<td>str</td>
+<td>Parameters of a study as name=value (e.g. d_ins=0.15); recorded in case.json and in Manul Results.</td>
+</tr>
+<tr>
+<td><code>mesh_size_</code></td>
+<td>item</td>
+<td>float</td>
+<td>Global mesh size, m. Default: model diagonal / 20.</td>
+</tr>
+<tr>
+<td><code>merge_</code></td>
+<td>item</td>
+<td>bool</td>
+<td>Merge coplanar pieces of one boundary (default True, ADR-0014).</td>
+</tr>
+<tr>
+<td><code>bake_</code></td>
+<td>item</td>
+<td>bool</td>
+<td>True bakes the case as tagged objects to &lt;layer_&gt;::&lt;name&gt;.</td>
+</tr>
+<tr>
+<td><code>layer_</code></td>
+<td>item</td>
+<td>str</td>
+<td>Bake layer, default Manul.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>case</code></td>
+<td>Manul Case (None when it has errors).</td>
+</tr>
+<tr>
+<td><code>ok</code></td>
+<td>True when the case has no errors.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="solve">Manul Solve<a class="headerlink" href="#solve" title="Permanent link">&para;</a></h3>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-solve.svg" width="32" /></p>
+<p>Solves Manul cases with the open solver, in the background (Rhino stays responsive): one numbered run folder per case, as Manul Run writes them. A case solved before (same geometry, materials, boundaries, solver version) is not solved again: its run is reused (#38). The component recomputes itself when a run finishes.</p>
+<p><strong>Inputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Access</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_cases</code></td>
+<td>list</td>
+<td>any</td>
+<td>Manul Cases (a list solves a sweep).</td>
+</tr>
+<tr>
+<td><code>folder_</code></td>
+<td>item</td>
+<td>str</td>
+<td>Folder of the runs. Default: &lt;folder of the .gh, else the .3dm&gt;/fluxscape/&lt;its name&gt;.</td>
+</tr>
+<tr>
+<td><code>_run</code></td>
+<td>item</td>
+<td>bool</td>
+<td>True solves what is not solved yet. False shows the runs already solved and cancels queued cases (a running solve finishes).</td>
+</tr>
+<tr>
+<td><code>parallel_</code></td>
+<td>item</td>
+<td>int</td>
+<td>Solves at a time (default 1; memory, not cores, is the limit).</td>
+</tr>
+<tr>
+<td><code>python_</code></td>
+<td>item</td>
+<td>str</td>
+<td>Solver interpreter. Default: MANUL_PYTHON, ~/.manul/config.json, the conda env.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>runs</code></td>
+<td>Run folder per case (None while pending).</td>
+</tr>
+<tr>
+<td><code>flux</code></td>
+<td>flux/ folder per solved case: feed the fluxscape node.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>solved / cached / queued / running / failed / cancelled / not solved, per case.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="results">Manul Results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h3>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-results.svg" width="32" /></p>
+<p>Results of solved runs (results.json) per face: A, Q, U0, U_eff, zeta, T_min, with the case parameters; one row per run and face. csv_ writes the table for a spreadsheet.</p>
+<p><strong>Inputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Access</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_runs</code></td>
+<td>list</td>
+<td>str</td>
+<td>Run folders (Manul Solve runs).</td>
+</tr>
+<tr>
+<td><code>faces_</code></td>
+<td>list</td>
+<td>str</td>
+<td>Only these faces (names). Default: all.</td>
+</tr>
+<tr>
+<td><code>csv_</code></td>
+<td>item</td>
+<td>str</td>
+<td>Write the table to this CSV file.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run</code></td>
+<td>Run name per row.</td>
+</tr>
+<tr>
+<td><code>face</code></td>
+<td>Face per row.</td>
+</tr>
+<tr>
+<td><code>A</code></td>
+<td>Area, m2.</td>
+</tr>
+<tr>
+<td><code>Q</code></td>
+<td>Heat flow into the solid, W.</td>
+</tr>
+<tr>
+<td><code>U0</code></td>
+<td>Clear-field U0, W/m2K.</td>
+</tr>
+<tr>
+<td><code>U_eff</code></td>
+<td>U_eff, W/m2K.</td>
+</tr>
+<tr>
+<td><code>zeta</code></td>
+<td>zeta = q_avg / q0 - 1.</td>
+</tr>
+<tr>
+<td><code>T_min</code></td>
+<td>Lowest surface temperature, C.</td>
+</tr>
+<tr>
+<td><code>parameters</code></td>
+<td>Case parameters per row (name=value; ...).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="records">Records<a class="headerlink" href="#records" title="Permanent link">&para;</a></h2>
+<h3 id="record">Manul Record<a class="headerlink" href="#record" title="Permanent link">&para;</a></h3>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-record.svg" width="32" /></p>
+<p>A result record of a solved run (#31, #32): what the run represents (annotations), its provenance and the derived values per face (A, H, U0, U_eff, zeta), the area-weighted values per side and, for details, Psi. Shows the record before _write; refuses one that does not meet schema/record-0.1.json. Writes &lt;db&gt;/records/&lt;id&gt;/; the same run written again updates its record.</p>
+<p><strong>Inputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Access</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_run</code></td>
+<td>item</td>
+<td>str</td>
+<td>Run folder (Manul Solve runs; a flux/ folder is taken as its run).</td>
+</tr>
+<tr>
+<td><code>_db_folder</code></td>
+<td>item</td>
+<td>str</td>
+<td>Database folder (records/ inside).</td>
+</tr>
+<tr>
+<td><code>_scope</code></td>
+<td>item</td>
+<td>str</td>
+<td>building, facade, element or detail.</td>
+</tr>
+<tr>
+<td><code>name_</code></td>
+<td>item</td>
+<td>str</td>
+<td>Record name. Default: the run's case name.</td>
+</tr>
+<tr>
+<td><code>study_</code></td>
+<td>item</td>
+<td>str</td>
+<td>Study: groups records on the dashboard (a paper, a project).</td>
+</tr>
+<tr>
+<td><code>typology_</code></td>
+<td>item</td>
+<td>str</td>
+<td>Building typology (free text).</td>
+</tr>
+<tr>
+<td><code>junction_</code></td>
+<td>item</td>
+<td>str</td>
+<td>ISO 14683 junction code (R, B, C, IF, IW, GF, P, W ...) for details.</td>
+</tr>
+<tr>
+<td><code>element_</code></td>
+<td>item</td>
+<td>str</td>
+<td>wall, roof, floor, slab-edge, window-reveal ...</td>
+</tr>
+<tr>
+<td><code>intervention_</code></td>
+<td>item</td>
+<td>str</td>
+<td>new, existing, renovated or validation.</td>
+</tr>
+<tr>
+<td><code>junction_length_</code></td>
+<td>item</td>
+<td>float</td>
+<td>Junction length l, m: a detail gets Psi = delta H / l.</td>
+</tr>
+<tr>
+<td><code>source_</code></td>
+<td>item</td>
+<td>str</td>
+<td>Publication or report the result belongs to.</td>
+</tr>
+<tr>
+<td><code>notes_</code></td>
+<td>item</td>
+<td>str</td>
+<td>Notes.</td>
+</tr>
+<tr>
+<td><code>meta_</code></td>
+<td>list</td>
+<td>str</td>
+<td>More annotations as key=value (pair_id, structure, country, lod, year, tags ...).</td>
+</tr>
+<tr>
+<td><code>geometry_</code></td>
+<td>item</td>
+<td>bool</td>
+<td>Copy case.step into the record (the designer's work: default False).</td>
+</tr>
+<tr>
+<td><code>_write</code></td>
+<td>item</td>
+<td>bool</td>
+<td>True writes the record.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Record id (slug + run digest).</td>
+</tr>
+<tr>
+<td><code>folder</code></td>
+<td>Record folder (after _write).</td>
+</tr>
+<tr>
+<td><code>U0</code></td>
+<td>Area-weighted U0 per side, W/m2K.</td>
+</tr>
+<tr>
+<td><code>U_eff</code></td>
+<td>Area-weighted U_eff per side, W/m2K.</td>
+</tr>
+<tr>
+<td><code>zeta</code></td>
+<td>zeta per side.</td>
+</tr>
+<tr>
+<td><code>psi</code></td>
+<td>Psi of a detail, W/(m K).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="database">Manul Database<a class="headerlink" href="#database" title="Permanent link">&para;</a></h3>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-database.svg" width="32" /></p>
+<p>The records database (#33): index.json / index.csv and the U0-U_eff dashboard (one HTML page: every face a point, the zeta = 0 diagonal, area-weighted marks per record, Psi of details).</p>
+<p><strong>Inputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Access</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_db_folder</code></td>
+<td>item</td>
+<td>str</td>
+<td>Database folder.</td>
+</tr>
+<tr>
+<td><code>_build</code></td>
+<td>item</td>
+<td>bool</td>
+<td>True writes the index and the dashboard.</td>
+</tr>
+<tr>
+<td><code>open_</code></td>
+<td>item</td>
+<td>bool</td>
+<td>True opens the dashboard in the browser after building it.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dashboard</code></td>
+<td>dashboard.html.</td>
+</tr>
+<tr>
+<td><code>csv</code></td>
+<td>index.csv (one row per face).</td>
+</tr>
+<tr>
+<td><code>records</code></td>
+<td>Record ids.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fluxscapes">Fluxscapes<a class="headerlink" href="#fluxscapes" title="Permanent link">&para;</a></h2>
+<h3 id="fluxscape">Manul Fluxscape<a class="headerlink" href="#fluxscape" title="Permanent link">&para;</a></h3>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-fluxscape.svg" width="32" /></p>
+<p>Fluxscapes from flux files: closed solids whose height is the normal heat flux and whose volume is the heat flow (V / s = Q). Feed Manul Solve's flux output or flux folders.</p>
+<p><strong>Inputs:</strong> <code>_file_path</code>, <code>_u_count_</code>, <code>_v_count_</code>, <code>_height_scale_</code>, <code>_mode_</code>, <code>driver_</code>, <code>lifted_mesh_</code>, <code>use_edge_nodes_</code>, <code>_smoothing_</code>, <code>_edge_grading_</code>, <code>_follow_mesh_</code>, <code>Ti_</code>, <code>Te_</code>, <code>Rsi_</code>, <code>bake_</code>, <code>_layer_</code></p>
+<p><strong>Outputs:</strong> <code>surf</code>, <code>mesh</code>, <code>pts</code>, <code>solid</code>, <code>solid_1d</code></p>
+<h3 id="surface-temperature">Manul Surface Temperature<a class="headerlink" href="#surface-temperature" title="Permanent link">&para;</a></h3>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-surface-temperature.svg" width="32" /></p>
+<p>The surface-temperature object of a solved run (ADR-0028): T_s or f_Rsi of every face lifted as a mesh.</p>
+<p><strong>Inputs:</strong> <code>_file_path</code>, <code>_mode_</code>, <code>_height_scale_</code>, <code>datum_</code>, <code>bake_</code>, <code>_layer_</code>, <code>manul_folder_</code></p>
+<p><strong>Outputs:</strong> <code>mesh</code>, <code>solid</code></p>
+<h3 id="runs">Manul Runs<a class="headerlink" href="#runs" title="Permanent link">&para;</a></h3>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-runs.svg" width="32" /></p>
+<p>Picks a run of a model's run folder (latest.txt by default) and lists its flux files.</p>
+<p><strong>Inputs:</strong> <code>root</code>, <code>pick</code></p>
+<p><strong>Outputs:</strong> <code>run_name</code>, <code>folder</code>, <code>files</code>, <code>runs</code></p>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../commands/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Rhino commands">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Rhino commands
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../validation/" class="md-footer__link md-footer__link--next" aria-label="Next: Validation and limits">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Validation and limits
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Balázs Fürtön · Budapest University of Technology and Economics (BME)
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      
+      
+    
+  </body>
+</html>

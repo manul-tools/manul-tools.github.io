@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Fluxscape tooltip">
+  <title>Fluxscape tooltip</title>
+  <g transform="translate(32 32) scale(0.93) translate(-31 -32) rotate(-36 31 32)" stroke="#4A3528" stroke-linejoin="round" stroke-linecap="round">
+    <!-- thick ringed tail -->
+    <path d="M12 28 C5 28 -2 29 -5 32 C-6.5 34.5 -5 37 -2 36.5 C3 35.5 7 35.5 12 36 Z" fill="#CFC8BE" stroke-width="2"/>
+    <path d="M-4.5 31.8 L-2.8 36.5 M0.2 29.6 L1.4 35.6 M4.6 28.6 L5.4 35.4" stroke-width="2.6"/>
+    <!-- hind paws, up in the air -->
+    <ellipse cx="15" cy="18.8" rx="4.6" ry="3.8" fill="#E9B98A" stroke-width="1.8"/>
+    <ellipse cx="15" cy="45.2" rx="4.6" ry="3.8" fill="#E9B98A" stroke-width="1.8"/>
+    <!-- round body, belly up -->
+    <ellipse cx="28" cy="32" rx="19" ry="14.5" fill="#CFC8BE" stroke-width="2.2"/>
+    <ellipse cx="26.5" cy="32" rx="14" ry="10" fill="#F7F3EE" stroke="none"/>
+    <!-- front paws folded on the chest -->
+    <ellipse cx="40" cy="23.5" rx="4" ry="3.2" fill="#E9B98A" stroke-width="1.8"/>
+    <ellipse cx="40" cy="40.5" rx="4" ry="3.2" fill="#E9B98A" stroke-width="1.8"/>
+    <!-- low, side-set ears -->
+    <!-- ears on the crown side, low and wide-set -->
+    <path d="M52.5 22.5 C53.5 18.5 57.5 18 59.5 21.5 C59.8 23 59.4 24.5 58.5 25.5 Z M52.5 41.5 C53.5 45.5 57.5 46 59.5 42.5 C59.8 41 59.4 39.5 58.5 38.5 Z" fill="#E9CFA3" stroke-width="1.8"/>
+    <!-- wide, flat head; the cat lies on its back, so the crown points away
+         from the body and the chin towards the chest -->
+    <ellipse cx="50.5" cy="32" rx="9.5" ry="12.5" fill="#D9D3CB" stroke-width="2.2"/>
+    <!-- white muzzle and chin, towards the chest -->
+    <ellipse cx="45.5" cy="32" rx="4.6" ry="7" fill="#FBF8F4" stroke="none"/>
+    <!-- crown spots -->
+    <g fill="#4A3528" stroke="none">
+      <circle cx="56.5" cy="28.5" r="0.95"/><circle cx="57.3" cy="32" r="0.95"/><circle cx="56.5" cy="35.5" r="0.95"/>
+    </g>
+    <!-- eyes squeezed shut, curving towards the crown -->
+    <path d="M50.5 24.8 C53 26 53 29 50.5 30.2 M50.5 33.8 C53 35 53 38 50.5 39.2" fill="none" stroke-width="2"/>
+    <!-- nose and mouth, upside down -->
+    <path d="M48.2 30.4 L48.2 33.6 L46.1 32 Z" fill="#E59A8C" stroke-width="1"/>
+    <path d="M45.9 32 C44.6 32 43.8 30.9 43.5 29.8 M45.9 32 C44.6 32 43.8 33.1 43.5 34.2" fill="none" stroke-width="1.3"/>
+  </g>
+  <!-- giggle marks -->
+  <path d="M24.4 33.4 L21.4 32.6 M26.4 30.9 L24.8 28.1 M29.6 30.4 L30.4 27.4" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+  <!-- cursor arrow tickling the belly -->
+  <path d="M28.5 34.5 L28.5 51.5 L32.5 47.5 L35.5 54.0 L38.5 52.5 L35.5 46.3 L41.0 46.3 Z" fill="#FFFFFF" stroke="#1E1E1E" stroke-width="2" stroke-linejoin="round"/>
+</svg>

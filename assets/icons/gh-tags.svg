@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Tags">
+  <title>Tags</title>
+  <!-- Grasshopper component icon, 24 px grid: a label tag stamped with a paw -->
+  <path d="M12.5 2.5 L20.5 2.5 Q21.5 2.5 21.5 3.5 L21.5 11.5 L11.5 21.5 L2.5 12.5 Z" fill="#F2D21B" stroke="#4A3528" stroke-width="1.3" stroke-linejoin="round"/><circle cx="17.3" cy="6.7" r="1.6" fill="#F4F1EC" stroke="#4A3528" stroke-width="1.1"/><ellipse cx="11.20" cy="14.20" rx="1.87" ry="1.53" fill="#4A3528"/><circle cx="8.99" cy="12.16" r="0.77" fill="#4A3528"/><circle cx="10.35" cy="10.88" r="0.77" fill="#4A3528"/><circle cx="12.05" cy="10.88" r="0.77" fill="#4A3528"/><circle cx="13.41" cy="12.16" r="0.77" fill="#4A3528"/>
+</svg>

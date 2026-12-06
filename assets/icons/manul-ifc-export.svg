@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Manul IFC Export">
+  <title>Manul IFC Export</title>
+  <defs>
+    <clipPath id="fluxdoc"><path d="M11 53 L11 45 C14 44.6 16 44 18 42.5 C20.5 40 21 31 24.5 31 C28 31 28.4 40 31 42 C33.5 43.4 36.5 43.2 39 42.8 L39 53 Z"/></clipPath>
+  </defs>
+  <!-- an IFC file: a sheet with a dog-ear, as Import IFC -->
+  <path d="M6 3 L31 3 L42 14 L42 60 L6 60 Z" fill="#F4F1EC" stroke="#4A3528" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M31 3 L31 14 L42 14" fill="#D9D3CB" stroke="#4A3528" stroke-width="2" stroke-linejoin="round"/>
+  <text x="19.5" y="25" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="12" fill="#4A3528">IFC</text>
+  <!-- carrying a fluxscape on its face -->
+  <path d="M11 53 L11 45 C14 44.6 16 44 18 42.5 C20.5 40 21 31 24.5 31 C28 31 28.4 40 31 42 C33.5 43.4 36.5 43.2 39 42.8 L39 53 Z" fill="#CFC8BE"/>
+  <g clip-path="url(#fluxdoc)" fill="none" stroke="#4A3528" stroke-width="2.4">
+    <path d="M11 50 C14 49.6 16 49 18 47.5 C20.5 45 21 36 24.5 36 C28 36 28.4 45 31 47 C33.5 48.4 36.5 48.2 39 47.8"/>
+  </g>
+  <path d="M11 53 L11 45 C14 44.6 16 44 18 42.5 C20.5 40 21 31 24.5 31 C28 31 28.4 40 31 42 C33.5 43.4 36.5 43.2 39 42.8 L39 53" fill="none" stroke="#4A3528" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="9" y="52" width="32" height="4.5" rx="1" fill="#B9B3AB" stroke="#4A3528" stroke-width="1.8"/>
+  <!-- going out -->
+  <path d="M36 30 L58 30" fill="none" stroke="#C2410C" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M50.5 22.5 L58.5 30 L50.5 37.5" fill="none" stroke="#C2410C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

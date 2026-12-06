@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Import IFC">
+  <title>Import IFC</title>
+  <!-- an IFC file: a sheet with a dog-ear, the three wall layers it carries -->
+  <path d="M8 3 L33 3 L44 14 L44 60 L8 60 Z" fill="#F4F1EC" stroke="#4A3528" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M33 3 L33 14 L44 14" fill="#D9D3CB" stroke="#4A3528" stroke-width="2" stroke-linejoin="round"/>
+  <text x="21.5" y="25" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="12" fill="#4A3528">IFC</text>
+  <g stroke="#4A3528" stroke-width="2" stroke-linejoin="round">
+    <rect x="13" y="32" width="8" height="22" fill="#C2410C"/>
+    <rect x="21" y="32" width="9" height="22" fill="#F2D21B"/>
+    <rect x="30" y="32" width="9" height="22" fill="#B9B3AB"/>
+  </g>
+  <!-- a manul paw taking it -->
+  <g transform="translate(50.5 47) rotate(-35)" stroke="#4A3528" stroke-width="1.8">
+    <path d="M-10 1 C-10.5 -6.5 -5.5 -11.5 0 -11.5 C6 -11.5 10.5 -6.5 10 1 C9.5 7.5 5 11.5 0 11.5 C-5 11.5 -9.5 7.5 -10 1 Z" fill="#D9D3CB"/>
+    <ellipse cx="0" cy="3.6" rx="5" ry="4.1" fill="#E9B98A"/>
+    <ellipse cx="-6.3" cy="-2.6" rx="2.1" ry="2.5" fill="#E9B98A"/>
+    <ellipse cx="-2.2" cy="-6.6" rx="2.1" ry="2.5" fill="#E9B98A"/>
+    <ellipse cx="2.9" cy="-6.6" rx="2.1" ry="2.5" fill="#E9B98A"/>
+    <ellipse cx="6.6" cy="-2.6" rx="2" ry="2.3" fill="#E9B98A"/>
+  </g>
+</svg>

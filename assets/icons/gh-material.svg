@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Material">
+  <title>Material</title>
+  <!-- Grasshopper component icon, 24 px grid: a fan of material chips around a rivet: concrete, timber, brick, insulation -->
+  <g stroke="#4A3528" stroke-width="1.2" stroke-linejoin="round"><g transform="rotate(0 5 20)"><rect x="2.5" y="4" width="5" height="18" rx="1.3" fill="#B9B3AB"/><rect x="2.5" y="4" width="5" height="4.2" rx="1.3" fill="#F4F1EC"/></g><g transform="rotate(25 5 20)"><rect x="2.5" y="4" width="5" height="18" rx="1.3" fill="#CD965C"/><rect x="2.5" y="4" width="5" height="4.2" rx="1.3" fill="#F4F1EC"/></g><g transform="rotate(50 5 20)"><rect x="2.5" y="4" width="5" height="18" rx="1.3" fill="#C2410C"/><rect x="2.5" y="4" width="5" height="4.2" rx="1.3" fill="#F4F1EC"/></g><g transform="rotate(75 5 20)"><rect x="2.5" y="4" width="5" height="18" rx="1.3" fill="#F2D21B"/><rect x="2.5" y="4" width="5" height="4.2" rx="1.3" fill="#F4F1EC"/></g></g><circle cx="5" cy="20" r="1.2" fill="#F4F1EC" stroke="#4A3528" stroke-width="1"/>
+</svg>

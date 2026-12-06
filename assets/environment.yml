@@ -1,0 +1,32 @@
+# Conda environment for the Manul solver and IFC preprocessor (macOS, Windows, Linux).
+# Create with:
+#   conda env create -f environment.yml
+# Or update an existing `phd` environment with (macOS/Linux; on Windows
+# create it fresh, see the README):
+#   conda env update -f environment.yml
+#
+# Versions are pinned to the owner's macOS environment that produced the
+# recorded results (Manul 0.1.0); Gmsh's meshes depend on its version.
+# All packages come from conda-forge (its Gmsh brings its own OpenGL/X11
+# libraries). CI builds its environment from this file (issue #21).
+# Python is pinned to the minor version only. Checked to resolve on
+# linux-64, win-64 (with the LLVM Gmsh build), osx-64 and osx-arm64
+# (2026-10-25).
+name: phd
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - numpy=2.4.1
+  - scipy=1.18.1
+  - gmsh=4.15.2           # Windows: then pick the LLVM build, see the README (environment files have no platform selectors)
+  - python-gmsh=4.15.2
+  - scikit-fem=12.0.2
+  - meshio=5.3.5
+  - ifcopenshell==0.9.0   # exact: =0.9.0 also matches 0.9.0post1, which a fresh solve prefers
+  - libblas=*=*openblas   # not MKL: keeps Intel's OpenMP runtime out beside gmsh's LLVM one
+  - typing_extensions     # imported by ifcopenshell but not declared by its package
+# Optional, not installed by this file (ADR-0019, manul/comsol/README.md):
+#   pip install mph         # COMSOL backend, the solve only; needs COMSOL 6.4 with CAD import
+#   pip install matplotlib  # COMSOL comparison sheet from the terminal (Rhino installs its own)
