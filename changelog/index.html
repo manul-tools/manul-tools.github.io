@@ -59,6 +59,8 @@
       
     
     
+      <link rel="stylesheet" href="../assets/stylesheets/fonts.css">
+    
       <link rel="stylesheet" href="../assets/stylesheets/manul.css">
     
     <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
@@ -1504,6 +1506,7 @@
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Documentation site address</strong> (#198, ADR-0038): the site is published to the public repository <code>manul-tools/manul-tools.github.io</code> and served at https://manul-tools.github.io/, replacing <code>odv-hu/manul-docs</code> and docs.manul.odv.hu. No custom domain: <code>docs.yml</code> no longer writes a <code>CNAME</code> file.</li>
+<li><strong>Documentation site font</strong> (#198, ADR-0038): odv Grotesk, the odv.hu font, replaces stock Schibsted Grotesk. <code>website/fetch_fonts.sh</code> downloads the latest odv-hu/odv-grotesk release before each build (0.3.12 now), and <code>gen.py</code> writes the <code>@font-face</code> rules with the version on the URLs.</li>
 </ul>
 <h2 id="013-2026-12-01">[0.1.3] — 2026-12-01<a class="headerlink" href="#013-2026-12-01" title="Permanent link">&para;</a></h2>
 <h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
