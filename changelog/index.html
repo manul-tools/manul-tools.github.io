@@ -617,6 +617,32 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../records-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Records demo (experimental)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
       
@@ -639,10 +665,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
             
   
   
@@ -660,8 +686,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_7">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -1567,6 +1593,7 @@
 <p>0.1.4 was not released: the number went to test builds of the plugin (<code>0.1.4-beta</code>).</p>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>Records demo on the documentation site and Manul Publish</strong> (ADR-0048): a page <em>Records demo (experimental)</em> shows the records dashboard (ADR-0036) of the records that their contributors tagged <code>public</code>. Manul Publish (toolbar, plugin command <code>ManulPublish</code>, <em>Publish…</em> in the new RECORDS section of the Docs tab of Manul Properties, <code>manul_db.py publish</code>) lists what goes out and what stays private, asks, and writes the dashboard and a manifest into the checkout's <code>website/demo/</code>. Nothing goes online until that folder is committed and pushed to <code>main</code>. Only the page is published (no record folders, <code>case.json</code> or geometry), and it is checked for home-folder paths before it is written and again when the site is built. The database folder is remembered as <code>records_db</code> in <code>~/.manul/config.json</code>. <code>core/publish.py</code>; <code>core/dashboard.render_dashboard</code> draws a page from a list of records. The dashboard's header now carries the Manul logo (<code>manul/icons/manul-run.svg</code>, as in the site's header) linked to the documentation site, in place of the odv mark of the mockup. <code>test_publish.py</code> (25 checks, also in CI); <code>test_records.py</code> checks the logo; <code>test_properties.py</code> checks the Docs tab's RECORDS line.</li>
 <li><strong>Manul Properties and the Manul menu as plugin commands</strong> (#226, ADR-0047). <code>ManulProperties</code> opens the Manul panel. <code>ManulMenu</code> shows every Manul command at the cursor, grouped (Model, Solve, Results, Documents, COMSOL, Setup) with their icons, under a line that says which Manul runs. Both are the first two buttons of the Manul toolbar, with new icons. Rhino 9 does not load menus from a plugin's <code>.rui</code>, so the menu is a command; give it a shortcut or alias to open it anywhere. The commands are listed once, in <code>manul/manul_rh/commands.py</code>, which the plugin build, the menu and the documentation read; <code>test_commands.py</code> (also in CI) checks it.</li>
 <li><strong>Isolate in the Manul Properties lists</strong> (#259): the right-click menu of the solids, boundaries and points lists has <em>Isolate</em> (only the picked objects stay visible, by Rhino's Isolate on the selection the rows made) and <em>Show all</em> (Rhino's Unisolate, which brings back exactly what Isolate hid; Undo works too). The view is left alone; <em>Zoom</em> is beside it.</li>
 <li><strong>Foldable, resizable lists in Manul Properties</strong> (#257): on the Model tab, the Solids, Boundaries and Points headings fold and unfold their list (a chevron before the kind and its count; <em>Add…</em> stays). A grip under each list changes its height by whole rows when dragged, and a double-click on it fits every row. Until a height is set, a list shows every row up to 12 (was 8), so the ISO 10211 Case 3 model's 11 solids and 11 boundaries need no scrolling. Folding and heights are kept per kind in <code>~/.manul/properties_lists.json</code>.</li>

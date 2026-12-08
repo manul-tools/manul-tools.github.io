@@ -100,3 +100,5 @@
 .md-typeset .manul-arch-col button{font:inherit;background:none;border:0;padding:.05rem 0;color:var(--md-default-fg-color);cursor:pointer;text-align:left;overflow-wrap:anywhere}
 .md-typeset .manul-arch-col button:hover{text-decoration:underline}
 .manul-arch-col .k{color:var(--md-default-fg-color--light);font-size:.64rem;margin-left:.35rem}
+/* the records demo (records-demo.md, ADR-0048): the dashboard page in a frame */
+.md-typeset iframe.manul-demo{display:block;width:100%;height:85vh;min-height:40rem;border:0;margin:1rem 0}

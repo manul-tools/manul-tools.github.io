@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Manul Publish">
+  <title>Manul Publish</title>
+  <!-- the records database (ringed like a manul's tail) sent up to a web page: the documentation site's demo -->
+  <path d="M5 30 L5 53 C5 56.3 11.5 59 19.5 59 C27.5 59 34 56.3 34 53 L34 30 Z" fill="#CFC8BE" stroke="#4A3528" stroke-width="2.2" stroke-linejoin="round"/>
+  <g fill="none" stroke="#4A3528" stroke-width="2.4" stroke-linecap="round">
+    <path d="M5 38.5 C5 41.8 11.5 44.5 19.5 44.5 C27.5 44.5 34 41.8 34 38.5"/>
+    <path d="M5 46.5 C5 49.8 11.5 52.5 19.5 52.5 C27.5 52.5 34 49.8 34 46.5"/>
+  </g>
+  <ellipse cx="19.5" cy="30" rx="14.5" ry="5.5" fill="#F4F1EC" stroke="#4A3528" stroke-width="2.2"/>
+  <rect x="30" y="5" width="29" height="24" fill="#FFFFFF" stroke="#4A3528" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M30 11 L59 11" stroke="#4A3528" stroke-width="2.2"/>
+  <g stroke="#2266A4" stroke-width="1.6" fill="none">
+    <path d="M35 24.5 L54.5 15"/>
+  </g>
+  <circle cx="38" cy="22.5" r="1.7" fill="#2266A4"/>
+  <circle cx="44" cy="20" r="1.7" fill="#2266A4"/>
+  <circle cx="50.5" cy="16.8" r="1.7" fill="#2266A4"/>
+  <path d="M19.5 25 L19.5 15 C19.5 12 21 10.5 24 10.5 L26 10.5" fill="none" stroke="#C2410C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23.5 6 L28.5 10.5 L23.5 15" fill="none" stroke="#C2410C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
