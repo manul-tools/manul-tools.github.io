@@ -1726,6 +1726,7 @@
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>First records demo</strong> (#34, #268): nine records, 52 faces, on the documentation site's <em>Records demo</em>. They cover the Cube House LOD2 and LOD3 (CESBP 2025, COMSOL) and the large-panel P1 panel (BSA 2026, COMSOL). As work in progress, tagged <code>wip</code>, they also cover ISO 10211 Cases 2–4 and the beam-and-block, prefabricated panel and Prussian vault typologies of the fluxscape paper (Manul 0.1.0, L+2). <code>docs/records-backfill/backfill.py &lt;db&gt;</code> rebuilds them from the sources' per-face values (<code>docs/mockups/build/data.json</code>, the BSA 2026 results table). They are reconstructed, not re-solved, and each record's notes say so. The aggregates reproduce the papers: Cube House LOD2 U 0.388 / ζ 1.503 (paper 0.387 / 1.500), LOD3 0.327 / 1.110, panel ζ 0.695 (0.694), typology exterior ζ −0.054 / −0.114 / −0.131. The room-side ζ of the typologies (+0.05, +0.04, +0.05) differs from the paper's internal junction factors (+0.204, +0.109, +0.144). ADR-0036 leaves the borrowed floor and ceiling faces out of the aggregates, so the paper's values are kept in the notes.</li>
+<li><strong>Documentation site</strong> (#277): the Fluxscapes page opens with a wall panel drawn apart from its fluxscape, a layered SVG in the docs palette. The <em>U₀, U_eff and ζ</em> page explains the U₀–U_eff plane with one face and has an interactive figure. Drag the face, or move it at the same U₀ (the displacement ΔU = ζ · U₀) or at the same ζ, on linear or log axes, and read off ζ, ΔU, H, ΔH, Q and Ψ for an example A, ΔT and l.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2088,6 +2089,8 @@
       
       
         <script src="../assets/javascripts/architecture.js"></script>
+      
+        <script src="../assets/javascripts/uplane.js"></script>
       
     
   </body>

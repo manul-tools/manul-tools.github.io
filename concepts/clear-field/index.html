@@ -564,6 +564,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#one-face-on-the-u0ueff-plane" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One face on the U₀–U<sub>eff</sub> plane
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-the-clear-field-is-found" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -986,6 +997,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#one-face-on-the-u0ueff-plane" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One face on the U₀–U<sub>eff</sub> plane
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-the-clear-field-is-found" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1133,6 +1155,43 @@ The values are in <code>results.json</code>, in the Grasshopper <strong>Manul Re
 </tbody>
 </table>
 <p>So U<sub>eff</sub> = U₀ · (1 + ζ). A face without thermal bridges has ζ = 0. A face whose junctions add 30 % to its heat loss has ζ = 0.3.</p>
+<h2 id="one-face-on-the-u0ueff-plane">One face on the U₀–U<sub>eff</sub> plane<a class="headerlink" href="#one-face-on-the-u0ueff-plane" title="Permanent link">&para;</a></h2>
+<p>The <a href="../../results/#records">records</a> dashboard draws every face as a point: its clear-field U₀ across, its U<sub>eff</sub> up.
+One point is enough to read every quantity in the table above.</p>
+<ul>
+<li>The diagonal U<sub>eff</sub> = U₀ is ζ = 0. A face on it loses exactly what its clear field would.</li>
+<li>The vertical displacement from the diagonal is ΔU = U<sub>eff</sub> − U₀ = ζ · U₀, the transmittance the thermal bridges add. Times the face's area it is ΔH, the heat flow per kelvin above the clear field. For a face that holds one linear junction of length l, ΔH / l is its Ψ.</li>
+<li>The point's height over the diagonal's height under it is 1 + ζ. All faces with the same ζ lie on one line through the origin, so ζ is an angle on linear axes and a parallel offset from the diagonal on log axes.</li>
+<li>Moving the point straight down, at the same U₀, is a better junction: ζ, ΔU and ΔH all fall. Moving it along its line of constant ζ is a better or worse clear field whose bridges scale with it: ζ stays, but ΔU shrinks with U₀. The same ζ on a better wall is fewer watts.</li>
+<li>Below the diagonal ζ is negative: the face loses less than its clear field would.</li>
+</ul>
+<figure class="manul-uplane" id="manul-uplane">
+<div class="manul-uplane-controls">
+<span class="manul-arch-label">Move</span>
+<button type="button" class="manul-arch-chip" data-mode="free" aria-pressed="true">freely</button>
+<button type="button" class="manul-arch-chip" data-mode="du" aria-pressed="false">at the same U₀</button>
+<button type="button" class="manul-arch-chip" data-mode="zeta" aria-pressed="false">at the same ζ</button>
+<span class="manul-arch-label manul-uplane-gap">Axes</span>
+<button type="button" class="manul-arch-chip" data-axes="lin" aria-pressed="true">linear</button>
+<button type="button" class="manul-arch-chip" data-axes="log" aria-pressed="false">log</button>
+</div>
+<div class="manul-uplane-body">
+<div class="manul-uplane-fig"><svg class="manul-uplane-plot" viewBox="0 0 640 470" role="img" aria-label="The U₀–U_eff plane with one face, its displacement from the diagonal and its line of constant ζ"></svg></div>
+<div class="manul-uplane-side">
+<div class="manul-uplane-inputs">
+<label><span>U₀</span><input data-k="u0" type="text" inputmode="decimal" value="0.200"><span>W/(m²K)</span></label>
+<label><span>U<sub>eff</sub></span><input data-k="ue" type="text" inputmode="decimal" value="0.260"><span>W/(m²K)</span></label>
+<label><span>A</span><input data-k="A" type="text" inputmode="decimal" value="10"><span>m²</span></label>
+<label><span>ΔT</span><input data-k="dT" type="text" inputmode="decimal" value="20"><span>K</span></label>
+<label><span>l</span><input data-k="l" type="text" inputmode="decimal" value="2.5"><span>m</span></label>
+</div>
+<div class="manul-uplane-out" aria-live="polite"></div>
+</div>
+</div>
+<p class="manul-uplane-note">This figure needs JavaScript. The relations it shows are in the list above.</p>
+<figcaption>One face on the U₀–U<sub>eff</sub> plane, starting at U₀ = 0.20 and U<sub>eff</sub> = 0.26 W/(m²K), ζ = 0.30. Drag the face, or click the arrow (ΔU) or the dashed line through it (constant ζ) to move it along that. A, ΔT and l are example values: they only scale H, Q and Ψ.</figcaption>
+</figure>
+
 <h2 id="how-the-clear-field-is-found">How the clear field is found<a class="headerlink" href="#how-the-clear-field-is-found" title="Permanent link">&para;</a></h2>
 <p>The solver finds U₀ itself, without Rhino.
 It lays a grid of 11 × 11 sample points on each tagged face and follows a line along the face normal through each one, collecting the layers it crosses until it reaches another tagged face.
@@ -1266,6 +1325,8 @@ For a <strong>detail</strong> with a junction length l, it also gives Ψ, the ex
       
       
         <script src="../../assets/javascripts/architecture.js"></script>
+      
+        <script src="../../assets/javascripts/uplane.js"></script>
       
     
   </body>
