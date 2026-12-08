@@ -889,6 +889,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#added" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -978,7 +989,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed" class="md-nav__link">
+  <a href="#changed_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Changed
@@ -1028,7 +1039,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_1" class="md-nav__link">
+  <a href="#changed_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Changed
@@ -1067,7 +1078,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#changed_2" class="md-nav__link">
+  <a href="#changed_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Changed
@@ -1139,7 +1150,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_3" class="md-nav__link">
+  <a href="#changed_4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Changed
@@ -1335,6 +1346,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#added" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1424,7 +1446,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed" class="md-nav__link">
+  <a href="#changed_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Changed
@@ -1474,7 +1496,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_1" class="md-nav__link">
+  <a href="#changed_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Changed
@@ -1513,7 +1535,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#changed_2" class="md-nav__link">
+  <a href="#changed_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Changed
@@ -1585,7 +1607,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_3" class="md-nav__link">
+  <a href="#changed_4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Changed
@@ -1723,6 +1745,10 @@
 <p>Versions follow <a href="https://semver.org/">semantic versioning</a>. While the major version is 0, Manul is a working prototype: interfaces (<code>case.json</code>, <code>results.json</code>, flux files, node inputs) may change between minor versions, and the code has not yet been reviewed by its owner (see <code>STATUS.md</code>, <em>Review status</em>).</p>
 <p>Planned numbering: 0.1.x for intermediate states during the fluxscape paper; 0.2.0 for the state released publicly with the paper.</p>
 <h2 id="unreleased">[Unreleased]<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The conda environment is called <code>manul</code></strong> (#22; it was <code>phd</code>). <code>environment.yml</code> creates <code>manul</code>. The Rhino commands, the Grasshopper Solve component and Manul Source look for <code>envs/manul</code>, then <code>envs/phd</code>, under the usual conda installations (<code>/opt/anaconda3</code>, <code>/opt/miniforge3</code>, <code>~/anaconda3</code>, <code>~/miniforge3</code>, <code>~/miniconda3</code>, <code>~/opt/anaconda3</code>; on Windows <code>C:\ProgramData\anaconda3</code> and the per-user folders), after <code>MANUL_PYTHON</code> and <code>"python"</code> in <code>~/.manul/config.json</code> as before. A machine with only <code>phd</code> keeps working. <code>test_manul_env.py</code> (also in CI).</li>
+</ul>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>First records demo</strong> (#34, #268): nine records, 52 faces, on the documentation site's <em>Records demo</em>. They cover the Cube House LOD2 and LOD3 (CESBP 2025, COMSOL) and the large-panel P1 panel (BSA 2026, COMSOL). As work in progress, tagged <code>wip</code>, they also cover ISO 10211 Cases 2–4 and the beam-and-block, prefabricated panel and Prussian vault typologies of the fluxscape paper (Manul 0.1.0, L+2). <code>docs/records-backfill/backfill.py &lt;db&gt;</code> rebuilds them from the sources' per-face values (<code>docs/mockups/build/data.json</code>, the BSA 2026 results table). They are reconstructed, not re-solved, and each record's notes say so. The aggregates reproduce the papers: Cube House LOD2 U 0.388 / ζ 1.503 (paper 0.387 / 1.500), LOD3 0.327 / 1.110, panel ζ 0.695 (0.694), typology exterior ζ −0.054 / −0.114 / −0.131. The room-side ζ of the typologies (+0.05, +0.04, +0.05) differs from the paper's internal junction factors (+0.204, +0.109, +0.144). ADR-0036 leaves the borrowed floor and ceiling faces out of the aggregates, so the paper's values are kept in the notes.</li>
@@ -1773,7 +1799,7 @@
 <li><strong>Manul Properties</strong> (#219, ADR-0040): <code>manul/manul_properties.py</code>, a window in five tabs, each with the icon of its Manul command. <em>Scene</em>: the project is steady state or transient, the global mesh size of Manul Run (<code>fluxscape.mesh_size</code>), the model's solids, boundaries, points and environments with their series, and in a transient project the solids still without ρ or c_p (Select them). <em>Solids</em>: material (Pick… runs Manul Material), λ, ρ, c_p, μ dry / wet, mesh size, with volume, thermal diffusivity and source read-only. <em>Boundaries</em>: role, T, Rs, environment, side, T other side, user U₀, and where each time series comes from. <em>Points</em>: role, location and the boundary the point lies on. Untagged objects get Make solid…, Make boundary… or Make probe on their tab. <em>Results</em>: the runs next to the model, newest first, with mesh, heat balance, Q per environment, warnings, the adjacency graph and the fluxscapes baked from the run; Fluxscapes… and Graph… open Manul Fluxscape and Manul Graph on that run, Solve selection… runs Manul Run. The window follows the selection (Results keeps its place). Several selected objects show shared values or "varies", and an edit writes all of them in one undo step; values are checked (decimal comma, positive λ / ρ / c_p, <code>inf</code> for μ). Edits made anywhere else (Attribute User Text, Document User Text, undo, other commands) show at once. The tab bar and the buttons are drawn by the window (odv: square, 1 px rules), the same on macOS and Windows; built once and updated in place (an update takes a few milliseconds). The rules are in <code>manul/manul_rh/properties.py</code>; <code>test_properties.py</code> (75 checks, also in CI). The keys <code>manul.analysis</code> and the series keys are provisional (#216).</li>
 <li><strong>Mockups</strong> (<code>manul/mockups/</code>, not commands yet): the timeline (#217, <code>timeline/timeline_mockup.py</code> with a web view; now the command Manul Timeline, ADR-0044), where a boundary's T, RH or radiation series is edited on a scrubbable timeline, set per surface or for its environment, or fed from a CSV; and the first properties panel (#219, <code>properties/properties_mockup.py</code>) that Manul Properties replaced. Edit… on the Boundaries tab of Manul Properties opens the timeline. Both write the provisional keys of ADR-0040 §7; no solver reads the series yet (#59).</li>
 </ul>
-<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Manul's windows in Rhino's dark theme on Windows</strong> (#258). Manul Properties drew black rules and labels and grey squares behind its icons, because Eto's system colours report the light theme there (ink black, background white on a panel of 50, 50, 50). <code>manul_rh/theme.py</code> takes ink, muted text and background from Rhino's paint colours on Windows (Eto's on macOS, unchanged), and draws icons from dark variants (outlines white, paper dark grey; <code>manul/icons/make_dark.py</code>) with high-quality downscaling. Manul Properties and Manul Source use it.</li>
 <li><strong>Documentation site address</strong> (#198, ADR-0038): the site is published to the public repository <code>manul-tools/manul-tools.github.io</code> and served at https://manul-tools.github.io/, replacing <code>odv-hu/manul-docs</code> and docs.manul.odv.hu. No custom domain: <code>docs.yml</code> no longer writes a <code>CNAME</code> file.</li>
@@ -1813,7 +1839,7 @@
 <li>Manul Graph: domain outlines in the Elements view (#118). Toggle <em>Domains</em> in the <em>Show</em> group (off by default; the outlines crowd the graph, their drawing is to be reworked in #141). Each material domain is drawn as a tinted, round-cornered outline around its member elements, behind the edges and nodes. Domains with more than one element are labelled. So one picture shows which elements merge, and where one material forms two domains because its solids do not touch. Outlines follow the nodes while dragging. Hovering an outline shows the domain (elements, merged face area); clicking one isolates it. They appear in Save PDF / PNG (new display-list item <code>path</code>, drawn by <code>graph_sheet.py</code>).</li>
 <li><code>manul/mesh_quality.py</code>: mesh statistics of a run without solving (#136). It rebuilds the mesh with <code>solve.build_mesh()</code> and writes <code>mesh_quality.json</code> (nodes, tetrahedra, DOF, free DOF without Dirichlet nodes, radius ratio γ = 3 r_in / R per element: minimum, 1 % and 5 % quantiles, mean, median, share below 0.1 and 0.2, <code>build_mesh</code> warnings) and, for <code>--study</code>, <code>mesh_quality.csv</code>. <code>matches_results</code> records whether the rebuilt mesh is the solved one. <code>--solver-commit</code> labels an older <code>solve.py</code> put first on the path, since Gmsh meshes are reproducible only with the same code, platform and Gmsh build.</li>
 </ul>
-<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
+<h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Manul Profile: the line to an end surface runs along the start surface's normal</strong> (#172, ADR-0023 note): after the start point, picking an end surface ends the line where the start surface's normal meets it (from a U0 / probe point: the closest point on it), with the normal drawn while picking; option FreeEnd for the old free point on the end surface. Enter (walk to where the line leaves the solids) and FreePoints are unchanged.</li>
 <li><code>compare_manul.py --annex-c3</code> and <code>annex_c3.csv</code> are replaced by <code>--annex</code> / <code>--reference</code> and <code>annex_c.csv</code> (#104, ADR-0029).</li>
@@ -1841,7 +1867,7 @@
 </ul>
 <h2 id="012-2026-10-28">[0.1.2] — 2026-10-28<a class="headerlink" href="#012-2026-10-28" title="Permanent link">&para;</a></h2>
 <p>Intermediate state during the fluxscape paper (milestone <code>v0.1.2</code>), focusing on usability: the adjacency graph of a run with the Manul Graph window (#98), the optional COMSOL backend with its comparison sheet (#102, #107), the U-value check as a research prototype (#61, #62), the Manul Material window (#65, #77), and the stop on left-out objects in Manul Run (#85). The ISO 10211 fixture results are unchanged from 0.1.1: solved with both versions on Linux, <code>test_wall</code> and Cases 1–4 give the same meshes and bit-identical <code>results.json</code> values and flux files; <code>results.json</code> gains <code>adjacency</code> and <code>n_out</code> per surface, and <code>solve.py</code> also writes <code>adjacency.json</code> / <code>.graphml</code>. COMSOL reference runs made from Manul are named <code>NN_comsol-reference-manul-&lt;commit&gt;</code>.</p>
-<h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Permanent link">&para;</a></h3>
+<h3 id="changed_3">Changed<a class="headerlink" href="#changed_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>U-value check (#61): stated everywhere as a research prototype, not a compliance check. <code>ucheck.SCOPE</code> names the compared quantity (U₀ and U_eff = Q / (A ΔT) of the modelled face) and the required one (the element's average U of 9/2023 ÉKM 2. § 3., with in-element bridges, installation and ageing, without junction bridges), and says the row comes from a tag or the heat-flow direction. It is written into <code>ucheck.json</code> (<code>scope</code>), <code>ucheck.txt</code>, the IDS (info description and every specification's instructions), Rhino user text <code>ucheck.scope</code> on the dots and baked fluxscapes, and the IFC property <code>CheckScope</code> (IfcText). A U_eff pass is described as conclusive within the model only. README, <code>docs/RESEARCH_CONTEXT.md</code> and the reference IDS in <code>docs/ids/</code> updated.</li>
 <li>COMSOL comparison sheet (#107): the largest |Δ| of each table column is marked (cell tint, red bar, red key figure; faces below 1 W left out, ties all marked); key figures sit over their column groups, with a new max |ΔQ| and the heat balance under ΣQ_in; the U_eff – U_0 plane is replaced by ζ per face; a new local panel compares the boundary flux point by point (COMSOL q_⊥ interpolated onto Manul's points, area-weighted distribution of the relative difference per face, ADR-0020), switchable as <em>Local panel</em> in COMSOL Compare (saved with the pair) or <code>--local q|T|off</code>.</li>
@@ -1890,7 +1916,7 @@
 <li>GitHub Actions workflow <code>.github/workflows/release.yml</code>: pushing a tag <code>vX.Y.Z</code> checks that <code>manul_version.py</code>, README, STATUS and this file say X.Y.Z, runs the regression workflow on the tagged commit (Linux and Windows), publishes the GitHub release <em>Manul X.Y.Z</em> with this file's section for the version under <code>.github/release-header.md</code>, and closes the milestone named after the tag (#74).</li>
 <li>GitHub Actions workflow <code>.github/workflows/regression.yml</code>: fast and ISO tiers of <code>test_regression.py</code> on every push to <code>main</code>, every pull request and on demand (Linux, environment from <code>environment.yml</code>) (#20); on Windows for pushes to <code>main</code> and on demand, with Gmsh's LLVM-OpenMP build selected and checked in the log (#58).</li>
 </ul>
-<h3 id="changed_3">Changed<a class="headerlink" href="#changed_3" title="Permanent link">&para;</a></h3>
+<h3 id="changed_4">Changed<a class="headerlink" href="#changed_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Fluxscape node: <code>lifted_mesh_</code> now defaults to True, so an unconnected input gives the lifted node mesh, the quantitative representation (owner decision, #66, following #5). Set it to False to fit a surface for visuals. Canvases that left the input empty switch from the fit to the lifted mesh when they recompute; their fit inputs then no longer apply.</li>
 <li><code>environment.yml</code>: <code>ifcopenshell==0.9.0</code> instead of <code>=0.9.0</code>. Conda reads <code>=0.9.0</code> as <code>0.9.0*</code>, which a fresh environment resolves to <code>0.9.0post1</code> on all four platforms. The recorded results were produced with 0.9.0 (macOS <code>phd</code> env: build <code>py312he886fad_1</code>), which conda-forge has for linux-64, win-64, osx-64 and osx-arm64 (#66).</li>
