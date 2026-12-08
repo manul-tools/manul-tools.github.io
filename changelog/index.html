@@ -830,7 +830,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="[Unreleased]">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#015-2026-12-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.5] — 2026-12-08
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.5] — 2026-12-08">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1198,7 +1209,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="[Unreleased]">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#015-2026-12-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.5] — 2026-12-08
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.5] — 2026-12-08">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1512,6 +1534,8 @@
 <p>Versions follow <a href="https://semver.org/">semantic versioning</a>. While the major version is 0, Manul is a working prototype: interfaces (<code>case.json</code>, <code>results.json</code>, flux files, node inputs) may change between minor versions, and the code has not yet been reviewed by its owner (see <code>STATUS.md</code>, <em>Review status</em>).</p>
 <p>Planned numbering: 0.1.x for intermediate states during the fluxscape paper; 0.2.0 for the state released publicly with the paper.</p>
 <h2 id="unreleased">[Unreleased]<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="015-2026-12-08">[0.1.5] — 2026-12-08<a class="headerlink" href="#015-2026-12-08" title="Permanent link">&para;</a></h2>
+<p>0.1.4 was not released: the number went to test builds of the plugin (<code>0.1.4-beta</code>).</p>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Manul Properties and the Manul menu as plugin commands</strong> (#226, ADR-0047). <code>ManulProperties</code> opens the Manul panel. <code>ManulMenu</code> shows every Manul command at the cursor, grouped (Model, Solve, Results, Documents, COMSOL, Setup) with their icons, under a line that says which Manul runs. Both are the first two buttons of the Manul toolbar, with new icons. Rhino 9 does not load menus from a plugin's <code>.rui</code>, so the menu is a command; give it a shortcut or alias to open it anywhere. The commands are listed once, in <code>manul/manul_rh/commands.py</code>, which the plugin build, the menu and the documentation read; <code>test_commands.py</code> (also in CI) checks it.</li>
