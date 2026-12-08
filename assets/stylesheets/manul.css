@@ -59,3 +59,44 @@
 /* logo variants by colour scheme */
 [data-md-color-scheme="slate"] .manul-light-only{display:none}
 [data-md-color-scheme="default"] .manul-dark-only{display:none}
+
+/* architecture page (website/arch.py, assets/javascripts/architecture.js): two figures in the
+   odv.hu look, light in both colour schemes like the other figures */
+.md-typeset figure.manul-arch{display:block;width:100%;max-width:none;margin:1em 0 1.6em;text-align:left}
+.manul-arch-scroll{overflow-x:auto;background:#fff;border:1px solid var(--md-default-fg-color--lightest);border-radius:.2rem;padding:.6rem}
+.manul-arch-scroll svg{display:block;width:100%;height:auto;max-width:none}
+.manul-arch-scroll svg text{font-family:"odv Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0}
+#manul-arch-flow{min-width:1180px}
+#manul-arch-map{min-width:1240px}
+.manul-arch-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .4rem;margin:0 0 .6rem}
+.manul-arch-label,.manul-arch-col h3{font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--md-default-fg-color--light);font-weight:400}
+.manul-arch-label{margin-right:.2rem}
+.md-typeset .manul-arch-chip{font:inherit;font-size:.68rem;letter-spacing:.03em;color:var(--md-default-fg-color);background:transparent;border:1px solid var(--md-default-fg-color--lighter);border-radius:999px;padding:.2rem .6rem;cursor:pointer;line-height:1.3}
+.md-typeset .manul-arch-chip:hover{border-color:var(--md-default-fg-color)}
+.md-typeset .manul-arch-chip[aria-pressed="true"]{background:var(--md-default-fg-color);border-color:var(--md-default-fg-color);color:var(--md-default-bg-color)}
+#manul-arch-map .n{cursor:pointer;outline:none}
+#manul-arch-map .n:hover rect{stroke-width:1.6}
+#manul-arch-map .n:focus-visible rect{stroke-width:2.2}
+#manul-arch-map.has-sel .n{opacity:.22}
+#manul-arch-map.has-sel .n.nb,#manul-arch-map.has-sel .n.sel{opacity:1}
+#manul-arch-map .n.sel rect{stroke-width:2.2}
+#manul-arch-map .edges path{stroke:#161514;stroke-width:1}
+#manul-arch-map .edges path.in{stroke-dasharray:4 3}
+#manul-arch-map .edges path.all{stroke-width:.6;stroke-opacity:.5}
+.manul-arch-legend{display:flex;flex-wrap:wrap;gap:.2rem 1rem;font-size:.68rem;color:var(--md-default-fg-color--light);margin:.5rem 0 0}
+.manul-arch-legend svg{vertical-align:-1px;margin-right:.3rem}
+.manul-arch-detail{border-top:1px solid var(--md-default-fg-color--lighter);margin-top:.7rem;padding-top:.5rem;min-height:5rem;font-size:.72rem}
+.md-typeset .manul-arch-detail p{margin:.2rem 0 .4rem}
+.manul-arch-hint{color:var(--md-default-fg-color--light)}
+.manul-arch-path strong{font-weight:500;font-size:.85rem;overflow-wrap:anywhere}
+.manul-arch-path span{color:var(--md-default-fg-color--light);margin-left:.6rem}
+.manul-arch-tags{display:flex;flex-wrap:wrap;gap:.25rem}
+.manul-arch-tags span{font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--md-default-fg-color--lighter);padding:.1rem .4rem}
+.manul-arch-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.6rem 1.1rem}
+.md-typeset .manul-arch-col h3{margin:0 0 .2rem;border-top:1px solid var(--md-default-fg-color--lightest);padding-top:.3rem}
+.md-typeset .manul-arch-col ul{list-style:none;margin:0;padding:0}
+.md-typeset .manul-arch-col li{margin:0 0 .1rem}
+.md-typeset .manul-arch-col ul li{margin-left:0}
+.md-typeset .manul-arch-col button{font:inherit;background:none;border:0;padding:.05rem 0;color:var(--md-default-fg-color);cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.md-typeset .manul-arch-col button:hover{text-decoration:underline}
+.manul-arch-col .k{color:var(--md-default-fg-color--light);font-size:.64rem;margin-left:.35rem}
