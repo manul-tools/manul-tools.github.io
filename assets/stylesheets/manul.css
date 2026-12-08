@@ -55,6 +55,8 @@
 /* figures */
 .md-typeset figure img{border:1px solid var(--md-default-fg-color--lightest);border-radius:.2rem;background:#fff}
 .md-typeset figcaption{max-width:42rem;font-size:.85em}
+/* a figure drawn for the page itself, with a light and a dark version: no card */
+.md-typeset figure img.manul-plain{border:0;border-radius:0;background:none}
 
 /* logo variants by colour scheme */
 [data-md-color-scheme="slate"] .manul-light-only{display:none}
