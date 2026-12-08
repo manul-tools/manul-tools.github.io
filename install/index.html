@@ -1189,7 +1189,8 @@ If the solve works here but not from Rhino, Rhino is not finding the same Python
 <li><strong>Uninstall:</strong> in Rhino, run <code>PackageManager</code>, open <em>Installed</em>, select <strong>Manul</strong> and uninstall. You can then delete <code>~/.manul/runtime/</code>. Your runs, records and models are not stored there.</li>
 </ul>
 <h2 id="for-developers">For developers<a class="headerlink" href="#for-developers" title="Permanent link">&para;</a></h2>
-<p>With access to the source repository, you can make the plugin run the code of a checkout instead of its packaged copy. Set <code>MANUL_DIR</code> to the checkout's <code>manul/</code> folder, or add <code>"use_checkout": true</code> beside <code>"manul_dir"</code> in <code>~/.manul/config.json</code>.</p>
+<p>With access to the source repository, you can make the installed plugin run the code of a checkout, or of one of its branches, instead of its packaged copy. Run <strong>Manul Source</strong> (the last button of the Manul toolbar), choose <em>Development</em>, the checkout folder and a branch, and <em>Apply</em>. A branch runs from its own git worktree beside the checkout, which Manul Source makes if needed, so your working copy is not switched. Choose <em>Release</em> to go back. The switch applies from the next command or component, without restarting Rhino.</p>
+<p>Every solve records which Manul ran it in <code>results.json</code> (<code>manul_source</code>: the release version, or the branch and commit). A branch that adds commands, components or component inputs needs its own plugin build.</p>
 <p>The package is built in Rhino 9 by <code>rhino/plugin/build_plugin.py</code> and checked by <code>rhino/plugin/test_plugin.py</code> (see <code>rhino/plugin/README.md</code> in the repository).</p>
 
 
