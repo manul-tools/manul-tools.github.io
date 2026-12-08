@@ -1547,6 +1547,7 @@
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>Manul Properties: after Add… every click restarted the command</strong> (#263, Windows). The panel's buttons ran their command inside the mouse-down event, so the command's own clicks took the button's mouse-up and the button kept the mouse captured; every later click, panning included, started the command again. Buttons now act on the release inside them, release the mouse, and start their command once Rhino is idle.</li>
 <li>Plugin build on Windows: the author's name reached the package manifest as replacement characters (#214). The package now names the author in ASCII, <em>Balazs Furton</em> (owner, 2026-12-01), and the Script Editor project is written as UTF-8. <code>test_plugin.py</code> checks the manifest.</li>
 </ul>
 <h2 id="013-2026-12-01">[0.1.3] — 2026-12-01<a class="headerlink" href="#013-2026-12-01" title="Permanent link">&para;</a></h2>
