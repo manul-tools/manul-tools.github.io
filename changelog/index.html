@@ -885,7 +885,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="[Unreleased]">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#016-2026-12-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.6] — 2026-12-08
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.6] — 2026-12-08">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1281,7 +1292,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="[Unreleased]">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#016-2026-12-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        [0.1.6] — 2026-12-08
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.6] — 2026-12-08">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1623,6 +1645,8 @@
 <p>Versions follow <a href="https://semver.org/">semantic versioning</a>. While the major version is 0, Manul is a working prototype: interfaces (<code>case.json</code>, <code>results.json</code>, flux files, node inputs) may change between minor versions, and the code has not yet been reviewed by its owner (see <code>STATUS.md</code>, <em>Review status</em>).</p>
 <p>Planned numbering: 0.1.x for intermediate states during the fluxscape paper; 0.2.0 for the state released publicly with the paper.</p>
 <h2 id="unreleased">[Unreleased]<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="016-2026-12-08">[0.1.6] — 2026-12-08<a class="headerlink" href="#016-2026-12-08" title="Permanent link">&para;</a></h2>
+<p>The fix release of 0.1.5 for Windows: use 0.1.6, not 0.1.5.</p>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Plugin commands failed on Windows when their source has non-ASCII characters</strong> (#271): the plugin stub read the command's file in Windows' default encoding, cp1252, but the Manul sources are UTF-8. In 0.1.5 this broke ManulProperties, ManulMaterial, ManulTimeline, ManulGraph, ManulSection, ManulProfile, ManulUCheck and ManulComsolCompare (<code>UnicodeDecodeError: 'charmap' codec can't decode byte 0x81</code>). The plugin stub and the canvas stub of <code>build_canvas.py</code> now read UTF-8. <code>test_source.py</code> runs the stub with Windows' <code>open()</code> on a UTF-8 file, and <code>test_commands.py</code> checks that every <code>open()</code> in both stubs names its encoding.</li>
