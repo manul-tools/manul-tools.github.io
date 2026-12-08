@@ -1123,13 +1123,13 @@ The suite runs automatically on Linux for every proposed change, and on Windows 
 <tbody>
 <tr>
 <td>ISO 10211:2017, thermal bridges</td>
-<td>reference Cases 1–4; coupling coefficients and weighting factors; mesh and heat-balance checks</td>
-<td>the recorded regression checks above</td>
+<td>reference Cases 1–4; coupling coefficients and weighting factors; linear and point thermal transmittances Ψ and χ (Formulas 13 and 14); mesh and heat-balance checks</td>
+<td>the recorded regression checks above; Ψ and χ checked on synthetic results and on Case 4</td>
 </tr>
 <tr>
 <td>ISO 6946:2017 (corr. 2021), thermal resistance</td>
-<td>surface resistances (Table 7, Annex C) and the one-dimensional layer sum of U₀</td>
-<td>implemented calculations and defaults, not verification of every provision</td>
+<td>surface resistances (Table 7, Annex C), the one-dimensional layer sum of U₀, and the upper and lower limits of thermal resistance (6.7.2) per face</td>
+<td>implemented calculations and defaults, not verification of every provision; the limits checked against a hand calculation</td>
 </tr>
 <tr>
 <td>ISO 10456:2007, material properties</td>
@@ -1138,8 +1138,23 @@ The suite runs automatically on Linux for every proposed change, and on Windows 
 </tr>
 <tr>
 <td>ISO 13788:2012, interstitial condensation</td>
-<td>Glaser check of the clear-field build-ups</td>
-<td>a research prototype. Constants checked against the 2012 text; the Annex C examples are reproduced where they agree with their own data</td>
+<td>Glaser check of the clear-field build-ups, with clause 7 drying</td>
+<td>a research prototype. Constants checked against the 2012 text; the Annex C examples are reproduced where they agree with their own data, and Annex D's drying time (83 months)</td>
+</tr>
+<tr>
+<td>ISO 13788:2012, section 5, surface condensation and mould</td>
+<td>f<sub>Rsi,min</sub> at the coldest node of each interior face against the climate's f<sub>Rsi,max</sub></td>
+<td>a research prototype, checked against the Annex B tables</td>
+</tr>
+<tr>
+<td>ISO 13786:2017, dynamic thermal characteristics</td>
+<td>the periodic transmittance of a slab, as the reference for the transient solver</td>
+<td>the regression checks of <a href="../concepts/transient/#validation">Transient runs</a></td>
+</tr>
+<tr>
+<td>ISO 14683:2017, thermal bridges, simplified methods</td>
+<td>the junction codes of the <a href="../results/#records">records</a></td>
+<td>a label only: no default Ψ values are used</td>
 </tr>
 <tr>
 <td>ISO 16739-1 (IFC)</td>
@@ -1161,7 +1176,8 @@ The Glaser check is a research prototype in the same sense: it reports a calcula
 <li><strong>Metres</strong>: the fluxscape reconstruction assumes metre model units.</li>
 <li><strong>U mode</strong> needs Robin boundaries on every face, and is not available with a fixed surface temperature.</li>
 <li><strong>Fitted fluxscape surfaces round off narrow peaks.</strong> Take extreme values from the solver nodes or the lifted mesh.</li>
-<li>The <strong>Glaser check</strong> does not implement drying (ISO 13788 §7), ventilated cavities or ground floors. Being a steady-state vapour-diffusion method, it misleads for internal insulation of existing masonry, where an EN 15026 simulation is needed.</li>
+<li>The <strong>Glaser check</strong> is the monthly method of ISO 13788, with the drying of a wetted layer (clause 7), well-ventilated cavities, roofs and ground floors. Being a steady-state vapour-diffusion method, it misleads for internal insulation of existing masonry, where an EN 15026 simulation is needed.</li>
+<li>The <strong>f<sub>Rsi</sub> check</strong> is calculated only for faces that carry the surface resistance of the check (R<sub>si</sub> = 0.25 m²K/W, ISO 13788 4.4) in a run with two temperatures; other faces are reported as not checked.</li>
 <li><strong>Face matching</strong> between the Rhino surfaces and the mesh uses bounding boxes, refined by the face outlines. Overlapping solids or very small faces inside a sloped face's box can be matched wrongly.</li>
 </ul>
 <p>The full list of open limitations is kept as issues in the source repository.</p>
@@ -1284,6 +1300,8 @@ The Glaser check is a research prototype in the same sense: it reports a calcula
         <script src="../assets/javascripts/architecture.js"></script>
       
         <script src="../assets/javascripts/uplane.js"></script>
+      
+        <script src="../assets/javascripts/fluxscape3d.js"></script>
       
     
   </body>

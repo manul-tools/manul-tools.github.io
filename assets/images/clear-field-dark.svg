@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="odv Grotesk, Helvetica Neue, Helvetica, Arial, sans-serif">
+<title>How the clear field is found: sample lines through the layers</title>
+<rect x="70.0" y="250.0" width="450.0" height="10.0" fill="#4A3C33" stroke="#E9E3DA"/>
+<rect x="70.0" y="122.0" width="450.0" height="128.0" fill="#5A4A2A" stroke="#E9E3DA"/>
+<rect x="70.0" y="110.0" width="450.0" height="12.0" fill="#4A3C33" stroke="#E9E3DA"/>
+<rect x="272.5" y="122.0" width="45.0" height="128.0" fill="#6B4E33" stroke="#E9E3DA"/>
+<text x="70.0" y="282.0" font-size="12" fill="#E9E3DA">room, 20 °C</text>
+<text x="70.0" y="100.0" font-size="12" fill="#E9E3DA">outside, 0 °C</text>
+<line x1="90.5" x2="90.5" y1="260.0" y2="110.0" stroke="#F08A4B" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="90.5" cy="260.0" r="3" fill="#F08A4B"/>
+<line x1="131.4" x2="131.4" y1="260.0" y2="110.0" stroke="#F08A4B" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="131.4" cy="260.0" r="3" fill="#F08A4B"/>
+<line x1="172.3" x2="172.3" y1="260.0" y2="110.0" stroke="#F08A4B" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="172.3" cy="260.0" r="3" fill="#F08A4B"/>
+<line x1="213.2" x2="213.2" y1="260.0" y2="110.0" stroke="#F08A4B" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="213.2" cy="260.0" r="3" fill="#F08A4B"/>
+<line x1="254.1" x2="254.1" y1="260.0" y2="110.0" stroke="#F08A4B" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="254.1" cy="260.0" r="3" fill="#F08A4B"/>
+<line x1="295.0" x2="295.0" y1="260.0" y2="110.0" stroke="#F2A06A" stroke-width="2.2" />
+<circle cx="295.0" cy="260.0" r="3" fill="#F2A06A"/>
+<line x1="335.9" x2="335.9" y1="260.0" y2="110.0" stroke="#F08A4B" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="335.9" cy="260.0" r="3" fill="#F08A4B"/>
+<line x1="376.8" x2="376.8" y1="260.0" y2="110.0" stroke="#F08A4B" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="376.8" cy="260.0" r="3" fill="#F08A4B"/>
+<line x1="417.7" x2="417.7" y1="260.0" y2="110.0" stroke="#F08A4B" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="417.7" cy="260.0" r="3" fill="#F08A4B"/>
+<line x1="458.6" x2="458.6" y1="260.0" y2="110.0" stroke="#F08A4B" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="458.6" cy="260.0" r="3" fill="#F08A4B"/>
+<line x1="499.5" x2="499.5" y1="260.0" y2="110.0" stroke="#F08A4B" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="499.5" cy="260.0" r="3" fill="#F08A4B"/>
+<text x="548" y="70" font-size="12.5" fill="#E9E3DA">Each sample line runs along the face normal</text>
+<text x="548" y="89" font-size="12.5" fill="#E9E3DA">from a point of the 11 × 11 grid on the face</text>
+<text x="548" y="108" font-size="12.5" fill="#E9E3DA">to the next tagged face, through its layers.</text>
+<text x="548" y="146" font-size="12.5" fill="#F08A4B">Stack A: board · insulation · board</text>
+<text x="548" y="165" font-size="12.5" fill="#F08A4B">most of the sampled area: the clear field</text>
+<text x="548" y="184" font-size="12.5" fill="#F08A4B">U₀ = 1 / (Rsi + Σ d/λ + Rse)</text>
+<text x="548" y="222" font-size="12.5" fill="#F2A06A">Stack B: board · timber · board</text>
+<text x="548" y="241" font-size="12.5" fill="#F2A06A">the stud: a thermal bridge, not U₀</text>
+</svg>

@@ -425,6 +425,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-manul-panel-and-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Manul panel and menu
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-assign-materials" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1041,6 +1052,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-manul-panel-and-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Manul panel and menu
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-assign-materials" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1192,6 +1214,19 @@ It works the same for a simple wall and for a junction with many solids.</p>
 <li>Cut the model where the heat flow is undisturbed. Faces you don't tag are <strong>adiabatic</strong> (no heat crosses them), which is the right condition at cut-off planes (ISO 10211, 5.2).</li>
 </ul>
 <p>You can also start from an IFC model: <img alt="" class="manul-inline" src="../../assets/icons/manul-import.svg" /> <strong>Import IFC</strong> (<code>ManulImport</code>) builds the solids with their materials from an IFC file, for example one exported from Archicad.</p>
+<h2 id="the-manul-panel-and-menu">The Manul panel and menu<a class="headerlink" href="#the-manul-panel-and-menu" title="Permanent link">&para;</a></h2>
+<p>The first two buttons of the Manul toolbar are there for the whole walkthrough:</p>
+<ul>
+<li><img alt="" class="manul-inline" src="../../assets/icons/manul-properties.svg" /> <strong>Manul Properties</strong> (<code>ManulProperties</code>) opens the Manul panel, docked beside Rhino's Properties. Its tabs follow the work:<ul>
+<li><strong>Scene</strong>: the project, steady or transient, and an overview of the model;</li>
+<li><strong>Model</strong>: every solid, boundary and point of the model in three lists, with a <code>!</code> where a required value is missing. Picking rows selects the objects and a selection in Rhino shows in the lists; the fields below edit the tags of the selection;</li>
+<li><strong>Run</strong>: the checks of Run solver before anything is written, on the selection or, with nothing selected, on the whole model. Each check is a row, a click on it selects its objects, and an error disables the run. Then the new run's name and folder, an estimate of how long the solve will take, and the earlier runs of the model;</li>
+<li><strong>Docs</strong>: the documentation commands (Section, Profile, Bundle, U-check, IFC export, Graph) on the chosen run, what was made from it, and the sheet information of the title blocks.</li>
+</ul>
+</li>
+<li><img alt="" class="manul-inline" src="../../assets/icons/manul-menu.svg" /> <strong>Manul menu</strong> (<code>ManulMenu</code>) shows every Manul command at the cursor, grouped. Give it a keyboard shortcut or an alias to open it anywhere.</li>
+</ul>
+<p>The steps below use the toolbar buttons; every one of them is also on the panel or in the menu.</p>
 <h2 id="1-assign-materials">1. Assign materials<a class="headerlink" href="#1-assign-materials" title="Permanent link">&para;</a></h2>
 <p><img alt="" class="manul-cmd-icon" src="../../assets/icons/manul-material.svg" width="56" /></p>
 <p>Select the solids of one material and click <strong>Set material</strong> (<code>ManulMaterial</code>).
@@ -1214,8 +1249,8 @@ Manul copies them as analysis surfaces, trimmed to the part no other solid touch
 <p><strong>Set 1D U point</strong> (<code>ManulPoint</code>) places temperature probes, which the solver reports, and U₀ points, where the one-dimensional layer stack is traced for the reference prism of the fluxscape.</p>
 <h2 id="4-run-the-solver">4. Run the solver<a class="headerlink" href="#4-run-the-solver" title="Permanent link">&para;</a></h2>
 <p><img alt="" class="manul-cmd-icon" src="../../assets/icons/manul-run.svg" width="56" /></p>
-<p>Select the solids, the analysis surfaces and any points, and click <strong>Run solver</strong> (<code>ManulRun</code>).
-Manul checks the selection first and reports anything it left out, and why.
+<p>Select the solids, the analysis surfaces and any points, and click <strong>Run solver</strong> (<code>ManulRun</code>), or press <em>Run</em> on the Run tab of Manul Properties.
+Manul checks the selection first and reports anything it left out, and why. The Run tab shows the same checks before you start, with an estimate of the solve time.
 It then writes a numbered run folder, <code>fluxscape/&lt;model name&gt;/NN_&lt;name&gt;/</code>, with the case (<code>case.json</code>, <code>case.step</code>), and starts the solver.</p>
 <p>The solver meshes the model with tetrahedra (Gmsh, with automatic local mesh sizes), solves the steady heat conduction (scikit-fem), and writes <code>results.json</code>: the heat flow, area, surface temperatures and U₀, U<sub>eff</sub> and ζ of every face, plus the flux files for the fluxscapes.
 A small junction takes seconds, a large model minutes. See <a href="../../results/">Results and records</a> for what is in the folder.</p>
@@ -1359,6 +1394,8 @@ A small junction takes seconds, a large model minutes. See <a href="../../result
         <script src="../../assets/javascripts/architecture.js"></script>
       
         <script src="../../assets/javascripts/uplane.js"></script>
+      
+        <script src="../../assets/javascripts/fluxscape3d.js"></script>
       
     
   </body>

@@ -1080,6 +1080,20 @@
 <p>The fluxscape shows how much heat flows. Condensation and mould risk depend instead on the <strong>surface temperature</strong>, which is lowest where the heat flux on the room side is highest, at the thermal bridges.
 Manul shows it as a separate object: the <strong>surface-temperature object</strong>, baked by <img alt="" class="manul-inline" src="../../assets/icons/manul-temperature.svg" /> <strong>Manul Temperature</strong> (Rhino) or <img alt="" class="manul-inline" src="../../assets/icons/gh-surface-temperature.svg" /> <strong>Manul Surface Temperature</strong> (Grasshopper).</p>
 <p>It is the solver's temperature at every surface node of a face, lifted as a closed mesh away from the solid. No surface is fitted, so the coldest and warmest nodes are kept exactly.</p>
+<figure class="manul-fx-pair">
+<div class="manul-fx-row">
+<figure class="manul-fx" data-fx="flux">
+<canvas aria-label="The fluxscape of the panel's room face: ridges over the studs and plates" role="img"></canvas>
+<figcaption>Fluxscape, h = s · q</figcaption>
+</figure>
+<figure class="manul-fx" data-fx="temperature">
+<canvas aria-label="The surface-temperature object of the same face: low over the studs and plates, the cold lines" role="img"></canvas>
+<figcaption>Surface temperature, h = s · (T<sub>s</sub> − T<sub>s,min</sub>)</figcaption>
+</figure>
+</div>
+<p class="manul-fx-note">This figure needs JavaScript.</p>
+<figcaption>The room face of a timber-frame wall panel (20 °C inside, 0 °C outside), solved by Manul. Where the fluxscape rises, over the studs and plates, the surface-temperature object sinks: the most heat flows where the surface is coldest. Its lowest point is the coldest node of the face.</figcaption>
+</figure>
 <h2 id="two-modes">Two modes<a class="headerlink" href="#two-modes" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1227,6 +1241,8 @@ Don't use a fitted fluxscape surface: a smooth fit rounds off narrow peaks, so a
         <script src="../../assets/javascripts/architecture.js"></script>
       
         <script src="../../assets/javascripts/uplane.js"></script>
+      
+        <script src="../../assets/javascripts/fluxscape3d.js"></script>
       
     
   </body>

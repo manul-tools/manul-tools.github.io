@@ -1175,9 +1175,14 @@
 You tag solids with materials and faces with their environments, an open finite-element solver computes the three-dimensional heat flow, and Manul turns the result into <strong>fluxscapes</strong>: objects on the model whose height is the local heat flux and whose volume is the heat flow through the face.</p>
 <p><a class="md-button md-button--primary" href="install/">Install</a> <a class="md-button" href="getting-started/rhino/">Get started in Rhino</a> <a class="md-button" href="getting-started/grasshopper/">Get started in Grasshopper</a></p>
 </div>
-<div>
-<p><img alt="Manul logo: a Pallas's cat whose fur is drawn as short segments perpendicular to its outline" class="manul-light-only" src="assets/logo/manul.svg" />
-<img alt="" class="manul-dark-only" src="assets/logo/manul-dark.svg" /></p>
+<div class="manul-hero-fig">
+<figure class="manul-fx manul-fx-hero" data-fx="hero">
+<canvas aria-label="A timber-frame wall panel is assembled, its room face is tagged and solved, and the heat flow through the face rises in front of it as a fluxscape, highest over the studs" role="img"></canvas>
+<div aria-hidden="true" class="manul-fx-steps"><span>Model</span><span>Tag</span><span>Solve</span><span>Fluxscape</span></div>
+<img class="manul-fx-fallback manul-light-only" src="assets/logo/manul.svg" alt="Manul logo: a Pallas's cat whose fur is drawn as short segments perpendicular to its outline">
+<img class="manul-fx-fallback manul-dark-only" src="assets/logo/manul-dark.svg" alt="">
+<figcaption>A timber-frame wall panel, solved by Manul's own solver. The heat flow through its room face becomes a fluxscape: highest over the studs and plates, and its volume over the height scale is the heat flow, V / s = Q. Click to pause.</figcaption>
+</figure>
 </div>
 </div>
 <h2 id="what-you-can-do">What you can do<a class="headerlink" href="#what-you-can-do" title="Permanent link">&para;</a></h2>
@@ -1354,6 +1359,8 @@ Use the commands when you model by hand, the components when the geometry is par
         <script src="./assets/javascripts/architecture.js"></script>
       
         <script src="./assets/javascripts/uplane.js"></script>
+      
+        <script src="./assets/javascripts/fluxscape3d.js"></script>
       
     
   </body>

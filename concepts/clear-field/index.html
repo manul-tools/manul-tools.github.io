@@ -1197,6 +1197,11 @@ One point is enough to read every quantity in the table above.</p>
 It lays a grid of 11 × 11 sample points on each tagged face and follows a line along the face normal through each one, collecting the layers it crosses until it reaches another tagged face.
 A line that ends on faces at two different temperatures is a valid <em>stack</em> of that pair of environments.</p>
 <p>The <strong>clear field</strong> of a pair of environments is the build-up (the sequence of λ and thicknesses) that covers the largest sampled area. A face takes the clear fields of its own stacks, weighted by area.</p>
+<figure>
+<p><img alt="A section through a timber-frame wall at a stud, with sample lines from the room face to the outside face: ten cross the insulation, one the stud" class="manul-light-only manul-plain" src="../../assets/images/clear-field.svg" />
+<img alt="A section through a timber-frame wall at a stud, with sample lines from the room face to the outside face: ten cross the insulation, one the stud" class="manul-dark-only manul-plain" src="../../assets/images/clear-field-dark.svg" /></p>
+<figcaption>Sample lines through a timber-frame wall, in a section across one stud (thickness drawn to a larger scale). Most lines cross board, insulation and board, so that stack is the clear field and gives U₀; the lines through the stud are the thermal bridge, which U<sub>eff</sub> includes and U₀ does not.</figcaption>
+</figure>
 <p>Two cases need care:</p>
 <ul>
 <li>A face with no valid stack of its own (a floor between two rooms at the same temperature, for example) <strong>borrows</strong> the clear field of its environment's pairs. Its ζ is then a normalisation, not a correction factor. <code>results.json</code> marks it as borrowed.</li>
@@ -1207,7 +1212,8 @@ A line that ends on faces at two different temperatures is a valid <em>stack</em
 With more than two environments, each face's ΔT comes from its own pair. A slab between two rooms therefore gets a nominal U<sub>eff</sub>, set by a convention for which room counts as the other side.</p>
 <h2 id="in-the-records">In the records<a class="headerlink" href="#in-the-records" title="Permanent link">&para;</a></h2>
 <p>A <a href="../../results/#records">record</a> adds up the faces of a run by side: U<sub>eff</sub> = ΣH / ΣA and U₀ area-weighted, and ζ from the two.
-For a <strong>detail</strong> with a junction length l, it also gives Ψ, the extra heat flow per kelvin and metre over the clear fields of its faces.</p>
+For a <strong>detail</strong> with a junction length l, it also gives Ψ, the extra heat flow per kelvin and metre over the clear fields of its faces.
+For Ψ and χ by ISO 10211 Formulas 13 and 14, on internal and external dimensions, see <a href="../../results/#checks-on-a-run">Checks on a run</a>.</p>
 
 
 
@@ -1327,6 +1333,8 @@ For a <strong>detail</strong> with a junction length l, it also gives Ψ, the ex
         <script src="../../assets/javascripts/architecture.js"></script>
       
         <script src="../../assets/javascripts/uplane.js"></script>
+      
+        <script src="../../assets/javascripts/fluxscape3d.js"></script>
       
     
   </body>

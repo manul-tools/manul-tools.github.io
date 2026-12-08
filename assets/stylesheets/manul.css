@@ -154,3 +154,23 @@
 .manul-uplane-out .hl{background:#C2410C14}
 .md-typeset .manul-uplane-note{font-size:.72rem;color:#4b4540;margin:.4rem 0 .3rem;min-height:3.2em;max-width:46rem}
 .md-typeset .manul-uplane figcaption{color:#6b6560;margin:.3rem 0 0}
+/* the solved panel (assets/javascripts/fluxscape3d.js, #303): the canvas shows once the script has
+   drawn it; until then, and without JavaScript, the fallback (the logo on the home page) or a note */
+.manul-fx canvas{display:none;width:100%}
+.manul-fx-live canvas{display:block}
+.manul-fx-live .manul-fx-fallback{display:none}
+.md-typeset figure.manul-fx{margin:0;max-width:100%}
+.md-typeset figure.manul-fx figcaption{max-width:none}
+.manul-fx-hero canvas{cursor:pointer}
+.manul-fx-steps{display:none;gap:.35rem;justify-content:center;margin:.3rem 0 .2rem;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase}
+.manul-fx-live .manul-fx-steps{display:flex}
+.manul-fx-steps span{padding:.1rem .5rem;border-radius:1rem;border:1px solid var(--md-default-fg-color--lightest);color:var(--md-default-fg-color--light);opacity:.55;transition:opacity .25s,color .25s,border-color .25s}
+.manul-fx-steps span.on{opacity:1;color:var(--md-accent-fg-color);border-color:var(--md-accent-fg-color)}
+.manul-fx-paused .manul-fx-steps::after{content:"paused";padding:.1rem .3rem;color:var(--md-default-fg-color--light)}
+.manul-hero > div.manul-hero-fig{flex:1.4 1 24rem}
+.manul-hero .manul-hero-fig img.manul-fx-fallback{max-width:22rem}
+.manul-fx-row{display:flex;flex-wrap:wrap;gap:1rem}
+.manul-fx-row > figure.manul-fx{flex:1 1 16rem}
+.md-typeset figure.manul-fx-pair{display:block;max-width:none}
+.manul-fx-note{font-size:.7rem;color:var(--md-default-fg-color--light)}
+.manul-fx-pair:has(.manul-fx-live) .manul-fx-note{display:none}

@@ -1145,7 +1145,7 @@
 <li><strong>conda</strong>, for the solver environment. <a href="https://conda-forge.org/download/">Miniforge</a> is the simplest choice. Anaconda works too.</li>
 <li>Model in <strong>metres</strong>: the fluxscape reconstruction assumes metre coordinates.</li>
 </ul>
-<p>The solver has been tested on macOS, Windows 11 and Linux. The plugin package has been built and checked on macOS. Windows is expected to work the same way but has not been checked yet.</p>
+<p>The solver has been tested on macOS, Windows 11 and Linux. The plugin package has been built and checked on macOS and on Windows. Use 0.1.6 or later on Windows: in 0.1.5 several commands failed there.</p>
 <h2 id="1-create-the-solver-environment">1. Create the solver environment<a class="headerlink" href="#1-create-the-solver-environment" title="Permanent link">&para;</a></h2>
 <p>Download <a download="environment.yml" href="../assets/environment.yml"><strong>environment.yml</strong></a>. It pins every package to the versions behind the recorded validation results, all from conda-forge. Then, in a terminal (on Windows, a Miniforge or Anaconda Prompt):</p>
 <div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>environment.yml<span class="w"> </span>-n<span class="w"> </span>manul
@@ -1197,9 +1197,14 @@
 <ol>
 <li>the <code>MANUL_PYTHON</code> environment variable;</li>
 <li><code>"python"</code> in <code>~/.manul/config.json</code>;</li>
-<li>an environment called <code>manul</code> (or <code>phd</code>, its name until 0.1.6) in one of the usual conda installations: <code>/opt/anaconda3</code>, <code>/opt/miniforge3</code>, <code>~/anaconda3</code>, <code>~/miniforge3</code>, <code>~/miniconda3</code> on macOS, <code>C:\ProgramData\anaconda3</code>, <code>%USERPROFILE%\miniforge3</code> and the like on Windows, for example <code>/opt/anaconda3/envs/manul/bin/python</code> or <code>C:\ProgramData\anaconda3\envs\manul\python.exe</code> on Windows.</li>
+<li>a conda environment in a fixed place.</li>
 </ol>
-<p>In most cases, put the full path from step 1 into <code>~/.manul/config.json</code> (create the folder and file if they don't exist yet):</p>
+<div class="admonition warning">
+<p class="admonition-title">Manul 0.1.6 does not look for <code>manul</code></p>
+<p>Manul 0.1.6 looks only for an environment called <code>phd</code> (the environment's earlier name) in an all-users Anaconda: <code>/opt/anaconda3/envs/phd/bin/python</code> on macOS, <code>C:\ProgramData\anaconda3\envs\phd\python.exe</code> on Windows. The environment of step 1 is called <code>manul</code>, so with 0.1.6 tell Manul where it is in <code>~/.manul/config.json</code>, as below.</p>
+<p>The next version looks for <code>manul</code>, then <code>phd</code>, in the usual conda installations (<code>/opt/anaconda3</code>, <code>/opt/miniforge3</code>, <code>~/anaconda3</code>, <code>~/miniforge3</code>, <code>~/miniconda3</code> on macOS; <code>C:\ProgramData\anaconda3</code>, <code>%USERPROFILE%\miniforge3</code> and the like on Windows).</p>
+</div>
+<p>Put the full path from step 1 into <code>~/.manul/config.json</code> (create the folder and file if they don't exist yet):</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">macOS</label><label for="__tabbed_3_2">Windows</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -1217,7 +1222,7 @@
 </div>
 </div>
 </div>
-<p>Write the path out in full: <code>~</code> is not expanded. If the file already has other keys (Grasshopper canvases add <code>"manul_dir"</code>, for example), add <code>"python"</code> beside them.</p>
+<p>Write the path out in full: <code>~</code> is not expanded. If the file already has other keys (<code>"manul_dir"</code> from Grasshopper canvases, <code>"source"</code> and <code>"branch"</code> from Manul Source), add <code>"python"</code> beside them.</p>
 <p>The Grasshopper <strong>Manul Solve</strong> component also has a <code>python_</code> input, which overrides all of these for that component.</p>
 <h2 id="4-check-the-installation">4. Check the installation<a class="headerlink" href="#4-check-the-installation" title="Permanent link">&para;</a></h2>
 <p>The package includes a small test case: a 1 m² single-layer wall, 20 K between inside and outside, whose heat flow is known analytically, 20 / (0.13 + 0.3/0.5 + 0.04) = 25.974 W.
@@ -1366,6 +1371,8 @@ If the solve works here but not from Rhino, Rhino is not finding the same Python
         <script src="../assets/javascripts/architecture.js"></script>
       
         <script src="../assets/javascripts/uplane.js"></script>
+      
+        <script src="../assets/javascripts/fluxscape3d.js"></script>
       
     
   </body>

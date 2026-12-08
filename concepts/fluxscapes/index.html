@@ -1219,10 +1219,15 @@ With Snap on, the scale snaps to 1, 2 or 5 × 10ⁿ, so it can be stated in a le
 <li>a smooth <strong>fitted surface</strong> (an area-weighted B-spline), which reads better in a drawing. It reproduces the integrated heat flow closely, but rounds off narrow peaks.</li>
 </ul>
 <p><strong>Integral accuracy and extremum accuracy are separate questions.</strong> A fitted surface can give the right Q while missing a peak. Take peak fluxes and minimum surface temperatures from the solver nodes or the lifted mesh, never from the fit.</p>
+<figure>
+<p><img alt="The heat flux along a line across a stud: the lifted mesh peaks over the stud, and a smoothed curve with the same area peaks lower" class="manul-light-only manul-plain" src="../../assets/images/lifted-fitted.svg" />
+<img alt="The heat flux along a line across a stud: the lifted mesh peaks over the stud, and a smoothed curve with the same area peaks lower" class="manul-dark-only manul-plain" src="../../assets/images/lifted-fitted-dark.svg" /></p>
+<figcaption>The heat flux along one line across a stud of the panel on the home page, as the lifted node mesh carries it, and the same curve smoothed with the same area under it. The smoothing is an illustration of what any smooth surface does to a narrow peak, not Manul's fit: the heat flow stays, the peak drops by a sixth.</figcaption>
+</figure>
 <h2 id="what-a-fluxscape-does-not-do">What a fluxscape does not do<a class="headerlink" href="#what-a-fluxscape-does-not-do" title="Permanent link">&para;</a></h2>
 <p>The heat flow through a face already includes all the multidimensional heat transfer of the model: the face's thermal bridges are in its volume.
 A fluxscape keeps that field as measurable geometry. It does not split it into separate linear (Ψ) and point (χ) transmittances.
-For a detail with a known junction length, the <a href="../../results/#records">records</a> give Ψ from the face's heat flow and its clear-field U₀.</p>
+Those come from the run's numbers instead: the <a href="../../results/#records">records</a> give Ψ of a detail with a known junction length, and <code>bridges.py</code> gives Ψ or χ by ISO 10211 Formulas 13 and 14 (see <a href="../../results/#checks-on-a-run">Checks on a run</a>).</p>
 
 
 
@@ -1342,6 +1347,8 @@ For a detail with a known junction length, the <a href="../../results/#records">
         <script src="../../assets/javascripts/architecture.js"></script>
       
         <script src="../../assets/javascripts/uplane.js"></script>
+      
+        <script src="../../assets/javascripts/fluxscape3d.js"></script>
       
     
   </body>
