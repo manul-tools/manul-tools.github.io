@@ -1730,6 +1730,7 @@
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>The documentation site did not build</strong> once the 0.1.6 plugin package was on its release: the package's runtime carried <code>test_publish.py</code>, whose planted fake Windows home path (there to test that Manul Publish refuses such paths) stopped <code>website/gen.py</code>'s home-path scan. The test now builds that path at run time. The plugin build refuses a runtime file with a home path (<code>build_plugin.runtime_home_paths()</code>, checked by <code>test_commands.py</code> in CI), so this is caught before a release. <code>gen.py</code> allows that one fake path in that one file, because the published 0.1.6 package keeps it. Any other home path still stops the site build.</li>
 <li>The records dashboard declares UTF-8 (<code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;meta charset&gt;</code>): opened on its own (a local <code>dashboard.html</code>, or <em>Open the page on its own</em> on the demo), ζ, · and É were shown as mojibake.</li>
 </ul>
 <h2 id="016-2026-12-08">[0.1.6] — 2026-12-08<a class="headerlink" href="#016-2026-12-08" title="Permanent link">&para;</a></h2>
