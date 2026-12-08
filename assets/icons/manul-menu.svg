@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Manul menu">
+  <title>Manul menu</title>
+  <!-- every Manul command in one menu at the cursor: a menu of items with icons, the pointer on one -->
+  <rect x="10" y="6" width="44" height="50" rx="1.5" fill="#F4F1EC" stroke="#4A3528" stroke-width="2"/>
+  <rect x="11" y="22" width="42" height="11" fill="#F2D21B"/>
+  <g fill="#CD965C" stroke="#4A3528" stroke-width="1.6">
+    <rect x="15" y="11" width="7" height="7"/>
+    <rect x="15" y="24" width="7" height="7"/>
+    <rect x="15" y="37" width="7" height="7"/>
+  </g>
+  <g fill="none" stroke="#4A3528" stroke-width="2" stroke-linecap="round">
+    <path d="M27 14.5 L47 14.5 M27 27.5 L44 27.5 M27 40.5 L46 40.5 M15 50.5 L40 50.5"/>
+  </g>
+  <path d="M40 30 L40 52 L45 47 L49 56 L53 54 L49 45 L56 45 Z" fill="#FFFFFF" stroke="#4A3528" stroke-width="2" stroke-linejoin="round"/>
+</svg>
