@@ -52,6 +52,22 @@
 .manul-card p{margin:.3em 0;font-size:.95em}
 .manul-status{border-left:.2rem solid var(--manul-orange);padding:.3rem 0 .3rem .9rem;margin:1rem 0}
 
+/* the route of a tutorial: icons in a row, an arrow between them */
+.manul-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:.9rem .2rem;margin:1.2rem 0 1.4rem}
+.manul-steps > div{position:relative;text-align:center;font-size:.72em;line-height:1.3;padding:0 .5rem;
+  color:var(--md-default-fg-color--light)}
+.manul-steps > div p{margin:0}
+.md-typeset .manul-steps > div img{display:block;width:44px;height:44px;margin:0 auto .35rem}
+.manul-steps > div strong{display:block;color:var(--md-default-fg-color);font-weight:500;font-size:1.08em}
+.manul-steps > div + div::before{content:"";position:absolute;left:-.55rem;top:22px;width:.75rem;height:0;
+  border-top:1.5px solid var(--md-accent-fg-color)}
+.manul-steps > div + div::after{content:"";position:absolute;left:.15rem;top:18px;border:4px solid transparent;
+  border-left:6px solid var(--md-accent-fg-color)}
+@media screen and (max-width:44.9em){
+  .manul-steps{grid-template-columns:repeat(3,1fr)}
+  .manul-steps > div:nth-child(3n+1)::before,.manul-steps > div:nth-child(3n+1)::after{display:none}
+}
+
 /* figures */
 .md-typeset figure img{border:1px solid var(--md-default-fg-color--lightest);border-radius:.2rem;background:#fff}
 .md-typeset figcaption{max-width:42rem;font-size:.85em}

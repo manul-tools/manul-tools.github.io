@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" font-family="odv Grotesk, Helvetica Neue, Helvetica, Arial, sans-serif">
+<title>ISO 10211 Case 3, vertical section through the balcony: the three environments</title>
+<rect x="96.0" y="262.0" width="133.2" height="33.3" fill="#57493F" stroke="#57493F" stroke-width="0.6"/>
+<rect x="229.2" y="295.3" width="22.2" height="222.0" fill="#4A3C33" stroke="#4A3C33" stroke-width="0.6"/>
+<rect x="229.2" y="262.0" width="22.2" height="33.3" fill="#57493F" stroke="#57493F" stroke-width="0.6"/>
+<rect x="229.2" y="250.9" width="22.2" height="11.1" fill="#4A3C33" stroke="#4A3C33" stroke-width="0.6"/>
+<rect x="229.2" y="40.0" width="22.2" height="210.9" fill="#4A3C33" stroke="#4A3C33" stroke-width="0.6"/>
+<rect x="251.4" y="295.3" width="11.1" height="222.0" fill="#5A4A2A" stroke="#5A4A2A" stroke-width="0.6"/>
+<rect x="251.4" y="262.0" width="11.1" height="33.3" fill="#57493F" stroke="#57493F" stroke-width="0.6"/>
+<rect x="251.4" y="250.9" width="11.1" height="11.1" fill="#5A4A2A" stroke="#5A4A2A" stroke-width="0.6"/>
+<rect x="251.4" y="40.0" width="11.1" height="210.9" fill="#5A4A2A" stroke="#5A4A2A" stroke-width="0.6"/>
+<rect x="262.5" y="295.3" width="33.3" height="222.0" fill="#6B4E33" stroke="#6B4E33" stroke-width="0.6"/>
+<rect x="262.5" y="262.0" width="33.3" height="33.3" fill="#57493F" stroke="#57493F" stroke-width="0.6"/>
+<rect x="262.5" y="250.9" width="33.3" height="11.1" fill="#6B4E33" stroke="#6B4E33" stroke-width="0.6"/>
+<rect x="262.5" y="40.0" width="33.3" height="210.9" fill="#6B4E33" stroke="#6B4E33" stroke-width="0.6"/>
+<rect x="295.8" y="262.0" width="222.0" height="33.3" fill="#57493F" stroke="#57493F" stroke-width="0.6"/>
+<rect x="295.8" y="250.9" width="222.0" height="11.1" fill="#4F423A" stroke="#4F423A" stroke-width="0.6"/>
+<rect x="229.2" y="40.0" width="22.2" height="477.3" fill="none" stroke="#E9E3DA" stroke-width="0.9"/>
+<rect x="251.4" y="40.0" width="11.1" height="477.3" fill="none" stroke="#E9E3DA" stroke-width="0.9"/>
+<rect x="262.5" y="295.3" width="33.3" height="222.0" fill="none" stroke="#E9E3DA" stroke-width="0.9"/>
+<rect x="262.5" y="40.0" width="33.3" height="222.0" fill="none" stroke="#E9E3DA" stroke-width="0.9"/>
+<rect x="96.0" y="262.0" width="421.8" height="33.3" fill="#57493F" stroke="#E9E3DA" stroke-width="0.9"/>
+<rect x="295.8" y="250.9" width="222.0" height="11.1" fill="#4F423A" stroke="#E9E3DA" stroke-width="0.9"/>
+<polyline points="299.8,517.3 299.8,299.3 517.8,299.3" fill="none" stroke="#E0561B" stroke-width="5" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polyline points="517.8,246.9 299.8,246.9 299.8,40.0" fill="none" stroke="#F2A06A" stroke-width="5" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polyline points="225.2,517.3 225.2,299.3 92.0,299.3 92.0,258.0 225.2,258.0 225.2,40.0" fill="none" stroke="#6FA3CF" stroke-width="5" stroke-linejoin="miter" stroke-linecap="butt"/>
+<line x1="211.4" y1="517.3" x2="535.6" y2="517.3" stroke="#A89C90" stroke-width="1.2" stroke-dasharray="7 4"/>
+<line x1="211.4" y1="40.0" x2="535.6" y2="40.0" stroke="#A89C90" stroke-width="1.2" stroke-dasharray="7 4"/>
+<line x1="517.8" y1="535.1" x2="517.8" y2="22.2" stroke="#A89C90" stroke-width="1.2" stroke-dasharray="7 4"/>
+<text x="406.8" y="395.2" font-size="19" font-weight="500" text-anchor="middle" fill="#E0561B">α  lower room</text>
+<text x="406.8" y="418.2" font-size="15" font-weight="400" text-anchor="middle" fill="#E9E3DA">20 °C</text>
+<text x="406.8" y="438.2" font-size="14" font-weight="400" text-anchor="middle" fill="#A89C90">R<tspan baseline-shift="sub" font-size="10">s</tspan> = 0.20 m²K/W</text>
+<text x="406.8" y="134.4" font-size="19" font-weight="500" text-anchor="middle" fill="#F2A06A">β  upper room</text>
+<text x="406.8" y="157.4" font-size="15" font-weight="400" text-anchor="middle" fill="#E9E3DA">15 °C</text>
+<text x="406.8" y="177.4" font-size="14" font-weight="400" text-anchor="middle" fill="#A89C90">R<tspan baseline-shift="sub" font-size="10">s</tspan> = 0.20 m²K/W</text>
+<text x="131.5" y="133.2" font-size="19" font-weight="500" text-anchor="middle" fill="#6FA3CF">γ  outside</text>
+<text x="131.5" y="156.2" font-size="15" font-weight="400" text-anchor="middle" fill="#E9E3DA">0 °C</text>
+<text x="131.5" y="176.2" font-size="14" font-weight="400" text-anchor="middle" fill="#A89C90">R<tspan baseline-shift="sub" font-size="10">s</tspan> = 0.05 m²K/W</text>
+<text x="158.2" y="248.0" font-size="14" font-weight="400" text-anchor="middle" fill="#A89C90">balcony</text>
+<text x="533.8" y="95.5" font-size="14" font-weight="400" text-anchor="start" fill="#A89C90">cut faces:</text>
+<text x="533.8" y="114.5" font-size="14" font-weight="400" text-anchor="start" fill="#A89C90">not tagged,</text>
+<text x="533.8" y="133.5" font-size="14" font-weight="400" text-anchor="start" fill="#A89C90">no heat crosses</text>
+<text x="533.8" y="358.0" font-size="14" font-weight="400" text-anchor="start" fill="#A89C90">λ in W/(m K)</text>
+<rect x="533" y="372" width="24" height="16" fill="#57493F" stroke="#E9E3DA" stroke-width="0.9"/>
+<text x="567.8" y="385.0" font-size="15" font-weight="400" text-anchor="start" fill="#E9E3DA">slab, 2.5</text>
+<rect x="533" y="399" width="24" height="16" fill="#4F423A" stroke="#E9E3DA" stroke-width="0.9"/>
+<text x="567.8" y="412.0" font-size="15" font-weight="400" text-anchor="start" fill="#E9E3DA">screed, 1.0</text>
+<rect x="533" y="426" width="24" height="16" fill="#6B4E33" stroke="#E9E3DA" stroke-width="0.9"/>
+<text x="567.8" y="439.0" font-size="15" font-weight="400" text-anchor="start" fill="#E9E3DA">inner leaf, 0.7</text>
+<rect x="533" y="453" width="24" height="16" fill="#5A4A2A" stroke="#E9E3DA" stroke-width="0.9"/>
+<text x="567.8" y="466.0" font-size="15" font-weight="400" text-anchor="start" fill="#E9E3DA">insulation, 0.04</text>
+<rect x="533" y="480" width="24" height="16" fill="#4A3C33" stroke="#E9E3DA" stroke-width="0.9"/>
+<text x="567.8" y="493.0" font-size="15" font-weight="400" text-anchor="start" fill="#E9E3DA">outer leaf, 1.0</text>
+</svg>

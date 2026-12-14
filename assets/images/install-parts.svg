@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" width="900" height="280" font-family="odv Grotesk, Helvetica Neue, Helvetica, Arial, sans-serif">
+<title>The two parts of a Manul installation: the plugin in Rhino and the solver environment</title>
+<rect x="20" y="30" width="360" height="220" rx="6" fill="#F4F1EC" stroke="#2B1D16" stroke-width="1.1"/>
+<text x="40.0" y="60.0" font-size="12" font-weight="400" text-anchor="start" fill="#8A7F75">PART 1</text>
+<text x="40.0" y="88.0" font-size="20" font-weight="500" text-anchor="start" fill="#2B1D16">The plugin, in Rhino 9</text>
+<text x="40.0" y="118.0" font-size="15" font-weight="400" text-anchor="start" fill="#2B1D16">the Manul toolbar and commands</text>
+<text x="40.0" y="140.0" font-size="15" font-weight="400" text-anchor="start" fill="#2B1D16">the Manul tab in Grasshopper</text>
+<text x="40.0" y="162.0" font-size="15" font-weight="400" text-anchor="start" fill="#2B1D16">one file: manul-&lt;version&gt;-rh9-any.yak</text>
+<text x="40.0" y="184.0" font-size="15" font-weight="400" text-anchor="start" fill="#2B1D16"></text>
+<text x="40.0" y="206.0" font-size="15" font-weight="400" text-anchor="start" fill="#2B1D16">You work here: model, tag, read results.</text>
+<rect x="520" y="30" width="360" height="220" rx="6" fill="#F4F1EC" stroke="#2B1D16" stroke-width="1.1"/>
+<text x="540.0" y="60.0" font-size="12" font-weight="400" text-anchor="start" fill="#8A7F75">PART 2</text>
+<text x="540.0" y="88.0" font-size="20" font-weight="500" text-anchor="start" fill="#2B1D16">The solver environment</text>
+<text x="540.0" y="118.0" font-size="15" font-weight="400" text-anchor="start" fill="#2B1D16">a separate Python, made by conda</text>
+<text x="540.0" y="140.0" font-size="15" font-weight="400" text-anchor="start" fill="#2B1D16">Gmsh, scikit-fem, NumPy, SciPy</text>
+<text x="540.0" y="162.0" font-size="15" font-weight="400" text-anchor="start" fill="#2B1D16">IfcOpenShell and IfcConvert</text>
+<text x="540.0" y="184.0" font-size="15" font-weight="400" text-anchor="start" fill="#2B1D16"></text>
+<text x="540.0" y="206.0" font-size="15" font-weight="400" text-anchor="start" fill="#2B1D16">Rhino starts it for every solve and import.</text>
+<line x1="390" y1="116" x2="502" y2="116" stroke="#C2410C" stroke-width="1.6"/>
+<polygon points="510,116 499,111 499,121" fill="#C2410C"/>
+<text x="450.0" y="106.0" font-size="14" font-weight="400" text-anchor="middle" fill="#2B1D16">case, IFC file</text>
+<line x1="510" y1="166" x2="398" y2="166" stroke="#C2410C" stroke-width="1.6"/>
+<polygon points="390,166 401,161 401,171" fill="#C2410C"/>
+<text x="450.0" y="187.0" font-size="14" font-weight="400" text-anchor="middle" fill="#2B1D16">results, solids</text>
+</svg>

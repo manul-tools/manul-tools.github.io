@@ -419,12 +419,6 @@
       
         
       
-        
-      
-        
-      
-        
-      
     
     
     
@@ -448,7 +442,7 @@
   <span class="md-ellipsis">
     
   
-  Concepts
+  Tutorials
 
     
   </span>
@@ -461,6 +455,102 @@
         
           <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
             <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Tutorials
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/iso10211-case3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ISO 10211 Case 3 from an IFC model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Concepts
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -665,10 +755,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
             
   
   
@@ -686,8 +776,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_8">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -1781,6 +1871,7 @@
 <li><strong>Contact check before solving</strong> (#241, ADR-0051): <code>contact_check.py &lt;run&gt;/case.json</code> finds gaps between solids that face each other without touching (default up to 2 mm, <code>--gap</code>), solids that touch no other solid (floating) and those with no tagged face either (isolated), slivers and overlaps, from the fragmented model and the 2D mesh only (seconds). The solver runs the same check before meshing the tetrahedra: Manul Run shows its warnings in the command line at once, and the run gets <code>contacts.json</code> and <code>results.json</code> <code>contacts</code>. A gap left open used to give an adiabatic face silently. <code>test_contact_check.py</code> (also in CI).</li>
 <li><strong>Manul Homogenise, core</strong> (#240, ADR-0052): <code>homogenise.py &lt;run&gt;/case.json --out DIR</code> writes a derived case with neighbouring solids fused into one (OCC), λ_eq = Σd / Σ(d/λ), heat capacity kept per volume, and <code>homogenise.json</code>, the record of every merge (rule, parts, λ_eq, the series–parallel spread, clause, lost layer order). Rule 2 (<code>--small-r SHARE</code>, no default) and merges chosen by hand (<code>--merge A B</code>). The other rules, the Rhino command and the Grasshopper component wait for the owner's decisions in #240. <code>test_regression.py</code> checks a plaster merged into its brick: same Q as the source.</li>
 <li><strong>First records demo</strong> (#34, #268): nine records, 52 faces, on the documentation site's <em>Records demo</em>. They cover the Cube House LOD2 and LOD3 (CESBP 2025, COMSOL) and the large-panel P1 panel (BSA 2026, COMSOL). As work in progress, tagged <code>wip</code>, they also cover ISO 10211 Cases 2–4 and the beam-and-block, prefabricated panel and Prussian vault typologies of the fluxscape paper (Manul 0.1.0, L+2). <code>docs/records-backfill/backfill.py &lt;db&gt;</code> rebuilds them from the sources' per-face values (<code>docs/mockups/build/data.json</code>, the BSA 2026 results table). They are reconstructed, not re-solved, and each record's notes say so. The aggregates reproduce the papers: Cube House LOD2 U 0.388 / ζ 1.503 (paper 0.387 / 1.500), LOD3 0.327 / 1.110, panel ζ 0.695 (0.694), typology exterior ζ −0.054 / −0.114 / −0.131. The room-side ζ of the typologies (+0.05, +0.04, +0.05) differs from the paper's internal junction factors (+0.204, +0.109, +0.144). ADR-0036 leaves the borrowed floor and ceiling faces out of the aggregates, so the paper's values are kept in the notes.</li>
+<li><strong>Documentation site: a tutorial and a step-by-step Install page</strong> (#320). <em>Tutorials → ISO 10211 Case 3 from an IFC model</em> takes a new user from the IFC import through three rounds of Set boundary and a run to the comparison with the Annex C values and the fluxscapes, with the other three cases as a table and a troubleshooting table. Install now has the clicks and commands for conda (Miniforge), the environment and its check (packages and IfcConvert) and the plugin, on macOS and Windows. Figures drawn from the Case 3 fixture by <code>website/tutorial_figures.py</code>. The Case 3 IFC model is offered for download: <code>website/gen.py</code> publishes the models under <code>examples/</code> and stops on a home-folder path or an address in one; <code>examples/clean_ifc.py</code> takes the saved path and the author's contact data out of an export.</li>
 <li>
 <p><strong>Documentation site</strong> (#277): the Fluxscapes page opens with a wall panel drawn apart from its fluxscape, a layered SVG in the docs palette. The <em>U₀, U_eff and ζ</em> page explains the U₀–U_eff plane with one face and has an interactive figure. Drag the face, or move it at the same U₀ (the displacement ΔU = ζ · U₀) or at the same ζ, on linear or log axes, and read off ζ, ΔU, H, ΔH, Q and Ψ for an example A, ΔT and l.</p>
 </li>
