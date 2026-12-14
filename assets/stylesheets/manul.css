@@ -174,3 +174,28 @@
 .md-typeset figure.manul-fx-pair{display:block;max-width:none}
 .manul-fx-note{font-size:.7rem;color:var(--md-default-fg-color--light)}
 .manul-fx-pair:has(.manul-fx-live) .manul-fx-note{display:none}
+
+/* Interactive geometric properties (Concepts > Fluxscapes).
+   The white drawing plate matches the U₀–U_eff diagram, including in dark mode. */
+.md-typeset figure.manul-operations{display:block;width:100%;max-width:none;margin:1em 0 1.6em;text-align:left;background:#fff;color:#161514;border:1px solid var(--md-default-fg-color--lightest);border-radius:.2rem;padding:.7rem .8rem .5rem}
+.manul-op-tabs,.manul-op-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .4rem;margin:0 0 .6rem}
+.md-typeset .manul-operations .manul-arch-chip{color:#161514;border-color:#c9c3bb;min-height:1.55rem}
+.md-typeset .manul-operations .manul-arch-chip[aria-pressed="true"]{background:#161514;border-color:#161514;color:#fff}
+.manul-operations button:focus-visible,.manul-operations input:focus-visible{outline:2px solid #C2410C;outline-offset:3px}
+.manul-op-controls label{display:flex;flex:1 1 17rem;align-items:center;flex-wrap:wrap;gap:.25rem .5rem;font-size:.72rem}
+.manul-op-controls input[type="range"]{flex:1 1 6rem;min-width:4rem;max-width:100%;accent-color:#C2410C;cursor:pointer;height:1.5rem}
+.manul-op-value{min-width:4.7rem;text-align:right;font-variant-numeric:tabular-nums}
+.manul-op-body{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:flex-start}
+.manul-op-diagrams{flex:2 1 17rem;min-width:0}
+.manul-op-diagrams svg{display:block;width:100%;height:auto;font-family:"odv Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif}
+.manul-op-side{flex:1 1 11rem;min-width:0;font-size:.68rem}
+.md-typeset .manul-op-hint{margin:.1rem 0 .6rem;color:#4b4540}
+.md-typeset .manul-op-side dl{margin:0 0 .5rem;border-top:1px solid #ece8e2}
+.manul-op-side dl div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.3rem;padding:.2rem .1rem;border-bottom:1px solid #ece8e2}
+.md-typeset .manul-op-side dt{font-weight:400;color:#4b4540;overflow-wrap:anywhere}
+.md-typeset .manul-op-side dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;color:#161514}
+.md-typeset .manul-op-side dd.u{text-align:left;color:#6b6560}
+.manul-op-side .key{background:#C2410C14}
+.manul-op-side .key dd{font-weight:500}
+.md-typeset .manul-op-note,.md-typeset .manul-operations figcaption{color:#6b6560;margin:.4rem 0 0;font-size:.68rem}
+@media (max-width:35em){.md-typeset figure.manul-operations{padding:.5rem}.manul-op-diagrams,.manul-op-side{flex-basis:100%}.manul-op-controls label{flex-basis:100%}.md-typeset .manul-operations .manul-arch-chip{min-height:2rem}}
