@@ -1197,14 +1197,15 @@
 <ol>
 <li>the <code>MANUL_PYTHON</code> environment variable;</li>
 <li><code>"python"</code> in <code>~/.manul/config.json</code>;</li>
-<li>a conda environment in a fixed place.</li>
+<li>an environment called <code>manul</code> (or <code>phd</code>, its earlier name) in one of the usual conda installations: <code>/opt/anaconda3</code>, <code>/opt/miniforge3</code>, <code>~/anaconda3</code>, <code>~/miniforge3</code>, <code>~/miniconda3</code> on macOS; <code>C:\ProgramData\anaconda3</code>, <code>%USERPROFILE%\miniforge3</code> and the like on Windows;</li>
+<li>an environment called <code>manul</code> (or <code>phd</code>) that conda itself lists in <code>~/.conda/environments.txt</code>, so the environment of any other conda installation is found too.</li>
 </ol>
+<p><strong>With Manul 0.1.7 or later, the environment of step 1 is found by itself and there is nothing to do here.</strong> Go on to step 4, and come back if a Manul command in Rhino reports that the conda Python was not found.</p>
 <div class="admonition warning">
-<p class="admonition-title">Manul 0.1.6 does not look for <code>manul</code></p>
-<p>Manul 0.1.6 looks only for an environment called <code>phd</code> (the environment's earlier name) in an all-users Anaconda: <code>/opt/anaconda3/envs/phd/bin/python</code> on macOS, <code>C:\ProgramData\anaconda3\envs\phd\python.exe</code> on Windows. The environment of step 1 is called <code>manul</code>, so with 0.1.6 tell Manul where it is in <code>~/.manul/config.json</code>, as below.</p>
-<p>The next version looks for <code>manul</code>, then <code>phd</code>, in the usual conda installations (<code>/opt/anaconda3</code>, <code>/opt/miniforge3</code>, <code>~/anaconda3</code>, <code>~/miniforge3</code>, <code>~/miniconda3</code> on macOS; <code>C:\ProgramData\anaconda3</code>, <code>%USERPROFILE%\miniforge3</code> and the like on Windows).</p>
+<p class="admonition-title">Manul 0.1.6 and earlier do not look for <code>manul</code></p>
+<p>They look only for an environment called <code>phd</code> in an all-users Anaconda: <code>/opt/anaconda3/envs/phd/bin/python</code> on macOS, <code>C:\ProgramData\anaconda3\envs\phd\python.exe</code> on Windows. Update to 0.1.7, or tell Manul where the environment is in <code>~/.manul/config.json</code>, as below.</p>
 </div>
-<p>Put the full path from step 1 into <code>~/.manul/config.json</code> (create the folder and file if they don't exist yet):</p>
+<p>To name the interpreter yourself (an environment with another name, or one Manul does not find), put the full path from step 1 into <code>~/.manul/config.json</code> (create the folder and file if they don't exist yet):</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">macOS</label><label for="__tabbed_3_2">Windows</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
