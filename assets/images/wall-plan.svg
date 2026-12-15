@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 420" width="870" height="420" font-family="odv Grotesk, Helvetica Neue, Helvetica, Arial, sans-serif">
+<title>One bay of a timber-frame wall in plan, with the X and Y values of its six boxes</title>
+<rect x="128.0" y="285.0" width="550.0" height="11.0" fill="#E4DED5" stroke="#2B1D16" stroke-width="0.9"/>
+<rect x="128.0" y="271.8" width="550.0" height="13.2" fill="#D9B98E" stroke="#2B1D16" stroke-width="0.9"/>
+<rect x="128.0" y="131.0" width="26.4" height="140.8" fill="#C08A4E" stroke="#2B1D16" stroke-width="0.9"/>
+<text x="141.2" y="205.9" font-family="odv Grotesk, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#2B1D16" text-anchor="middle" transform="rotate(-90 141.2 201.4)">stud left</text>
+<rect x="154.4" y="131.0" width="497.2" height="140.8" fill="#F4E7B8" stroke="#2B1D16" stroke-width="0.9"/>
+<text x="403.0" y="206.4" font-size="15" font-weight="400" text-anchor="middle" fill="#2B1D16">insulation</text>
+<rect x="651.6" y="131.0" width="26.4" height="140.8" fill="#C08A4E" stroke="#2B1D16" stroke-width="0.9"/>
+<text x="664.8" y="205.9" font-family="odv Grotesk, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#2B1D16" text-anchor="middle" transform="rotate(-90 664.8 201.4)">stud right</text>
+<rect x="128.0" y="78.2" width="550.0" height="52.8" fill="#CDB892" stroke="#2B1D16" stroke-width="0.9"/>
+<text x="403.0" y="109.6" font-size="15" font-weight="400" text-anchor="middle" fill="#2B1D16">wood fibre</text>
+<polyline points="664.0,278.4 708.0,268.4 718.0,268.4" fill="none" stroke="#8A7F75" stroke-width="0.8"/>
+<circle cx="664.0" cy="278.4" r="2" fill="#8A7F75"/>
+<text x="723.0" y="273.4" font-size="15" font-weight="400" text-anchor="start" fill="#2B1D16">OSB</text>
+<polyline points="664.0,290.5 708.0,304.5 718.0,304.5" fill="none" stroke="#8A7F75" stroke-width="0.8"/>
+<circle cx="664.0" cy="290.5" r="2" fill="#8A7F75"/>
+<text x="723.0" y="309.5" font-size="15" font-weight="400" text-anchor="start" fill="#2B1D16">plasterboard</text>
+<line x1="128.0" y1="301.0" x2="678.0" y2="301.0" stroke="#C2410C" stroke-width="5"/>
+<line x1="128.0" y1="73.2" x2="678.0" y2="73.2" stroke="#4E7FA8" stroke-width="5"/>
+<text x="723.0" y="48.2" font-size="17" font-weight="500" text-anchor="start" fill="#4E7FA8">outside</text>
+<text x="723.0" y="67.2" font-size="14" font-weight="400" text-anchor="start" fill="#2B1D16">+Y · exterior, 0 °C</text>
+<text x="723.0" y="342.0" font-size="17" font-weight="500" text-anchor="start" fill="#C2410C">room</text>
+<text x="723.0" y="361.0" font-size="14" font-weight="400" text-anchor="start" fill="#2B1D16">−Y · interior, 20 °C</text>
+<line x1="128.0" y1="34.2" x2="128.0" y2="316.0" stroke="#8A7F75" stroke-width="1.2" stroke-dasharray="7 4"/>
+<line x1="678.0" y1="34.2" x2="678.0" y2="316.0" stroke="#8A7F75" stroke-width="1.2" stroke-dasharray="7 4"/>
+<text x="138.0" y="48.2" font-size="14" font-weight="400" text-anchor="start" fill="#8A7F75">stud centrelines: cut faces, not tagged</text>
+<line x1="128.0" y1="316.0" x2="128.0" y2="327.0" stroke="#8A7F75" stroke-width="0.8"/>
+<text x="128.0" y="342.0" font-size="14" font-weight="400" text-anchor="middle" fill="#2B1D16">0</text>
+<line x1="154.4" y1="316.0" x2="154.4" y2="351.0" stroke="#8A7F75" stroke-width="0.8"/>
+<text x="154.4" y="366.0" font-size="14" font-weight="400" text-anchor="middle" fill="#2B1D16">0.03</text>
+<line x1="651.6" y1="316.0" x2="651.6" y2="351.0" stroke="#8A7F75" stroke-width="0.8"/>
+<text x="651.6" y="366.0" font-size="14" font-weight="400" text-anchor="middle" fill="#2B1D16">0.595</text>
+<line x1="678.0" y1="316.0" x2="678.0" y2="327.0" stroke="#8A7F75" stroke-width="0.8"/>
+<text x="678.0" y="342.0" font-size="14" font-weight="400" text-anchor="middle" fill="#2B1D16">0.625</text>
+<text x="106.0" y="354.0" font-size="15" font-weight="500" text-anchor="end" fill="#C2410C">X</text>
+<polyline points="122.0,296.0 106.0,302.9 98.0,302.9" fill="none" stroke="#8A7F75" stroke-width="0.8"/>
+<text x="93.0" y="307.9" font-size="14" font-weight="400" text-anchor="end" fill="#2B1D16">0</text>
+<polyline points="122.0,285.0 106.0,283.9 98.0,283.9" fill="none" stroke="#8A7F75" stroke-width="0.8"/>
+<text x="93.0" y="288.9" font-size="14" font-weight="400" text-anchor="end" fill="#2B1D16">0.0125</text>
+<polyline points="122.0,271.8 106.0,264.9 98.0,264.9" fill="none" stroke="#8A7F75" stroke-width="0.8"/>
+<text x="93.0" y="269.9" font-size="14" font-weight="400" text-anchor="end" fill="#2B1D16">0.0275</text>
+<polyline points="122.0,131.0 106.0,131.0 98.0,131.0" fill="none" stroke="#8A7F75" stroke-width="0.8"/>
+<text x="93.0" y="136.0" font-size="14" font-weight="400" text-anchor="end" fill="#2B1D16">0.1875</text>
+<polyline points="122.0,78.2 106.0,78.2 98.0,78.2" fill="none" stroke="#8A7F75" stroke-width="0.8"/>
+<text x="93.0" y="83.2" font-size="14" font-weight="400" text-anchor="end" fill="#2B1D16">0.2475</text>
+<text x="93.0" y="48.2" font-size="15" font-weight="500" text-anchor="end" fill="#C2410C">Y</text>
+<text x="128.0" y="406.0" font-size="14" font-weight="400" text-anchor="start" fill="#8A7F75">Plan, seen from above as in Rhino’s Top view. Metres. Every box runs from Z = 0 to 0.3.</text>
+</svg>

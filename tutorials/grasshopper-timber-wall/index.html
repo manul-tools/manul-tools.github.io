@@ -1,0 +1,2121 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Thermal-bridge analysis and fluxscapes in Rhino 9 and Grasshopper">
+      
+      
+        <meta name="author" content="Balázs Fürtön">
+      
+      
+        <link rel="canonical" href="https://manul-tools.github.io/tutorials/grasshopper-timber-wall/">
+      
+      
+      
+      
+        <link rel="prev" href="../iso10211-case3/">
+      
+      
+        <link rel="next" href="../../concepts/fluxscapes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="zensical-0.1.3">
+    
+    
+      
+        <title>Tutorial: a timber-frame wall in Grasshopper - Manul</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.e2cf241e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/fonts.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/manul.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Manul" class="md-header__button md-logo" aria-label="Manul" data-md-component="logo">
+      
+  <img src="../../assets/favicon.svg" alt="Manul">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Manul
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tutorial: a timber-frame wall in Grasshopper
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Manul" class="md-nav__button md-logo" aria-label="Manul" data-md-component="logo">
+      
+  <img src="../../assets/favicon.svg" alt="Manul">
+
+    </a>
+    Manul
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Download
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Install
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/rhino/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In Rhino
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/grasshopper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In Grasshopper
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tutorials
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Tutorials
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iso10211-case3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ISO 10211 Case 3 from an IFC model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  A timber-frame wall in Grasshopper
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  A timber-frame wall in Grasshopper
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What you build
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Before you start
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Before you start">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#four-moves-in-grasshopper" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Four moves in Grasshopper
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-geometry-six-boxes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Geometry: six boxes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-materials-and-solids" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Materials and solids
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Boundaries
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-case-and-solve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Case and solve
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-read-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Read the results
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-fluxscapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Fluxscapes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-contours" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Contours
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-change-the-wall" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. Change the wall
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-go-from-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where to go from here
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-something-goes-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When something goes wrong
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Concepts
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Concepts
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/fluxscapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fluxscapes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/clear-field/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  U₀, U_eff and ζ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/surface-temperature/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Surface temperature
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/transient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Transient runs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Results and records
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../records-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Records demo (experimental)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rhino commands
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Grasshopper components
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architecture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Validation and limits
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What you build
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Before you start
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Before you start">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#four-moves-in-grasshopper" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Four moves in Grasshopper
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-geometry-six-boxes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Geometry: six boxes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-materials-and-solids" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Materials and solids
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Boundaries
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-case-and-solve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Case and solve
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-read-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Read the results
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-fluxscapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Fluxscapes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-contours" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Contours
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-change-the-wall" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. Change the wall
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-go-from-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where to go from here
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-something-goes-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When something goes wrong
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../iso10211-case3/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Tutorials
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="tutorial-a-timber-frame-wall-in-grasshopper">Tutorial: a timber-frame wall in Grasshopper<a class="headerlink" href="#tutorial-a-timber-frame-wall-in-grasshopper" title="Permanent link">&para;</a></h1>
+<p>This tutorial builds a wall on the Grasshopper canvas, solves it and reads the result.
+It is written for someone who has not used Grasshopper before: every component is named, and every wire is listed.
+The geometry is six boxes made with Grasshopper's own <strong>Domain Box</strong> component, with their sizes typed into panels. Nothing is scripted.
+If you get stuck, the finished canvas is here to compare with: <a download="timber-wall.gh" href="../../assets/examples/timber-wall.gh"><strong>timber-wall.gh</strong></a>. Copy it into a folder of your own before you open it. Its <em>Run</em> toggle is off.</p>
+<div class="manul-steps">
+<div>
+<p><img alt="" src="../../assets/icons/gh-solid.svg" />
+<strong>Six boxes</strong>
+from typed ranges</p>
+</div>
+<div>
+<p><img alt="" src="../../assets/icons/gh-material.svg" />
+<strong>Materials</strong>
+five solids with λ</p>
+</div>
+<div>
+<p><img alt="" src="../../assets/icons/gh-boundary.svg" />
+<strong>Boundaries</strong>
+room and outside</p>
+</div>
+<div>
+<p><img alt="" src="../../assets/icons/gh-solve.svg" />
+<strong>Solve</strong>
+mesh and run</p>
+</div>
+<div>
+<p><img alt="" src="../../assets/icons/gh-results.svg" />
+<strong>Results</strong>
+U₀, U<sub>eff</sub> and ζ</p>
+</div>
+<div>
+<p><img alt="" src="../../assets/icons/gh-fluxscape.svg" />
+<strong>Fluxscape</strong>
+with contours</p>
+</div>
+</div>
+<p>Allow about an hour if Grasshopper is new to you.</p>
+<div class="admonition info">
+<p class="admonition-title">What this tutorial shows, and what it does not</p>
+<p>The numbers on this page come from one run of this canvas, recorded in <code>STATUS.md</code> of the Manul repository at commit <code>6da7a42</code>: Manul 0.1.7 on Windows 11, the canvas placed by a script and not yet built by hand.
+They are there so that you can check your own canvas. They are not a validation of Manul: for that, see <a href="../../validation/">Validation and limits</a>.</p>
+</div>
+<h2 id="what-you-build">What you build<a class="headerlink" href="#what-you-build" title="Permanent link">&para;</a></h2>
+<p>One bay of a lightweight timber-frame wall, cut out between two stud centrelines.
+From the room to the outside: plasterboard, OSB, the frame of timber studs with mineral wool between them, and a wood-fibre board.</p>
+<figure>
+<p><img alt="Plan of the wall bay: plasterboard and OSB on the room side, two half studs with insulation between them, a wood-fibre board outside, with the X values 0, 0.03, 0.595 and 0.625 and the Y values 0, 0.0125, 0.0275, 0.1875 and 0.2475" class="manul-light-only manul-plain" src="../../assets/images/wall-plan.svg" />
+<img alt="Plan of the wall bay: plasterboard and OSB on the room side, two half studs with insulation between them, a wood-fibre board outside, with the X values 0, 0.03, 0.595 and 0.625 and the Y values 0, 0.0125, 0.0275, 0.1875 and 0.2475" class="manul-dark-only manul-plain" src="../../assets/images/wall-plan-dark.svg" /></p>
+<figcaption>The bay in plan. The numbers along the edges are all you type in step 1. The studs are 60 mm wide at 625 mm centres, so the bay has half a stud at each end.</figcaption>
+</figure>
+<p>The bay is cut at the stud centrelines and at its top and bottom. No heat crosses these cuts, because the wall repeats there, so you leave them untagged.
+The slice is 0.3 m high. The height does not change the result, since nothing varies along it.</p>
+<h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Manul 0.1.7 or later</strong> is installed and the check of the <a href="../../install/">Install</a> page has passed (the test wall gives +25.974 W).</li>
+<li>Start Rhino 9 with a template in <strong>metres</strong>, for example <em>Small Objects – Meters</em>. Manul reads the model in metres.</li>
+<li>Open Grasshopper: type <code>Grasshopper</code> in Rhino's command line.</li>
+<li>In Grasshopper, <em>File → Save Document As…</em>, into a folder of your own, as <code>timber-wall.gh</code>. Save before you solve: Manul writes the runs next to this file, into <code>fluxscape/timber-wall/</code>.</li>
+</ul>
+<h3 id="four-moves-in-grasshopper">Four moves in Grasshopper<a class="headerlink" href="#four-moves-in-grasshopper" title="Permanent link">&para;</a></h3>
+<p>You need only these:</p>
+<table>
+<thead>
+<tr>
+<th>To</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>place a component</td>
+<td>Double-click an empty spot of the canvas, type its name (for example <code>Domain Box</code>), and press <span class="keys"><kbd class="key-enter">Enter</kbd></span>. The Manul components are also on the <strong>Manul</strong> tab, in the groups <em>1 Model</em>, <em>2 Boundaries</em> and <em>3 Solve</em>.</td>
+</tr>
+<tr>
+<td>type a value</td>
+<td>Place a <strong>Panel</strong> the same way. Double-click the panel, type the text, and confirm with <em>OK</em>. To make another one, select a panel, copy and paste it (<span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span>, <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-v">V</kbd></span>; <span class="keys"><kbd class="key-command">Cmd</kbd></span> on macOS), and change its text.</td>
+</tr>
+<tr>
+<td>connect</td>
+<td>Drag from the small half-circle on the right of one object (an output) to a half-circle on the left of another (an input). A wire appears.</td>
+</tr>
+<tr>
+<td>connect a <strong>second</strong> wire to the same input</td>
+<td>Hold <span class="keys"><kbd class="key-shift">Shift</kbd></span> while you drag. Without <span class="keys"><kbd class="key-shift">Shift</kbd></span>, the new wire replaces the old one. You need this several times below.</td>
+</tr>
+</tbody>
+</table>
+<p>Every Manul component has an output called <code>out</code>. Connect a Panel to it to read what the component did, and what it complains about when it turns orange or red.</p>
+<h2 id="1-geometry-six-boxes">1. Geometry: six boxes<a class="headerlink" href="#1-geometry-six-boxes" title="Permanent link">&para;</a></h2>
+<p>A <strong>Domain Box</strong> makes a box from three ranges: from where to where it reaches in X, in Y and in Z.
+A Panel with the text <code>0 To 0.625</code> is such a range.</p>
+<ol>
+<li>
+<p>Place <strong>nine Panels</strong> and type one range into each:</p>
+<table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>Text</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X, whole bay</td>
+<td><code>0 To 0.625</code></td>
+<td>from stud centreline to stud centreline</td>
+</tr>
+<tr>
+<td>X, left stud</td>
+<td><code>0 To 0.03</code></td>
+<td>half a stud</td>
+</tr>
+<tr>
+<td>X, insulation</td>
+<td><code>0.03 To 0.595</code></td>
+<td>between the studs</td>
+</tr>
+<tr>
+<td>X, right stud</td>
+<td><code>0.595 To 0.625</code></td>
+<td>half a stud</td>
+</tr>
+<tr>
+<td>Y, plasterboard</td>
+<td><code>0 To 0.0125</code></td>
+<td>12.5 mm, from the room face</td>
+</tr>
+<tr>
+<td>Y, OSB</td>
+<td><code>0.0125 To 0.0275</code></td>
+<td>15 mm</td>
+</tr>
+<tr>
+<td>Y, frame</td>
+<td><code>0.0275 To 0.1875</code></td>
+<td>160 mm, studs and insulation</td>
+</tr>
+<tr>
+<td>Y, wood fibre</td>
+<td><code>0.1875 To 0.2475</code></td>
+<td>60 mm, to the outside face</td>
+</tr>
+<tr>
+<td>Z</td>
+<td><code>0 To 0.3</code></td>
+<td>the height of the slice</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Place <strong>six Domain Box</strong> components (tab <em>Surface</em>, group <em>Primitive</em>) and connect the panels to their inputs <code>X</code>, <code>Y</code> and <code>Z</code>. Leave <code>B</code> empty.</p>
+<table>
+<thead>
+<tr>
+<th>Box</th>
+<th><code>X</code></th>
+<th><code>Y</code></th>
+<th><code>Z</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plasterboard</td>
+<td>whole bay</td>
+<td>plasterboard</td>
+<td>Z</td>
+</tr>
+<tr>
+<td>OSB</td>
+<td>whole bay</td>
+<td>OSB</td>
+<td>Z</td>
+</tr>
+<tr>
+<td>stud left</td>
+<td>left stud</td>
+<td>frame</td>
+<td>Z</td>
+</tr>
+<tr>
+<td>insulation</td>
+<td>insulation</td>
+<td>frame</td>
+<td>Z</td>
+</tr>
+<tr>
+<td>stud right</td>
+<td>right stud</td>
+<td>frame</td>
+<td>Z</td>
+</tr>
+<tr>
+<td>wood fibre</td>
+<td>whole bay</td>
+<td>wood fibre</td>
+<td>Z</td>
+</tr>
+</tbody>
+</table>
+<p>One panel feeds several boxes: the <em>whole bay</em> panel goes to three, the <em>frame</em> panel to three, and the <em>Z</em> panel to all six. An output can have as many wires as you like.</p>
+</li>
+<li>
+<p>To keep track, name the boxes: right-click a Domain Box and type the name into the first field of the menu.</p>
+</li>
+</ol>
+<figure>
+<p><img alt="The geometry group of the canvas: nine panels with ranges on the left, wired to the X, Y and Z inputs of six Domain Box components" src="../../assets/images/gh-wall-1-geometry.png" width="520" /></p>
+<figcaption>Step 1 on the canvas. The first column of panels holds the X ranges, the second the Y ranges and, at the bottom, Z.</figcaption>
+</figure>
+<p>The wall now shows in Rhino's viewport as a red, see-through preview. Nothing is in the Rhino model yet: the preview belongs to Grasshopper.
+The boxes touch face to face and do not overlap, which is what the solver needs.</p>
+<h2 id="2-materials-and-solids">2. Materials and solids<a class="headerlink" href="#2-materials-and-solids" title="Permanent link">&para;</a></h2>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-material.svg" width="40" /></p>
+<p>A <img alt="" class="manul-inline" src="../../assets/icons/gh-material.svg" /> <strong>Manul Material</strong> names a material and its thermal conductivity λ.
+A <img alt="" class="manul-inline" src="../../assets/icons/gh-solid.svg" /> <strong>Manul Solid</strong> joins a material to geometry.
+You need five of each, one pair per material.</p>
+<ol>
+<li>
+<p>Place five <strong>Manul Material</strong> components. For each, type the name into a Panel and connect it to <code>_name</code>. Add a second Panel where the table has a value:</p>
+<table>
+<thead>
+<tr>
+<th>Material</th>
+<th><code>_name</code></th>
+<th><code>lambda_</code></th>
+<th><code>density_</code></th>
+<th>λ in W/(m K)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plasterboard</td>
+<td><code>Gypsum plasterboard</code></td>
+<td></td>
+<td><code>700</code></td>
+<td>0.21, from the library</td>
+</tr>
+<tr>
+<td>OSB</td>
+<td><code>Oriented strand board (OSB)</code></td>
+<td></td>
+<td></td>
+<td>0.13, from the library</td>
+</tr>
+<tr>
+<td>studs</td>
+<td><code>Timber</code></td>
+<td></td>
+<td><code>500</code></td>
+<td>0.13, from the library</td>
+</tr>
+<tr>
+<td>insulation</td>
+<td><code>Mineral wool</code></td>
+<td><code>0.035</code></td>
+<td></td>
+<td>0.035, as given</td>
+</tr>
+<tr>
+<td>outer board</td>
+<td><code>Wood-fibre board</code></td>
+<td><code>0.045</code></td>
+<td></td>
+<td>0.045, as given</td>
+</tr>
+</tbody>
+</table>
+<p>A material without <code>lambda_</code> is looked up by its name in Manul's library of ISO 10456 Table 3, so type the first three names exactly as shown. Where the table lists a material at several densities, <code>density_</code> picks the row.</p>
+</li>
+<li>
+<p>Place five <strong>Manul Solid</strong> components. Connect the <code>material</code> output of each Manul Material to the <code>_material</code> input of its Manul Solid.</p>
+</li>
+<li>Connect the output <code>B</code> of each Domain Box to the <code>_geo</code> input of the Manul Solid of its material. <strong>Timber gets two boxes</strong>, stud left and stud right: drag the second wire with <span class="keys"><kbd class="key-shift">Shift</kbd></span>.</li>
+</ol>
+<figure>
+<p><img alt="The materials group of the canvas: five rows, each a name panel and a value panel into a Manul Material, and the material into a Manul Solid; the Manul Solid of timber reads 2 solids" src="../../assets/images/gh-wall-2-materials.png" width="560" /></p>
+<figcaption>Step 2. The line under each Manul Solid counts its solids: 1 everywhere, 2 for the timber. The wires that come in from the left are the boxes of step 1.</figcaption>
+</figure>
+<p>If a Manul Solid turns red, its geometry is not a closed solid. That cannot happen with a Domain Box whose three inputs are connected, so check the wires.</p>
+<h2 id="3-boundaries">3. Boundaries<a class="headerlink" href="#3-boundaries" title="Permanent link">&para;</a></h2>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-boundary.svg" width="40" /></p>
+<p>A boundary is a face of the wall that sees the room or the outside.
+<img alt="" class="manul-inline" src="../../assets/icons/gh-exposed-faces.svg" /> <strong>Manul Exposed Faces</strong> finds the faces that no other solid touches, and <code>direction_</code> keeps those that look one way.
+<img alt="" class="manul-inline" src="../../assets/icons/gh-boundary.svg" /> <strong>Manul Boundary</strong> says what such a face sees.</p>
+<p>Do this twice, once for the room side and once for the outside:</p>
+<ol>
+<li>Place a <strong>Manul Exposed Faces</strong>. Connect the <code>solids</code> output of <strong>all five</strong> Manul Solids to its <code>_solids</code> input, with <span class="keys"><kbd class="key-shift">Shift</kbd></span> from the second wire on.</li>
+<li>Type the direction into a Panel and connect it to <code>direction_</code>: <code>-Y</code> for the room side, <code>+Y</code> for the outside.</li>
+<li>Place a <strong>Manul Boundary</strong> and connect <code>faces</code> to its <code>_faces</code> input.</li>
+<li>For the outside only: type <code>exterior</code> into a Panel and connect it to <code>_kind_</code>.</li>
+</ol>
+<p>A Manul Boundary is an interior boundary at 20 °C unless you say otherwise, and <code>exterior</code> makes it the outside at 0 °C.
+The surface resistances follow ISO 6946: 0.13 m²K/W on the room side of a wall and 0.04 m²K/W outside.
+For another temperature, connect a <img alt="" class="manul-inline" src="../../assets/icons/gh-environment.svg" /> <strong>Manul Environment</strong>, a name and a temperature, to <code>env_</code>.</p>
+<figure>
+<p><img alt="The boundaries group of the canvas: two Manul Exposed Faces with direction panels minus Y and plus Y, each into a Manul Boundary; the lower boundary has a panel reading exterior on its kind input" src="../../assets/images/gh-wall-3-boundaries.png" width="520" /></p>
+<figcaption>Step 3. Both Manul Exposed Faces read <em>1 faces</em>: the plasterboard on one side and the wood-fibre board on the other are one face each.</figcaption>
+</figure>
+<h2 id="4-case-and-solve">4. Case and solve<a class="headerlink" href="#4-case-and-solve" title="Permanent link">&para;</a></h2>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-solve.svg" width="40" /></p>
+<p><img alt="" class="manul-inline" src="../../assets/icons/gh-case.svg" /> <strong>Manul Case</strong> collects the solids and the boundaries and checks them.
+<img alt="" class="manul-inline" src="../../assets/icons/gh-solve.svg" /> <strong>Manul Solve</strong> meshes the case and solves it.</p>
+<ol>
+<li>Place a <strong>Manul Case</strong>. Connect the <code>solids</code> output of all five Manul Solids to <code>_solids</code>, and the <code>boundaries</code> output of both Manul Boundaries to <code>_boundaries</code>. Use <span class="keys"><kbd class="key-shift">Shift</kbd></span> again.</li>
+<li>Type <code>0.01</code> into a Panel and connect it to <code>mesh_size_</code>. This is the size of the mesh elements in metres.</li>
+<li>Place a <strong>Manul Solve</strong> and connect <code>case</code> to <code>_cases</code>.</li>
+<li>Place a <strong>Boolean Toggle</strong> and connect it to <code>_run</code>. It shows <em>False</em>.</li>
+<li>Save the Grasshopper file (<span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-s">S</kbd></span>, <span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-s">S</kbd></span> on macOS).</li>
+<li>Double-click the word <em>False</em> on the toggle. It turns to <em>True</em> and the solve starts.</li>
+</ol>
+<figure>
+<p><img alt="The case and solve group of the canvas: Manul Case with a panel 0.01 on its mesh size input, its case output into Manul Solve, a Boolean Toggle named Run on the run input, and the line 1/1 solved under Manul Solve" src="../../assets/images/gh-wall-4-solve.png" width="440" /></p>
+<figcaption>Step 4. The line under Manul Solve counts the cases: <em>1/1 solved</em> when it is done. The panel at the right edge belongs to step 6.</figcaption>
+</figure>
+<p>The solver runs in the background, and Rhino stays usable. In the recorded run it took 18 seconds for about 225 000 elements.
+The run is a folder beside your file: <code>fluxscape/timber-wall/01/</code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Why the mesh size</p>
+<p>Without <code>mesh_size_</code>, Manul sizes the mesh of every solid from its thinnest dimension.
+The 12.5 mm plasterboard then gets elements of a few millimetres, over the whole bay: 2.3 million elements and more than two minutes in the recorded run.
+U<sub>eff</sub> was 0.1826 W/m²K with that mesh and 0.1827 W/m²K with 0.01 m. For this wall, the coarser mesh is enough.</p>
+</div>
+<p>If Manul Solve says that the solver's Python is not found, see <a href="../../install/#3-point-manul-at-the-solver">step 3 of Install</a>.</p>
+<h2 id="5-read-the-results">5. Read the results<a class="headerlink" href="#5-read-the-results" title="Permanent link">&para;</a></h2>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-results.svg" width="40" /></p>
+<ol>
+<li>Place a <img alt="" class="manul-inline" src="../../assets/icons/gh-results.svg" /> <strong>Manul Results</strong> and connect the <code>runs</code> output of Manul Solve to <code>_runs</code>.</li>
+<li>Place a Panel, connect <code>out</code> to it, and drag a corner of the panel to make it wide.</li>
+</ol>
+<figure>
+<p><img alt="Manul Results with its out output connected to a wide panel that shows a table of two rows, int and ext, with the columns run, face, env, side, A, Q, U0, U_eff, zeta, T_min and parameters" src="../../assets/images/gh-wall-5-results.png" /></p>
+<figcaption>Step 5. The panel shows the table of Manul Results, one row per face. The line under the component counts the rows.</figcaption>
+</figure>
+<p>The table has one row per boundary. This is the row of the room side, <code>int</code>, in the recorded run:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Value</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code></td>
+<td>0.1875 m²</td>
+<td>the area of the face, 0.625 × 0.3 m</td>
+</tr>
+<tr>
+<td><code>Q</code></td>
+<td>0.6851 W</td>
+<td>the heat flow through the face</td>
+</tr>
+<tr>
+<td><code>U0</code></td>
+<td>0.1600 W/m²K</td>
+<td>the clear field: the wall where it is undisturbed, through the insulation</td>
+</tr>
+<tr>
+<td><code>U_eff</code></td>
+<td>0.1827 W/m²K</td>
+<td>the whole face, studs included: Q / (A · ΔT)</td>
+</tr>
+<tr>
+<td><code>zeta</code></td>
+<td>0.1417</td>
+<td>ζ = U<sub>eff</sub> / U₀ − 1: the studs add 14 %</td>
+</tr>
+<tr>
+<td><code>T_min</code></td>
+<td>19.19 °C</td>
+<td>the coldest point of the room face</td>
+</tr>
+</tbody>
+</table>
+<p>The row of the outside, <code>ext</code>, has the same heat flow with the opposite sign: what enters the wall on one side leaves it on the other.</p>
+<p><strong>Check U₀ by hand.</strong> It is the sum of the layer resistances along a line through the insulation:</p>
+<p>R = 0.13 + 0.0125 / 0.21 + 0.015 / 0.13 + 0.16 / 0.035 + 0.06 / 0.045 + 0.04 = 6.250 m²K/W, so U₀ = 1 / R = 0.1600 W/m²K.</p>
+<p>If your <code>U0</code> differs, a panel of step 1 or a λ of step 2 has a typing error.
+U<sub>eff</sub> has no such formula, and that is why you solve the wall. <a href="../../concepts/clear-field/">U₀, U<sub>eff</sub> and ζ</a> explains the three.</p>
+<h2 id="6-fluxscapes">6. Fluxscapes<a class="headerlink" href="#6-fluxscapes" title="Permanent link">&para;</a></h2>
+<p><img alt="" class="manul-gh-icon" src="../../assets/icons/gh-fluxscape.svg" width="40" /></p>
+<ol>
+<li>Place a <img alt="" class="manul-inline" src="../../assets/icons/gh-fluxscape.svg" /> <strong>Manul Fluxscape</strong> and connect the <code>flux</code> output of Manul Solve to <code>_file_path</code>.</li>
+<li>Type <code>0.02</code> into a Panel and connect it to <code>_height_scale_</code>. A heat flux of 5 W/m² is then drawn 0.1 m high. Without a scale, 1 W/m² is drawn as 1 m, far taller than this wall.</li>
+</ol>
+<figure>
+<p><img alt="Manul Fluxscape with the flux output of Manul Solve on its file path input and a panel 0.02 on its height scale input; the line under it reads 2 faces, Q mode" src="../../assets/images/gh-wall-6-fluxscape.png" width="400" /></p>
+<figcaption>Step 6. Manul Fluxscape reads <em>2 faces, Q mode</em>. Its other inputs stay empty.</figcaption>
+</figure>
+<p>Two fluxscapes appear in the Rhino viewport, one on each face. Both rise towards the outside, the way the heat flows, so the one of the room face stands inside the wall.
+To see them, switch the preview of the boxes off: select the six Domain Box components, right-click one of them and untick <em>Preview</em>. Do the same for the other components that show geometry, and leave Manul Fluxscape on.</p>
+<figure>
+<p><img alt="Two fluxscapes of the wall bay in perspective, each a flat rectangle with a solid standing on it; both solids are higher at their two ends, where the studs are, and lower in between" src="../../assets/images/gh-wall-fluxscapes.png" width="560" /></p>
+<figcaption>The two fluxscapes with the boxes hidden, seen from the outside: on the right that of the outside face, on the left that of the room face, which stands where the wall is. Height scale 0.02.</figcaption>
+</figure>
+<p>Now read them:</p>
+<ul>
+<li>The <strong>height</strong> is the heat flux at that point. It is highest at the two ends, where the studs are, and lowest in the middle of the insulation. In the recorded run the room face peaks at 6.25 W/m² at the studs, against 3.65 W/m² on average.</li>
+<li>The <strong>volume</strong>, divided by the scale, is the heat flow through the face: the <code>Q</code> of the table.</li>
+<li>The fluxscape of the outside face is flatter. The wood-fibre board spreads the heat before it leaves: its peak is 4.98 W/m².</li>
+</ul>
+<p><code>bake_</code> writes the fluxscapes into the Rhino model: connect a Boolean Toggle to it and set it to <em>True</em>. <a href="../../concepts/fluxscapes/">Fluxscapes</a> explains the object.</p>
+<h2 id="7-contours">7. Contours<a class="headerlink" href="#7-contours" title="Permanent link">&para;</a></h2>
+<p>Manul has no contour tool for fluxscapes yet. Grasshopper has one: <strong>Contour</strong> cuts a shape with parallel planes at a fixed distance.
+Cut a fluxscape across its height, and every line joins points of the same heat flux.</p>
+<ol>
+<li>Place a <strong>Contour</strong> (tab <em>Intersect</em>, group <em>Mathematical</em>). Connect the <code>mesh</code> output of Manul Fluxscape to its <code>S</code> input.</li>
+<li>Place a <strong>Unit Y</strong> (tab <em>Vector</em>, group <em>Vector</em>) and connect <code>V</code> to <code>N</code>. The fluxscapes of this wall rise along Y, so the planes are stacked along Y.</li>
+<li>Type <code>0.01</code> into a Panel and connect it to <code>D</code>. At the height scale 0.02, a step of 0.01 m is 0.5 W/m².</li>
+<li>Place an <strong>Area</strong> (tab <em>Surface</em>, group <em>Analysis</em>). Connect the <code>faces</code> output of the <strong><code>+Y</code></strong> Manul Exposed Faces to <code>G</code> first, then, with <span class="keys"><kbd class="key-shift">Shift</kbd></span>, that of the <strong><code>-Y</code></strong> one. Connect <code>C</code> to the <code>P</code> input of Contour.</li>
+</ol>
+<figure>
+<p><img alt="The contours group of the canvas: the mesh output of Manul Fluxscape into the S input of Contour, an Area component into P, Unit Y into N and a panel 0.01 into D" src="../../assets/images/gh-wall-7-contours.png" width="480" /></p>
+<figcaption>Step 7. The two wires that come in from the left are the faces of step 3.</figcaption>
+</figure>
+<p>Step 4 gives each fluxscape a start point on its own face: <code>C</code> is the centre of the face. The lines are then counted from the face, at 0.5, 1.0, 1.5 W/m² and so on.
+The order matters. Manul Fluxscape lists the outside face first (<code>ext</code>, then <code>int</code>, as its <code>out</code> shows), and the start points have to come in the same order.</p>
+<figure>
+<p><img alt="The two fluxscapes with contour lines: on the room face several straight lines close together near each end, on the outside face a few uneven lines" src="../../assets/images/gh-wall-contours.png" width="560" /></p>
+<figcaption>The contours on the two fluxscapes, every 0.5 W/m². Left the room face, right the outside face.</figcaption>
+</figure>
+<ul>
+<li>On the <strong>room face</strong> the lines are straight and run along the studs, because nothing changes along the height of the wall. In the recorded run they are at 3.5 to 6.0 W/m². They crowd next to the studs, where the heat flux changes fast, and the middle of the bay has none: there the fluxscape is nearly flat, a little above 3.15 W/m².</li>
+<li>On the <strong>outside face</strong> there are three levels, 3.5, 4.0 and 4.5 W/m², and the lines wander. That fluxscape is so flat that a line follows the small unevenness of the solver's mesh. It is the mesh you see there, not the wall: a smaller <code>mesh_size_</code> makes the lines calmer.</li>
+</ul>
+<p>For another step, change <code>D</code>: it is the height scale times the step in W/m². To keep the lines, right-click Contour and choose <em>Bake</em>.</p>
+<h2 id="8-change-the-wall">8. Change the wall<a class="headerlink" href="#8-change-the-wall" title="Permanent link">&para;</a></h2>
+<p>Make the frame 200 mm deep instead of 160 mm. Two panels of step 1 change, and nothing else:</p>
+<table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Y, frame</td>
+<td><code>0.0275 To 0.1875</code></td>
+<td><code>0.0275 To 0.2275</code></td>
+</tr>
+<tr>
+<td>Y, wood fibre</td>
+<td><code>0.1875 To 0.2475</code></td>
+<td><code>0.2275 To 0.2875</code></td>
+</tr>
+</tbody>
+</table>
+<p>Set the toggle to <em>False</em>, change the two panels, and set it to <em>True</em> again, so that the half-changed wall is not solved.
+Manul Solve starts a new run, <code>02</code>, and the table shows it when it is done:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Frame 160 mm</th>
+<th>Frame 200 mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U₀</td>
+<td>0.1600 W/m²K</td>
+<td>0.1353 W/m²K</td>
+</tr>
+<tr>
+<td>U<sub>eff</sub></td>
+<td>0.1827 W/m²K</td>
+<td>0.1566 W/m²K</td>
+</tr>
+<tr>
+<td>ζ</td>
+<td>+0.142</td>
+<td>+0.157</td>
+</tr>
+</tbody>
+</table>
+<p>The wall got better, and the studs got more important: they add 16 % instead of 14 %, because the insulation beside them improved and they did not.</p>
+<p>Now type the two old ranges back, in the same way. Manul Solve reports the case as <em>cached</em> and shows the first run again, without solving: <strong>a case solved before is not solved again</strong>.
+The contours follow the wall as well, because their start points come from its faces.
+That is what makes a study cheap. <a href="../../getting-started/grasshopper/#a-sweep">Getting started in Grasshopper</a> shows how lists of values make a sweep of many variants.</p>
+<figure>
+<p><img alt="The whole canvas from left to right: the geometry group, the materials and solids group, the boundaries group, the case and solve group, and the results and fluxscapes group" src="../../assets/images/gh-wall-canvas.png" /></p>
+<figcaption>The whole canvas. The coloured groups are the steps of this page: select components and press Ctrl+G (Cmd+G on macOS) to make one.</figcaption>
+</figure>
+<h2 id="where-to-go-from-here">Where to go from here<a class="headerlink" href="#where-to-go-from-here" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Replace a panel by a <strong>Number Slider</strong>, or feed a list of values: <a href="../../getting-started/grasshopper/">Getting started in Grasshopper</a> describes sweeps, <code>parameters_</code> and the mixing of Rhino models with the canvas.</li>
+<li><img alt="" class="manul-inline" src="../../assets/icons/gh-surface-temperature.svg" /> <strong>Manul Surface Temperature</strong> draws the surface temperatures the way Manul Fluxscape draws the heat flux. Connect <code>flux</code> to its <code>_file_path</code> in the same way.</li>
+<li>A run folder made on the canvas is the same as one made by the Rhino commands. <a href="../../results/">Results and records</a> describes its files.</li>
+<li>All inputs and outputs of the components are in the <a href="../../reference/components/">reference</a>.</li>
+</ul>
+<h2 id="when-something-goes-wrong">When something goes wrong<a class="headerlink" href="#when-something-goes-wrong" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A Domain Box is orange and makes no box</td>
+<td>One of <code>X</code>, <code>Y</code>, <code>Z</code> has no wire, or a panel's text is not a range. Type it as shown, for example <code>0 To 0.3</code>, with a point as the decimal sign.</td>
+</tr>
+<tr>
+<td><img alt="" class="manul-inline" src="../../assets/icons/gh-solid.svg" /> The Manul Solid of timber reads <em>1 solids</em></td>
+<td>The second stud replaced the first. Connect it again and hold <span class="keys"><kbd class="key-shift">Shift</kbd></span>.</td>
+</tr>
+<tr>
+<td><img alt="" class="manul-inline" src="../../assets/icons/gh-material.svg" /> A Manul Material is red</td>
+<td>The name is not in the library and no <code>lambda_</code> is given. Check the spelling, or give <code>lambda_</code>.</td>
+</tr>
+<tr>
+<td><img alt="" class="manul-inline" src="../../assets/icons/gh-exposed-faces.svg" /> Manul Exposed Faces reads more than <em>1 faces</em></td>
+<td>Not all five solids are connected, so a face inside the wall counts as exposed. Or two boxes do not touch: compare the Y panels with the table of step 1.</td>
+</tr>
+<tr>
+<td><img alt="" class="manul-inline" src="../../assets/icons/gh-solve.svg" /> Nothing happens after <em>True</em></td>
+<td>Read <code>out</code> of Manul Case and of Manul Solve in a Panel. A case with errors is not solved.</td>
+</tr>
+<tr>
+<td><img alt="" class="manul-inline" src="../../assets/icons/gh-solve.svg" /> The solve takes minutes</td>
+<td>The <code>mesh_size_</code> panel is missing or not connected (step 4).</td>
+</tr>
+<tr>
+<td><img alt="" class="manul-inline" src="../../assets/icons/gh-solve.svg" /> <em>The solver's Python is not found</em></td>
+<td><a href="../../install/#3-point-manul-at-the-solver">Install, step 3</a>.</td>
+</tr>
+<tr>
+<td><img alt="" class="manul-inline" src="../../assets/icons/gh-fluxscape.svg" /> The fluxscapes fill the whole view</td>
+<td>The <code>_height_scale_</code> panel is missing (step 6).</td>
+</tr>
+<tr>
+<td>Contour gives no lines, or far too many</td>
+<td><code>D</code> has to fit the height scale: 0.01 with the scale 0.02. Check that <code>N</code> comes from <strong>Unit Y</strong> and <code>S</code> from <code>mesh</code>.</td>
+</tr>
+<tr>
+<td><code>U0</code> is not 0.1600</td>
+<td>A range of step 1 or a λ of step 2 is mistyped. Compare your panels with the two tables, layer by layer.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../iso10211-case3/" class="md-footer__link md-footer__link--prev" aria-label="Previous: ISO 10211 Case 3 from an IFC model">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                ISO 10211 Case 3 from an IFC model
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../concepts/fluxscapes/" class="md-footer__link md-footer__link--next" aria-label="Next: Fluxscapes">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Fluxscapes
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Balázs Fürtön · Budapest University of Technology and Economics (BME)
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      
+      
+        <script src="../../assets/javascripts/architecture.js"></script>
+      
+        <script src="../../assets/javascripts/uplane.js"></script>
+      
+        <script src="../../assets/javascripts/fluxscape3d.js"></script>
+      
+        <script src="../../assets/javascripts/fluxscape-operations.js"></script>
+      
+    
+  </body>
+</html>
