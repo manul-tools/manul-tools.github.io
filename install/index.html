@@ -19,10 +19,10 @@
       
       
       
-        <link rel="prev" href="../download/">
+        <link rel="prev" href="./..">
       
       
-        <link rel="next" href="../getting-started/rhino/">
+        <link rel="next" href="../download/">
       
       
         
@@ -241,32 +241,6 @@
       
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../download/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Download
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
     
   
   
@@ -448,6 +422,32 @@
   
 </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Download
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1334,11 +1334,8 @@
 </ol>
 <p><img alt="The plugin in Rhino 9 sends the case or the IFC file to the solver environment, a separate Python made by conda, and gets the results or the solids back" class="manul-light-only manul-plain" src="../assets/images/install-parts.svg" />
 <img alt="The plugin in Rhino 9 sends the case or the IFC file to the solver environment, a separate Python made by conda, and gets the results or the solids back" class="manul-dark-only manul-plain" src="../assets/images/install-parts-dark.svg" /></p>
-<p>The four steps below take about half an hour, most of it downloads. The <a href="../tutorials/iso10211-case3/">tutorial</a> then takes you through a first model.</p>
-<div class="admonition info">
-<p class="admonition-title">Getting the plugin</p>
-<p>Download the <code>.yak</code> from the <a href="../download/">Download</a> page. Manul is not yet published on Food4Rhino or Rhino's package server.</p>
-</div>
+<p>The four steps below take about half an hour, most of it downloads. Do them in this order: <strong>the solver environment first, the plugin second</strong>. The plugin is only a file to drag onto Rhino, and its first command needs the environment to be there.
+The <a href="../tutorials/iso10211-case3/">tutorial</a> then takes you through a first model.</p>
 <h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Rhino 9</strong> (macOS or Windows) with Grasshopper. Rhino 8 is not supported.</li>
@@ -1349,8 +1346,19 @@
 <h2 id="1-create-the-solver-environment">1. Create the solver environment<a class="headerlink" href="#1-create-the-solver-environment" title="Permanent link">&para;</a></h2>
 <h3 id="install-conda">Install conda<a class="headerlink" href="#install-conda" title="Permanent link">&para;</a></h3>
 <p>conda is the package manager that builds the environment. If you already have Miniforge, Anaconda or Miniconda, go on to <em>Create the environment</em>.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS</label><label for="__tabbed_1_2">Windows</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">macOS</label></div>
 <div class="tabbed-content">
+<div class="tabbed-block">
+<ol>
+<li>Open <a href="https://conda-forge.org/download/">conda-forge.org/download</a> and download the Windows installer, <code>Miniforge3-Windows-x86_64.exe</code>.</li>
+<li>Run it. Choose <strong>Just Me</strong>, keep the folder it suggests (<code>C:\Users\&lt;you&gt;\miniforge3</code>) and the other defaults, and click through to <em>Finish</em>.</li>
+<li>Open the Start menu, type <code>Miniforge</code> and open <strong>Miniforge Prompt</strong>. All the commands of this page go into this window.
+    With Anaconda or Miniconda it is <strong>Anaconda Prompt</strong> instead. The plain <em>Command Prompt</em> and <em>PowerShell</em> do not know <code>conda</code>: they answer <code>'conda' is not recognized</code>.
+    The right window shows <code>(base)</code> at the start of the line, before the folder, for example <code>(base) C:\Users\&lt;you&gt;&gt;</code>.</li>
+<li>Check the version with <code>conda --version</code>. It has to be <strong>25 or later</strong>: older conda cannot install current conda-forge packages for Windows (<code>conda info</code> shows <code>__win=0</code>). A Miniforge you have just installed is new enough. Update an older one in its base environment first; with Anaconda, <code>conda install -n base -c defaults --override-channels "conda&gt;=25"</code>.</li>
+</ol>
+<p>An all-users Anaconda under <code>C:\ProgramData</code> needs its prompt opened with <em>Run as administrator</em>. A per-user Miniforge avoids this.</p>
+</div>
 <div class="tabbed-block">
 <ol>
 <li>Open <a href="https://conda-forge.org/download/">conda-forge.org/download</a> and download the macOS installer: <code>arm64</code> for a Mac with an Apple chip (M1 and later), <code>x86_64</code> for an Intel Mac. <em>About This Mac</em> in the Apple menu says which you have.</li>
@@ -1366,27 +1374,19 @@
 <li><strong>Close Terminal and open it again.</strong> The line now starts with <code>(base)</code>.</li>
 </ol>
 </div>
-<div class="tabbed-block">
-<ol>
-<li>Open <a href="https://conda-forge.org/download/">conda-forge.org/download</a> and download the Windows installer, <code>Miniforge3-Windows-x86_64.exe</code>.</li>
-<li>Run it. Choose <strong>Just Me</strong>, keep the folder it suggests (<code>C:\Users\&lt;you&gt;\miniforge3</code>) and the other defaults, and click through to <em>Finish</em>.</li>
-<li>Open the Start menu, type <code>Miniforge</code> and open <strong>Miniforge Prompt</strong>. The commands of this page go into this window. A plain Command Prompt does not know <code>conda</code>.</li>
-<li>Check the version with <code>conda --version</code>. It has to be <strong>25 or later</strong>: older conda cannot install current conda-forge packages for Windows (<code>conda info</code> shows <code>__win=0</code>). A Miniforge you have just installed is new enough. Update an older one in its base environment first; with Anaconda, <code>conda install -n base -c defaults --override-channels "conda&gt;=25"</code>.</li>
-</ol>
-<p>An all-users Anaconda under <code>C:\ProgramData</code> needs its prompt opened with <em>Run as administrator</em>. A per-user Miniforge avoids this.</p>
-</div>
 </div>
 </div>
 <h3 id="create-the-environment">Create the environment<a class="headerlink" href="#create-the-environment" title="Permanent link">&para;</a></h3>
-<p>Download <a download="environment.yml" href="../assets/environment.yml"><strong>environment.yml</strong></a>. It pins every package to the versions behind the recorded validation results, all from conda-forge. In the terminal, go to the folder you saved it in and create the environment. It is called <code>manul</code>:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">macOS</label><label for="__tabbed_2_2">Windows</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>~/Downloads
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>environment.yml<span class="w"> </span>-n<span class="w"> </span>manul
+<div class="admonition warning">
+<p class="admonition-title">Always create the environment fresh</p>
+<p>Don't <code>conda env update</code> an older environment: leftover packages (an old MKL, for example) can pull in builds that don't load.
+If you have an environment called <code>manul</code> from an earlier version, remove it first:</p>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>conda<span class="w"> </span>env<span class="w"> </span>remove<span class="w"> </span>-n<span class="w"> </span>manul
 </code></pre></div>
-<p>Nothing else to do.</p>
 </div>
+<p>Download <a download="environment.yml" href="../assets/environment.yml"><strong>environment.yml</strong></a>. It pins every package to the versions behind the recorded validation results, all from conda-forge. In the terminal, go to the folder you saved it in and create the environment. It is called <code>manul</code>:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Windows</label><label for="__tabbed_2_2">macOS</label></div>
+<div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-bat highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">cd</span> <span class="nv">%USERPROFILE%</span>\Downloads
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>conda env create -f environment.yml -n manul
@@ -1394,37 +1394,44 @@
 <p>Then switch Gmsh to its LLVM-OpenMP build. conda-forge publishes two Windows builds of Gmsh. The <code>intel</code> one needs a Visual Studio runtime DLL and fails to load (<code>Could not find module ... gmsh.dll</code>).</p>
 <div class="language-bat highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>conda install -n manul -c conda-forge <span class="s2">"gmsh=4.15.2=*llvm*"</span>
 </code></pre></div>
-<p>Answer <code>y</code> when it asks.</p>
+</div>
+<div class="tabbed-block">
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd</span><span class="w"> </span>~/Downloads
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>environment.yml<span class="w"> </span>-n<span class="w"> </span>manul
+</code></pre></div>
+<p>Nothing else to do.</p>
 </div>
 </div>
 </div>
-<p>The download takes a few minutes and a few gigabytes of disk space.</p>
-<p>Always create the environment fresh. Don't <code>conda env update</code> an older environment: leftover packages (an old MKL, for example) can pull in builds that don't load. Remove an older one first (<code>conda env remove -n manul</code>).</p>
+<p>When conda lists what it will do and asks <code>Proceed ([y]/n)?</code>, type <code>y</code> and press <span class="keys"><kbd class="key-enter">Enter</kbd></span>. It waits until you do.
+The download takes a few minutes and a few gigabytes of disk space.</p>
 <h3 id="check-the-environment">Check the environment<a class="headerlink" href="#check-the-environment" title="Permanent link">&para;</a></h3>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>conda<span class="w"> </span>activate<span class="w"> </span>manul
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import gmsh, skfem, meshio, ifcopenshell, shutil; print('packages ok'); print(shutil.which('IfcConvert'))"</span>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>conda<span class="w"> </span>activate<span class="w"> </span>manul
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import gmsh, skfem, meshio, ifcopenshell, shutil; print('packages ok'); print(shutil.which('IfcConvert'))"</span>
 </code></pre></div>
 <p>The line now starts with <code>(manul)</code>, and you should see <code>packages ok</code> and a path that ends in <code>IfcConvert</code> (<code>IfcConvert.exe</code> on Windows).
+A line <code>No stream support: No module named 'lark'</code> above them is harmless: IfcOpenShell prints it when one of its optional modules, which Manul does not use, cannot load.
 IfcConvert turns IFC geometry into solids for <img alt="" class="manul-inline" src="../assets/icons/manul-import.svg" /> <strong>Import IFC</strong>. If the second line says <code>None</code>, remove the environment and create it again.</p>
 <p>Should you need the full path of the environment's Python (step 3), print it:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import sys; print(sys.executable)"</span>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import sys; print(sys.executable)"</span>
 </code></pre></div>
 <p>Leave the terminal open for step 4.</p>
 <h2 id="2-install-the-plugin">2. Install the plugin<a class="headerlink" href="#2-install-the-plugin" title="Permanent link">&para;</a></h2>
 <ol>
+<li>Download the <code>.yak</code> from the <a href="../download/">Download</a> page. Manul is not yet published on Food4Rhino or Rhino's package server.</li>
 <li>Start Rhino 9 and open a new, empty model.</li>
 <li><strong>Drag the <code>.yak</code> file onto the Rhino window.</strong></li>
 <li>Close Rhino and start it again.</li>
 </ol>
 <p>Or, from a terminal, with Rhino 9's <code>yak</code> tool. Point <code>--source</code> at the folder that holds the <code>.yak</code>:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">macOS</label><label for="__tabbed_3_2">Windows</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Windows</label><label for="__tabbed_3_2">macOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="s2">"/Applications/Rhino 9.app/Contents/Resources/bin/yak"</span><span class="w"> </span>install<span class="w"> </span>--source<span class="o">=</span>&lt;folder&gt;<span class="w"> </span>manul<span class="w"> </span>&lt;version&gt;
+<div class="language-bat highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="s2">"C:\Program Files\Rhino 9\System\Yak.exe"</span> install --source=<span class="p">&lt;</span>folder<span class="p">&gt;</span> manul <span class="p">&lt;</span>version&gt;
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="s2">"C:\Program Files\Rhino 9\System\Yak.exe"</span> install --source=<span class="p">&lt;</span>folder<span class="p">&gt;</span> manul <span class="p">&lt;</span>version&gt;
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="s2">"/Applications/Rhino 9.app/Contents/Resources/bin/yak"</span><span class="w"> </span>install<span class="w"> </span>--source<span class="o">=</span>&lt;folder&gt;<span class="w"> </span>manul<span class="w"> </span>&lt;version&gt;
 </code></pre></div>
 </div>
 </div>
@@ -1450,20 +1457,20 @@ IfcConvert turns IFC geometry into solids for <img alt="" class="manul-inline" s
 <p>They look only for an environment called <code>phd</code> in an all-users Anaconda: <code>/opt/anaconda3/envs/phd/bin/python</code> on macOS, <code>C:\ProgramData\anaconda3\envs\phd\python.exe</code> on Windows. Update to 0.1.7, or tell Manul where the environment is in <code>~/.manul/config.json</code>, as below.</p>
 </div>
 <p>To name the interpreter yourself (an environment with another name, or one Manul does not find), put the full path from step 1 into <code>~/.manul/config.json</code> (create the folder and file if they don't exist yet):</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">macOS</label><label for="__tabbed_4_2">Windows</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Windows</label><label for="__tabbed_4_2">macOS</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block">
-<div class="language-json highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">{</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="nt">"python"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/Users/&lt;you&gt;/miniforge3/envs/manul/bin/python"</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">}</span>
-</code></pre></div>
-</div>
 <div class="tabbed-block">
 <div class="language-json highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="p">{</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="nt">"python"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C:\\Users\\&lt;you&gt;\\miniforge3\\envs\\manul\\python.exe"</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">}</span>
 </code></pre></div>
 <p>The file is <code>C:\Users\&lt;you&gt;\.manul\config.json</code>. In JSON, each backslash is written twice.</p>
+</div>
+<div class="tabbed-block">
+<div class="language-json highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">{</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nt">"python"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/Users/&lt;you&gt;/miniforge3/envs/manul/bin/python"</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">}</span>
+</code></pre></div>
 </div>
 </div>
 </div>
@@ -1473,16 +1480,16 @@ IfcConvert turns IFC geometry into solids for <img alt="" class="manul-inline" s
 <p>The package includes a small test case: a 1 m² single-layer wall, 20 K between inside and outside, whose heat flow is known analytically, 20 / (0.13 + 0.3/0.5 + 0.04) = 25.974 W.
 Run it once a command or component has unpacked the code (step 2). Copy it out of the runtime folder first, so the results don't land there.
 In the terminal of step 1, with <code>(manul)</code> at the start of the line (<code>conda activate manul</code> brings it back), and your version in place of <code>&lt;version&gt;</code>:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">macOS</label><label for="__tabbed_5_2">Windows</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Windows</label><label for="__tabbed_5_2">macOS</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>cp<span class="w"> </span>-R<span class="w"> </span>~/.manul/runtime/&lt;version&gt;/manul/test_wall<span class="w"> </span>~/Desktop/manul-test
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>python<span class="w"> </span>~/.manul/runtime/&lt;version&gt;/manul/solve.py<span class="w"> </span>~/Desktop/manul-test/case.json
-</code></pre></div>
-</div>
 <div class="tabbed-block">
 <div class="language-bat highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>xcopy /E /I <span class="nv">%USERPROFILE%</span>\.manul\runtime\<span class="p">&lt;</span>version<span class="p">&gt;</span>\manul\test_wall <span class="nv">%USERPROFILE%</span>\Desktop\manul-test
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>python <span class="nv">%USERPROFILE%</span>\.manul\runtime\<span class="p">&lt;</span>version<span class="p">&gt;</span>\manul\solve.py <span class="nv">%USERPROFILE%</span>\Desktop\manul-test\case.json
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>cp<span class="w"> </span>-R<span class="w"> </span>~/.manul/runtime/&lt;version&gt;/manul/test_wall<span class="w"> </span>~/Desktop/manul-test
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>python<span class="w"> </span>~/.manul/runtime/&lt;version&gt;/manul/solve.py<span class="w"> </span>~/Desktop/manul-test/case.json
 </code></pre></div>
 </div>
 </div>
@@ -1541,7 +1548,7 @@ If the solve works here but not from Rhino, Rhino is not finding the same Python
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../download/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Download">
+          <a href="./.." class="md-footer__link md-footer__link--prev" aria-label="Previous: Home">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -1551,20 +1558,20 @@ If the solve works here but not from Rhino, Rhino is not finding the same Python
                 Previous
               </span>
               <div class="md-ellipsis">
-                Download
+                Home
               </div>
             </div>
           </a>
         
         
           
-          <a href="../getting-started/rhino/" class="md-footer__link md-footer__link--next" aria-label="Next: In Rhino">
+          <a href="../download/" class="md-footer__link md-footer__link--next" aria-label="Next: Download">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                In Rhino
+                Download
               </div>
             </div>
             <div class="md-footer__button md-icon">
