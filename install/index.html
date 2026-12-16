@@ -1343,6 +1343,13 @@ The <a href="../tutorials/iso10211-case3/">tutorial</a> then takes you through a
 <li>Model in <strong>metres</strong>: the fluxscape reconstruction assumes metre coordinates.</li>
 </ul>
 <p>The solver has been tested on macOS, Windows 11 and Linux. The plugin package has been built and checked on macOS and on Windows. Use 0.1.6 or later on Windows: in 0.1.5 several commands failed there.</p>
+<div class="admonition warning">
+<p class="admonition-title">Always create the environment fresh</p>
+<p>Don't <code>conda env update</code> an older environment: leftover packages (an old MKL, for example) can pull in builds that don't load.
+If you have an environment called <code>manul</code> from an earlier version, remove it first:</p>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>conda<span class="w"> </span>env<span class="w"> </span>remove<span class="w"> </span>-n<span class="w"> </span>manul
+</code></pre></div>
+</div>
 <h2 id="1-create-the-solver-environment">1. Create the solver environment<a class="headerlink" href="#1-create-the-solver-environment" title="Permanent link">&para;</a></h2>
 <h3 id="install-conda">Install conda<a class="headerlink" href="#install-conda" title="Permanent link">&para;</a></h3>
 <p>conda is the package manager that builds the environment. If you already have Miniforge, Anaconda or Miniconda, go on to <em>Create the environment</em>.</p>
@@ -1365,7 +1372,7 @@ The <a href="../tutorials/iso10211-case3/">tutorial</a> then takes you through a
 <li>Open <strong>Terminal</strong> (Spotlight: <span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-space">Space</kbd></span>, type <code>Terminal</code>). The commands of this page go into this window.</li>
 <li>
 <p>Run the installer: type <code>bash</code>, a space, drag the downloaded file onto the Terminal window and press <span class="keys"><kbd class="key-enter">Enter</kbd></span>.</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>bash<span class="w"> </span>~/Downloads/Miniforge3-MacOSX-arm64.sh
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>bash<span class="w"> </span>~/Downloads/Miniforge3-MacOSX-arm64.sh
 </code></pre></div>
 </li>
 <li>
@@ -1377,13 +1384,6 @@ The <a href="../tutorials/iso10211-case3/">tutorial</a> then takes you through a
 </div>
 </div>
 <h3 id="create-the-environment">Create the environment<a class="headerlink" href="#create-the-environment" title="Permanent link">&para;</a></h3>
-<div class="admonition warning">
-<p class="admonition-title">Always create the environment fresh</p>
-<p>Don't <code>conda env update</code> an older environment: leftover packages (an old MKL, for example) can pull in builds that don't load.
-If you have an environment called <code>manul</code> from an earlier version, remove it first:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>conda<span class="w"> </span>env<span class="w"> </span>remove<span class="w"> </span>-n<span class="w"> </span>manul
-</code></pre></div>
-</div>
 <p>Download <a download="environment.yml" href="../assets/environment.yml"><strong>environment.yml</strong></a>. It pins every package to the versions behind the recorded validation results, all from conda-forge. In the terminal, go to the folder you saved it in and create the environment. It is called <code>manul</code>:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Windows</label><label for="__tabbed_2_2">macOS</label></div>
 <div class="tabbed-content">
